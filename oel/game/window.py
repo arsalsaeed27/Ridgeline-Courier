@@ -7,7 +7,8 @@ W x W WINDOW (default 9 x 9) centred on our agent:
     game.moves(state)        -> legal moves of the player to move, in a FIXED order
     game.result(state, move) -> the next GameState
     game.is_terminal(state)  -> (True/False, reason)
-    game.evaluate(state)     -> Laiba's evaluate(state, weights): higher = better for us
+    game.evaluate(state)     -> Laiba's evaluate(state, weights) + the delivery bonus (below):
+                                higher = better for us
 
 Rules, and why each one exists:
 - Players: our agent is MAX, the rival (blocker) is MIN. The game is zero-sum on our
@@ -31,7 +32,7 @@ Rules, and why each one exists:
       This is exactly how the simulator moves the placeholder rival (Simulator.rival_target).
 - Terminal states:
     * our agent delivers its next TARGET stop (the reason we are in this game): good, scored by
-      evaluate() (a delivery is worth +2, the last one +1000);
+      evaluate() (a delivery is worth +2, the last one +1000) plus DELIVERY_BONUS;
     * Laiba's is_terminal(): all delivered (win), stranded = no legal move even without the
       rival (loss, -1000), step limit (draw);
     * otherwise the depth limit decides, and evaluate() scores the position.
@@ -50,11 +51,24 @@ AGENT_ORDER = DIRECTIONS + (TUNNEL, WAIT)
 RIVAL_ORDER = DIRECTIONS + (WAIT,)
 DEFAULT_WIDTH = 9
 
+# The delivery fix (Turn 3, session 2). WHY: delivering our target stop SWITCHES the target to the
+# next stop, so "race" is suddenly measured against a different stop (often one the rival is closer
+# to) and "interference" against a different part of the plan. Those features can drop by more than
+# the +2 the "delivered" feature gains, i.e. evaluate() isn't consistent across target switches, and
+# the search then preferred to walk AROUND the stop to keep the delivery beyond its horizon.
+# So a game that ends by delivering the target gets a bonus on top of evaluate(), minus a penalty
+# for every extra move taken (otherwise "deliver later" scores as well as "deliver now").
+# Both are tunable parameters (weight tuning, session 4).
+DELIVERY_BONUS = 5.0              # larger than the usual race + interference drop at a switch
+DELIVERY_DELAY_PENALTY = 0.5      # per move of ours beyond the first one
+
 
 class Game:
     """The window game around one root position. See the module docstring for the rules."""
 
-    def __init__(self, root: GameState, width: int = DEFAULT_WIDTH, weights: dict | None = None):
+    def __init__(self, root: GameState, width: int = DEFAULT_WIDTH, weights: dict | None = None,
+                 delivery_bonus: float = DELIVERY_BONUS,
+                 delay_penalty: float = DELIVERY_DELAY_PENALTY):
         if width < 3 or width % 2 == 0:
             raise ValueError("the window width must be odd and at least 3")
         self.root = root
@@ -63,6 +77,8 @@ class Game:
         self.cfg = root.ctx.problem.cfg
         self.width = width
         self.weights = DEFAULT_WEIGHTS if weights is None else weights
+        self.delivery_bonus = delivery_bonus
+        self.delay_penalty = delay_penalty
         half = width // 2
         r, c = root.agent
         self.rows = (r - half, r + half)           # inclusive bounds, may stick out of the map
@@ -149,5 +165,11 @@ class Game:
         return False, "running"
 
     def evaluate(self, state: GameState) -> float:
-        """Laiba's evaluation, unchanged: from OUR side, +-1000 for a won / lost game."""
-        return evaluate(state, self.weights)
+        """Laiba's evaluate() from OUR side (+-1000 for a won / lost game), plus the delivery bonus
+        when this game ended by delivering the target (see DELIVERY_BONUS above). A state where
+        the whole game is over (win / loss / draw) is left exactly as evaluate() scores it."""
+        value = evaluate(state, self.weights)
+        if self.target_delivered(state) and not is_terminal(state)[0]:
+            extra_moves = state.step - self.root.step - 1
+            value += self.delivery_bonus - self.delay_penalty * extra_moves
+        return value

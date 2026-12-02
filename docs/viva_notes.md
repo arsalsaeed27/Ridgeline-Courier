@@ -283,6 +283,38 @@ A: Ali writes `play_fn(weights, seed)`, which plays one full game and returns wi
 - A heatmap shows the win rate for each pair of two weights.
 - **It was tested with a stand-in `play_fn` whose best weights we knew**, and the tool found them.
 
+### Window game, Minimax and Alpha-Beta (Turn 3)
+
+**Q: Why a window game?**
+A: The full map with two robots is too big to search. We play a 9x9 window around our agent; outside it counts as wall. The evaluation still knows the whole map.
+
+**Q: How does Minimax work?**
+A: We pick the largest value, the rival the smallest, alternating down to the depth limit, where the evaluation scores the position. At depth 6 it visits 3,256 nodes on average (about 3.5 times more per ply).
+
+**Q: What are alpha, beta and a cutoff?**
+A: Alpha = the score we can already guarantee. Beta = the score the rival can already hold us to. A cutoff = alpha >= beta, so the other moves here can't matter. Real example ("deliver now", agent (3,10), rival (6,10), depth 2): moving S is worth 6.393, so alpha = 6.393. We then try N; the rival's first reply (WAIT) already gives 0.584. N is worth at most 0.584 < 6.393, so its other two replies are skipped.
+
+**Q: Does Alpha-Beta change the answer?**
+A: No: same value, and same move. Equal root moves are decided by the game order (plan's next move, WAIT, N, E, S, W, TUNNEL), not by search order. For an earlier move we open the window by one float step so a tie is visible.
+
+**Q: Why does move order matter?**
+A: A cutoff needs a good move to be found. Tried first, the other moves are skipped sooner. At depth 6: no ordering 800 nodes, static 447, static+killer 407.
+
+**Q: Explain each ordering layer.**
+A: static = guess without searching (get closer to the target; the rival heads for our path). killer = retry the move that cut off a sibling position. iterative deepening = search depth 1, 2, ... and try the last best move first. transposition table = remember values of positions already searched (not ordering).
+
+**Q: Did every layer help?**
+A: No. Iterative deepening gives the best last iteration (236 nodes) but the earlier iterations cost another 248, so "ours" (485) is worse than static+killer (407) at depth 6.
+
+**Q: Why does pruning save fewer nodes than the theoretical best?**
+A: At depth 6 the formula says 200, a perfect-order oracle on our real trees needs 215, our last iteration 236, and "ours" in total 485. So the gap in "ours" is mostly the repeated shallow searches; without them (static+killer, 407) it is ordering mistakes. Ties are minor: 11% of inner nodes, and an equal move still causes a cutoff.
+
+**Q: Why is there a delivery bonus?**
+A: Delivering switches the target, so race and interference drop and delivering could score lower than walking round the stop. Bonus 5, minus 0.5 per extra move. It changed none of the 50 sampled root moves (the stop is rarely in reach); it fixes the hand-made "deliver now" position.
+
+**Q: Where did ordering help most?**
+A: With the rival on or next to our path: static ordering cut nodes 49% against no ordering, compared with 37% when the rival was 2+ cells off it.
+
 ## Part D: LLM dispatcher
 
 **Q: What does the LLM actually do?**

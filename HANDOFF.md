@@ -436,3 +436,33 @@ Sessions 1-2 were built by M. Arsal Saeed on my behalf (see their entries above)
   - rerun the fuel-reserve experiment (`python -m oel.experiments.fuel_reserve`, ~1 min) and the demo (`run_all.py --quick`);
   - revisit the reserve-20 decision;
   - investigate the gap between real and planned cost (slips vs rival waits vs replans; `RunReport` has slips, waits, replans by kind).
+
+---
+
+## Turn 3 (sessions 1-2): Ali's part, M. Arsal Saeed (506676) in session 2, 2026-12-02
+### What happened in session 1
+- Session 1's code (`oel/game/window.py`, `minimax.py`, `positions.py`, `positions.json`) was committed from Laiba's account (commit 74b3694, message names Ali).
+- Its node table, tests, report section, viva notes and HANDOFF entry were not in the repo (origin checked with `git fetch`). They were **recreated in session 2**.
+### What I built
+- `alphabeta` in `oel/game/minimax.py` (same move and value as Minimax); `oel/game/ordering.py` (none, static, killer, iterative deepening; optional transposition table).
+- `choose_move` now defaults to Alpha-Beta with ordering `"ours"`.
+- Delivery fix in `window.py`; `oel/experiments/minimax_nodes.py`; `tests/test_minimax.py`, `tests/test_alphabeta.py`; `report/sections/part_c_minimax.md`, `part_c_alphabeta.md`; viva notes.
+### How to run it
+- `python -m oel.experiments.minimax_nodes` (also in `run_all.py`, quick and full; `--quick` caps the depth at 6).
+### Key results / numbers
+- Mean nodes at depth 6: Minimax 3,256; none 800; static 447; static+killer 407; ours 485; ours+table 395; theoretical best 200.
+- "ours" is NOT the cheapest: iterative deepening's earlier iterations cost more than they save at these depths. It exceeds Minimax in a few tiny trees (2/50 at depths 4-6).
+- Best root move tied: 2 / 14 / 18 / 36 / 32% at depths 2-6.
+- `pytest -q`: 169 passed. `run_all.py --quick`: 257 s (node-count step 37 s). An earlier run on the same laptop took 629 s because every step ran 2-4x slower; check the timing before the viva.
+### Files I created or changed
+- New: `oel/game/ordering.py`, `oel/experiments/minimax_nodes.py`, `tests/test_minimax.py`, `tests/test_alphabeta.py`, the two report sections, new tables and figure.
+- Changed: `oel/game/minimax.py`, `window.py`, `run_all.py`, `docs/viva_notes.md`, `CLAUDE.md`, regenerated `results/`.
+### Changes to other people's code (if any)
+- `evaluation.py` (Laiba) is unchanged, **but how her evaluation behaves inside the game is different**: `Game.evaluate` adds a bonus when the game ends by delivering the target, because the evaluation drops across a target switch. `DEFAULT_WEIGHTS`' comment "never gives up a delivery for position" did not hold in the search without this.
+### Known issues / TODOs
+- **Weight tuning (session 4) parameters:** the six weights **plus `DELIVERY_BONUS` (5) and `DELIVERY_DELAY_PENALTY` (0.5)**. `Game(...)` accepts `delivery_bonus=` / `delay_penalty=`; `choose_move` does not pass them through yet.
+- The delivery fix changes none of the 50 sampled root moves (only 3-5 have the stop in reach), so its evidence is the hand-made position.
+- The corridor hand-made position needs depth 3 or more.
+- Still to do in Turn 3: the real Alpha-Beta blocker in the simulator, slip analysis, weight tuning, 100-game tournament.
+### What the next person needs to know
+- Use `choose_move(state, depth)` for game decisions. For the rival pass a state with `to_move="rival"`.

@@ -1,0 +1,52 @@
+# Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97
+type,depth,algorithm,positions,mean_nodes,ci95,saved_vs_minimax_%,mean_final_iteration_nodes,mean_time_ms,eff_branching,first_move_cutoff_%,worse_than_minimax,mean_minimax_nodes,tied_best_root_%
+rival off our path (2+ cells),2,none,24,12.7,"[12, 14]",19.5,12.7,0.39,2.94,72.7,0,15.8,0.0
+rival off our path (2+ cells),2,static,24,12.0,"[11, 13]",23.7,12.0,0.41,2.84,98.1,0,15.8,0.0
+rival off our path (2+ cells),2,static+killer,24,12.0,"[11, 13]",23.7,12.0,0.37,2.84,98.1,0,15.8,0.0
+rival off our path (2+ cells),2,ours,24,15.8,"[15, 16]",0.3,10.9,0.54,3.37,98.5,13,15.8,0.0
+rival off our path (2+ cells),2,ours+table,24,15.8,"[15, 16]",0.3,10.9,0.53,3.37,98.5,13,15.8,0.0
+rival off our path (2+ cells),3,none,24,41.1,"[37, 46]",31.6,41.1,1.25,3.0,52.6,0,60.0,16.7
+rival off our path (2+ cells),3,static,24,34.9,"[32, 38]",41.8,34.9,1.07,2.82,77.7,0,60.0,16.7
+rival off our path (2+ cells),3,static+killer,24,34.8,"[31, 38]",42.1,34.8,1.09,2.82,81.0,0,60.0,16.7
+rival off our path (2+ cells),3,ours,24,47.6,"[45, 50]",20.7,31.8,1.58,3.2,91.0,3,60.0,16.7
+rival off our path (2+ cells),3,ours+table,24,47.6,"[45, 50]",20.7,31.8,1.57,3.2,91.0,3,60.0,16.7
+rival off our path (2+ cells),4,none,24,95.3,"[80, 113]",54.8,95.3,2.62,2.75,61.2,0,210.9,16.7
+rival off our path (2+ cells),4,static,24,83.6,"[71, 97]",60.4,83.6,2.57,2.65,92.2,0,210.9,16.7
+rival off our path (2+ cells),4,static+killer,24,79.6,"[68, 91]",62.2,79.6,2.34,2.62,94.6,0,210.9,16.7
+rival off our path (2+ cells),4,ours,24,109.5,"[102, 118]",48.1,61.9,3.53,2.91,93.8,2,210.9,16.7
+rival off our path (2+ cells),4,ours+table,24,106.0,"[99, 113]",49.8,58.4,3.58,2.88,93.0,2,210.9,16.7
+rival off our path (2+ cells),5,none,24,278.0,"[229, 335]",66.0,278.0,8.25,2.78,55.1,0,817.3,29.2
+rival off our path (2+ cells),5,static,24,199.6,"[169, 232]",75.6,199.6,6.38,2.59,86.1,0,817.3,29.2
+rival off our path (2+ cells),5,static+killer,24,190.6,"[164, 218]",76.7,190.6,6.36,2.57,93.7,0,817.3,29.2
+rival off our path (2+ cells),5,ours,24,256.9,"[238, 277]",68.6,147.4,8.93,2.77,95.1,2,817.3,29.2
+rival off our path (2+ cells),5,ours+table,24,230.5,"[214, 248]",71.8,124.5,7.92,2.7,93.9,2,817.3,29.2
+rival off our path (2+ cells),6,none,24,668.2,"[525, 831]",77.9,668.2,18.54,2.68,55.9,0,3028.4,25.0
+rival off our path (2+ cells),6,static,24,418.5,"[344, 500]",86.2,418.5,12.64,2.47,92.9,0,3028.4,25.0
+rival off our path (2+ cells),6,static+killer,24,373.3,"[320, 430]",87.7,373.3,12.03,2.44,93.2,0,3028.4,25.0
+rival off our path (2+ cells),6,ours,24,500.0,"[464, 538]",83.5,243.0,16.78,2.59,97.3,2,3028.4,25.0
+rival off our path (2+ cells),6,ours+table,24,405.3,"[377, 435]",86.6,174.8,12.83,2.49,96.0,2,3028.4,25.0
+rival on or next to our path,2,none,26,14.3,"[13, 16]",14.3,14.3,0.47,3.15,58.3,0,16.7,3.8
+rival on or next to our path,2,static,26,13.2,"[12, 15]",21.0,13.2,0.42,2.99,97.3,0,16.7,3.8
+rival on or next to our path,2,static+killer,26,13.2,"[12, 15]",21.0,13.2,0.42,2.99,97.3,0,16.7,3.8
+rival on or next to our path,2,ours,26,15.3,"[14, 16]",8.5,10.7,0.59,3.3,98.5,8,16.7,3.8
+rival on or next to our path,2,ours+table,26,15.3,"[14, 16]",8.5,10.7,0.51,3.3,98.5,8,16.7,3.8
+rival on or next to our path,3,none,26,44.3,"[39, 50]",31.1,44.3,1.34,3.08,57.5,0,64.4,11.5
+rival on or next to our path,3,static,26,35.7,"[32, 39]",44.6,35.7,1.13,2.84,84.5,0,64.4,11.5
+rival on or next to our path,3,static+killer,26,35.8,"[33, 39]",44.3,35.8,1.15,2.85,84.4,0,64.4,11.5
+rival on or next to our path,3,ours,26,46.0,"[43, 49]",28.6,30.7,1.52,3.15,91.3,3,64.4,11.5
+rival on or next to our path,3,ours+table,26,46.0,"[43, 49]",28.6,30.7,1.47,3.15,91.3,3,64.4,11.5
+rival on or next to our path,4,none,26,124.8,"[106, 146]",47.3,124.8,3.67,2.97,43.5,0,236.7,19.2
+rival on or next to our path,4,static,26,93.2,"[82, 105]",60.6,93.2,3.02,2.75,89.0,0,236.7,19.2
+rival on or next to our path,4,static+killer,26,91.0,"[80, 102]",61.6,91.0,3.12,2.73,81.2,0,236.7,19.2
+rival on or next to our path,4,ours,26,101.9,"[93, 111]",56.9,55.9,3.6,2.84,94.6,0,236.7,19.2
+rival on or next to our path,4,ours+table,26,98.7,"[90, 108]",58.3,52.7,3.43,2.81,93.9,0,236.7,19.2
+rival on or next to our path,5,none,26,347.2,"[288, 415]",62.6,347.2,11.26,2.91,53.9,0,927.3,42.3
+rival on or next to our path,5,static,26,210.1,"[181, 241]",77.3,210.1,7.25,2.62,85.7,0,927.3,42.3
+rival on or next to our path,5,static+killer,26,199.8,"[174, 228]",78.5,199.8,6.88,2.59,86.2,0,927.3,42.3
+rival on or next to our path,5,ours,26,240.3,"[219, 262]",74.1,138.4,8.53,2.72,94.1,0,927.3,42.3
+rival on or next to our path,5,ours+table,26,215.5,"[196, 235]",76.8,116.8,7.56,2.65,92.7,0,927.3,42.3
+rival on or next to our path,6,none,26,922.3,"[750, 1119]",73.4,922.3,27.43,2.85,41.0,0,3465.8,38.5
+rival on or next to our path,6,static,26,473.4,"[387, 569]",86.3,473.4,14.88,2.53,90.4,0,3465.8,38.5
+rival on or next to our path,6,static+killer,26,438.8,"[366, 517]",87.3,438.8,13.87,2.5,85.1,0,3465.8,38.5
+rival on or next to our path,6,ours,26,470.3,"[420, 523]",86.4,230.0,16.26,2.55,95.4,0,3465.8,38.5
+rival on or next to our path,6,ours+table,26,385.5,"[346, 428]",88.9,170.0,16.61,2.46,93.4,0,3465.8,38.5

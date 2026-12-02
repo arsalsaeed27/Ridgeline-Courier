@@ -167,6 +167,10 @@ features(state) -> dict            # progress, delivered, interference, race, mo
 evaluate(state, weights=None) -> float   # OUR point of view; +-1000 (win/loss), 0 (draw)
 DEFAULT_WEIGHTS                    # {feature: weight}
 
+# oel/game/window.py   Game(state, width=9, weights=None, delivery_bonus=5, delay_penalty=0.5)
+# oel/game/minimax.py  choose_move(state, depth, algorithm="alphabeta", ordering="ours") -> (move, value, stats)
+# oel/game/ordering.py VARIANTS: none, static, static+killer, ours, ours+table
+
 # oel/game/tuning.py   (play_fn(weights, seed) -> "win"|"draw"|"loss", a TOP-LEVEL function)
 grid_search(play_fn, weight_grid, n_games, seed) -> DataFrame
 coordinate_ascent(play_fn, start_weights, steps, n_games, seed) -> (best_weights, DataFrame)
