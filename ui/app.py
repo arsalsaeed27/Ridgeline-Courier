@@ -24,12 +24,12 @@ import views                          # noqa: E402
 from oel.config import TERRAINS, load_config, parse_cli   # noqa: E402
 from oel.llm import plans, tools      # noqa: E402
 from oel.search import registry       # noqa: E402
-from oel.search.registry import DEFAULT_HEURISTIC, DEFAULT_PLANNER, default_planner  # noqa: E402
-from oel.search.uninformed import ucs  # noqa: E402
+from oel.search.registry import DEFAULT_HEURISTIC, DEFAULT_PLANNER  # noqa: E402
 from oel.stamp import stamp           # noqa: E402
 from oel.world.constraints import PlanConstraints        # noqa: E402
 from oel.world.problem import DeliveryProblem            # noqa: E402
-from oel.world.simulator import RejoinReplanner, Simulator, greedy_blocker   # noqa: E402
+from oel.game.agent import AgentSettings, run_agent  # noqa: E402
+from oel.game.rival import RIVALS, make_simulator    # noqa: E402
 
 PLAN_ESTIMATE = "under 1 s with A* + h_ours + pruning; UCS / weak heuristics take 10-50 s on the full map"
 st.set_page_config(page_title="Ridgeline Courier", layout="wide")
@@ -131,18 +131,19 @@ sb.code("python run_all.py --quick " + " ".join(ARGV), language="bash")
 
 # ---------------------------------------------------------------- cached work
 @st.cache_data(show_spinner=False)
-def simulate_run(argv: tuple, plan_id: str) -> dict:
-    """Simulate a stored plan (slip + rival + rejoin/full replanning) and return the timeline."""
+def simulate_run(argv: tuple, plan_id: str, rival: str) -> dict:
+    """Run our decision loop on a stored plan (slip + the chosen rival) and return the timeline."""
     run_cfg = parse_cli(list(argv))
     rec = plans.load_plan(plan_id)
     problem = DeliveryProblem(run_cfg, constraints=PlanConstraints.from_dict(rec["constraints"]))
-    sim = Simulator(run_cfg, problem, np.random.default_rng(run_cfg.seed))
-    # full replans with the default planner; the local rejoin search stays UCS
-    rep = sim.run_plan(rec["actions"], RejoinReplanner(default_planner, ucs, run_cfg.rejoin_radius))
+    sim = make_simulator(run_cfg, problem, np.random.default_rng(run_cfg.seed), rival)
+    rep = run_agent(sim, rec["actions"], AgentSettings.from_config(run_cfg)).report
     return {"outcome": rep.outcome, "end_reason": rep.end_reason, "total_cost": rep.total_cost,
             "planned_cost": rep.planned_cost, "extra": rep.extra_cost_text(), "steps": rep.steps,
             "slips": rep.slips, "failed": rep.failed_moves, "waits": rep.waits,
-            "rejoins": rep.n_rejoin, "full": rep.n_full, "replans": rep.replans,
+            "rejoins": rep.n_rejoin, "full": rep.n_full,
+            # (game-search overrides happen on most steps: not drawn on the map)
+            "replans": [r for r in rep.replans if r["kind"] != "game_override"],
             "timeline": rep.timeline, "rival_path": [list(c) for c in rep.rival_path if c]}
 
 
@@ -274,13 +275,15 @@ with tab_sim:
         st.info("Make a feasible plan in the **Plan** tab first.")
     else:
         st.write(f"Plan `{rec['plan_id']}` (cost {rec['cost']:.0f}) in the real world: slip {cfg.slip}, "
-                 f"seed {cfg.seed}, placeholder rival, rejoin/full replanning.")
-        if st.button("Simulate (usually 10-90 s: full replans run UCS)", key="sim_btn", type="primary"):
+                 f"seed {cfg.seed}, our decision loop (replanning + Alpha-Beta near the rival).")
+        rival = st.selectbox("rival", [r for r in RIVALS], index=list(RIVALS).index(cfg.rival_policy),
+                             key="rival")
+        if st.button("Simulate (usually a few seconds)", key="sim_btn", type="primary"):
             with st.spinner("Simulating..."):
-                st.session_state["sim"] = simulate_run(ARGV, rec["plan_id"])
-                st.session_state["sim_key"] = (ARGV, rec["plan_id"])
+                st.session_state["sim"] = simulate_run(ARGV, rec["plan_id"], rival)
+                st.session_state["sim_key"] = (ARGV, rec["plan_id"], rival)
         sim = st.session_state.get("sim")
-        if sim and st.session_state.get("sim_key") == (ARGV, rec["plan_id"]):
+        if sim and st.session_state.get("sim_key") == (ARGV, rec["plan_id"], rival):
             m = st.columns(6)
             m[0].metric("outcome", sim["outcome"])
             m[1].metric("real cost", f"{sim['total_cost']:.0f}", sim["extra"])
@@ -293,21 +296,19 @@ with tab_sim:
                                                     [s[:2] for s in rec["path"]]), width="stretch")
             st.plotly_chart(views.fuel_time_figure(sim["timeline"], cfg.fuel_capacity), width="stretch")
 
-# ------------------------------------------------ Rival game (placeholder)
+# ------------------------------------------------ Rival game
 with tab_rival:
-    st.subheader("Rival game: Minimax / Alpha-Beta (Turn 3, Ali Salman Mustafa)")
-    st.info("Ali adds the adversarial search here: a local game window around the agent, Minimax and "
-            "Alpha-Beta with move ordering (rival search depth from the sidebar), node counts, and the "
-            "100-game tournament. Until then the rival is the PLACEHOLDER policy below.")
-    st.markdown("**Current placeholder rival (`greedy_blocker`):**")
-    st.code((greedy_blocker.__doc__ or "").strip(), language="text")
+    st.subheader("Rival game: Alpha-Beta blocker (Part C)")
+    st.markdown("Pick the rival in the **Simulate** tab. `alphabeta_blocker` searches a 9x9 window around "
+                "our agent at the instance's rival depth; see `report/sections/part_c_*.md`.")
+    st.code(sys.modules["oel.game.rival"].__doc__.strip(),
+            language="text")
     sim = st.session_state.get("sim")
     if sim and sim.get("rival_path"):
-        fig = views.base_map(cfg, "terrain", title="Where the placeholder rival went in the last simulation")
+        fig = views.base_map(cfg, "terrain", title="Where the rival went in the last simulation")
         views.add_path(fig, sim["rival_path"], "rival path", views.RIVAL, dash="dot")
         st.plotly_chart(fig, width="stretch")
-        st.caption(f"The agent waited {sim['waits']} step(s) for the rival in that run. A known quirk: "
-                   "the placeholder can park on the last undelivered stop.")
+        st.caption(f"The agent waited {sim['waits']} step(s) in that run.")
     else:
         st.caption("Run a simulation in the **Simulate** tab to see the rival's path here.")
 

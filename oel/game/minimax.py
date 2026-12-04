@@ -39,10 +39,10 @@ import math
 import time
 
 from oel.game.ordering import VARIANTS, Ordering
-from oel.game.window import DEFAULT_WIDTH, Game
+from oel.game.window import DEFAULT_WIDTH, DELIVERY_BONUS, DELIVERY_DELAY_PENALTY, Game
 
 DEFAULT_ALGORITHM = "alphabeta"
-DEFAULT_ORDERING = "ours"
+DEFAULT_ORDERING = "static+killer"    # cheapest without a table (alphabeta_nodes)
 EXACT, LOWER, UPPER = 0, 1, 2          # what a transposition-table value means
 
 
@@ -186,10 +186,13 @@ ALGORITHMS = {"minimax": minimax, "alphabeta": alphabeta}
 
 
 def choose_move(state, depth: int, algorithm: str = DEFAULT_ALGORITHM, width: int = DEFAULT_WIDTH,
-                weights: dict | None = None, ordering: str = DEFAULT_ORDERING):
+                weights: dict | None = None, ordering: str = DEFAULT_ORDERING,
+                delivery_bonus: float = DELIVERY_BONUS, delay_penalty: float = DELIVERY_DELAY_PENALTY):
     """Build the window game around `state` and search it. Returns (move, value, stats).
-    Default: Alpha-Beta with our ordering ("ours"). `ordering` is ignored by Minimax."""
-    game = Game(state, width=width, weights=weights)
+    Default: Alpha-Beta with the "static+killer" ordering. `ordering` is ignored by Minimax.
+    delivery_bonus / delay_penalty: the window game's two constants (tuned in session 4)."""
+    game = Game(state, width=width, weights=weights, delivery_bonus=delivery_bonus,
+                delay_penalty=delay_penalty)
     if algorithm == "alphabeta":
         move, value, stats = alphabeta(game, state, depth, ordering=ordering)
         stats["ordering"] = ordering

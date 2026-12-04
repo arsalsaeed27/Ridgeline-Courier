@@ -315,6 +315,32 @@ A: Delivering switches the target, so race and interference drop and delivering 
 **Q: Where did ordering help most?**
 A: With the rival on or next to our path: static ordering cut nodes 49% against no ordering, compared with 37% when the rival was 2+ cells off it.
 
+### The blocker, our decision loop and slips (Turn 3, session 3)
+
+**Q: What does the rival see and how does it move?**
+A: Our position, fuel, delivered parcels and the next 8 cells of our plan (an assumption). It runs Alpha-Beta at depth 6 on the 9x9 window as the minimiser. Outside the window it walks towards our planned cells, otherwise it could never reach us.
+
+**Q: How does our agent decide?**
+A: Before every step. Rival near: Alpha-Beta depth 4. Otherwise follow A*, rejoin after a slip, full replan if we left the corridor. After 3 waits: detour treating the rival as a wall.
+
+**Q: How often do you win?**
+A: Against the Alpha-Beta blocker at slip 0.25: 0 of 30. Mostly draws because it holds a passage and we wait. Against the old greedy rival about 30%.
+
+**Q: Did the game search help?**
+A: No. Against the greedy rival the loop without the deadlock rule wins 7%, plain replanning 30%. The window search often rates waiting best, because the evaluation scores the square we reach and within 2 of our moves no square is better.
+
+**Q: Why not make the rival weaker?**
+A: The result is a finding about a rival with our speed and our route. Changing it to win more would answer a different question.
+
+**Q: Why is the real cost so far above 353?**
+A: Without slips or rival it is exactly 353 (30/30). Slip alone: finished games cost 721 (+368), and 12 of 30 strand. The rival mostly stops us finishing, so its cost cannot be measured on whole deliveries.
+
+**Q: What breaks at slip 0.5?**
+A: 40% of games strand and none is won. The plan assumes every move succeeds; slips burn the fuel margin.
+
+**Q: How can --quick finish in time after a live change?**
+A: Each experiment declares which settings and code files it depends on; a hash of those is its key. Same key: saved results are copied back. New key: recompute, often in a reduced form written to *_quick files stamped "QUICK, n=...". Slow side studies are skipped and say so. Measured: unchanged 8 s, slip 84 s, moved stop 163 s, no hills 178 s.
+
 ## Part D: LLM dispatcher
 
 **Q: What does the LLM actually do?**

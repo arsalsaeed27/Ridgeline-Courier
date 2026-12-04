@@ -104,8 +104,9 @@ def sampled_positions(cfg, n: int = 50) -> list:
     rng = np.random.default_rng(BASE_SEED + SEED_OFFSET)
     chosen = sorted(rng.choice(len(pool), size=min(n, len(pool)), replace=False))
     positions = [pool[i] for i in chosen]
-    store[key] = [to_dict(s) for s in positions]
-    POSITIONS_FILE.write_text(json.dumps(store, indent=1))
+    if not cfg.overrides:                 # a live change doesn't add to the committed file
+        store[key] = [to_dict(s) for s in positions]
+        POSITIONS_FILE.write_text(json.dumps(store, indent=1))
     return [dataclasses.replace(s, ctx=ctx) for s in positions]
 
 

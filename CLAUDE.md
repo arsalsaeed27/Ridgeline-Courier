@@ -168,7 +168,11 @@ evaluate(state, weights=None) -> float   # OUR point of view; +-1000 (win/loss),
 DEFAULT_WEIGHTS                    # {feature: weight}
 
 # oel/game/window.py   Game(state, width=9, weights=None, delivery_bonus=5, delay_penalty=0.5)
-# oel/game/minimax.py  choose_move(state, depth, algorithm="alphabeta", ordering="ours") -> (move, value, stats)
+# oel/game/minimax.py  choose_move(state, depth, algorithm="alphabeta", ordering="static+killer",
+#                      delivery_bonus=5, delay_penalty=0.5) -> (move, value, stats)
+# oel/game/rival.py    RIVALS: none, greedy_blocker, alphabeta_blocker; make_simulator(cfg, problem, rng, rival)
+# oel/game/agent.py    run_agent(sim, plan_actions, AgentSettings) -> AgentRun(report, log, triggers)
+# oel/experiments/depcache.py  Experiment(name, run, fields, code, reduced_n, full_only); add new ones in run_all.py
 # oel/game/ordering.py VARIANTS: none, static, static+killer, ours, ours+table
 
 # oel/game/tuning.py   (play_fn(weights, seed) -> "win"|"draw"|"loss", a TOP-LEVEL function)

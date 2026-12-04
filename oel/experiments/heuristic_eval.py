@@ -43,6 +43,11 @@ TEXT_MUTED = "#52514e"
 GRID = "#e4e3df"
 
 
+def _with_reserve(cfg, reserve: int):
+    """The live config with this planning reserve."""
+    return dataclasses.replace(cfg, fuel_reserve=reserve if cfg.use_fuel else 0)
+
+
 # ---------------------------------------------------------------- 1. admissibility
 def _random_walk_states(problem, rng, k: int, max_len: int) -> list:
     """k reachable states: random legal moves from the start (the start itself is always included)."""
@@ -81,7 +86,7 @@ def _true_cost(problem, state, prune: bool) -> float:
     return ucs(problem.replan_from(state), prune_dominated=prune).cost
 
 
-def admissibility(quick: bool, log) -> pd.DataFrame:
+def admissibility(cfg, log) -> pd.DataFrame:
     rng = np.random.default_rng(BASE_SEED + 2000)
     settings = []
     for fuel in (False, True):
@@ -89,8 +94,8 @@ def admissibility(quick: bool, log) -> pd.DataFrame:
             p = DeliveryProblem(cfg)
             settings.append((f"small, fuel {'ON' if fuel else 'OFF'}", p,
                              _random_walk_states(p, rng, 10, 15), False))
-    full = DeliveryProblem(parse_cli(["--fuel-reserve", "0"]))
-    n_full = 10 if quick else 30
+    full = DeliveryProblem(_with_reserve(cfg, 0))
+    n_full = 10 if cfg.quick else 30
     settings.append(("full map", full, _random_walk_states(full, rng, n_full, 60) + _tunnel_states(full), True))
 
     counts = {}   # (setting, heuristic) -> [states, violations, max_over, sum_ratio, n_ratio]
@@ -140,16 +145,16 @@ class EdgeChecker:
         return out
 
 
-def consistency(quick: bool) -> pd.DataFrame:
+def consistency(cfg) -> pd.DataFrame:
     scopes = [("small, fuel ON (30)", [DeliveryProblem(c) for c in small_instances(30, radius=3, use_fuel=True)])]
-    full_names = ["h_mst", "h_ours"] if quick else ["h_manhattan_raw", "h_manhattan", "h_farthest", "h_mst", "h_ours"]
+    full_names = ["h_mst", "h_ours"] if cfg.quick else ["h_manhattan_raw", "h_manhattan", "h_farthest", "h_mst", "h_ours"]
     rows = []
     for name in ["h_manhattan_raw", "h_manhattan", "h_farthest", "h_mst", "h_ours"]:
         h = CHECKED[name]
         problems = list(scopes[0][1])
         groups = [(scopes[0][0], problems)]
         if name in full_names:
-            groups.append(("full map, reserve 0", [DeliveryProblem(parse_cli(["--fuel-reserve", "0"]))]))
+            groups.append(("full map, reserve 0", [DeliveryProblem(_with_reserve(cfg, 0))]))
         for scope, probs in groups:
             edges = violations = 0
             worst = 0.0
@@ -177,12 +182,20 @@ PLANNERS = [
 ]
 
 
-def comparison(quick: bool, log) -> pd.DataFrame:
+# too slow for a --quick rerun after a live change (full mode only)
+SLOW = {"UCS", "A* + h_manhattan", "A* + h_farthest"}
+
+
+def comparison(config, log, reduced: bool = False) -> pd.DataFrame:
+    quick = config.quick
     rows = []
     for reserve in (0, 20):
-        cfg = parse_cli(["--fuel-reserve", str(reserve)])
-        optimum = None
+        cfg = _with_reserve(config, reserve)
+        # the reference optimum: UCS; reduced: A* + h_ours + pruning (proven equal, much faster)
+        optimum = ucs(DeliveryProblem(cfg), prune_dominated=True).cost if reduced else None
         for name, planner, kwargs in PLANNERS:
+            if reduced and name in SLOW:
+                continue
             res = run_timed(planner, DeliveryProblem(cfg), measure_memory=not quick, **kwargs)
             if name == "UCS":
                 optimum = res.cost
@@ -235,11 +248,13 @@ ABLATION = [
 ]
 
 
-def ablation(adm: pd.DataFrame) -> pd.DataFrame:
-    cfg = parse_cli(["--fuel-reserve", "0"])
+def ablation(config, adm: pd.DataFrame, reduced: bool = False) -> pd.DataFrame:
+    cfg = _with_reserve(config, 0)
     optimum = ucs(DeliveryProblem(cfg), prune_dominated=True).cost
     rows = []
     for label, h in ABLATION:
+        if reduced and h is h_farthest:
+            continue
         res = astar(DeliveryProblem(cfg), heuristic=h)
         checks = adm[adm.heuristic == h.__name__]
         rows.append({"variant": label, "heuristic": h.__name__,
@@ -252,19 +267,19 @@ def ablation(adm: pd.DataFrame) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------- entry point
-def run(cfg, log):
+def run(cfg, log, reduced: bool = False):
     t0 = time.perf_counter()
-    adm = admissibility(cfg.quick, log)
+    adm = admissibility(cfg, log)
     save_table(adm, "heuristic_admissibility")
     log.info("admissibility (h <= true cost-to-go):\n%s", adm.to_string(index=False))
-    con = consistency(cfg.quick)
+    con = consistency(cfg)
     save_table(con, "heuristic_consistency")
     log.info("consistency (h(s) <= c + h(s')):\n%s", con.to_string(index=False))
-    comp = comparison(cfg.quick, log)
+    comp = comparison(cfg, log, reduced)
     save_table(comp, "heuristic_comparison")
     plot_nodes(comp)
     log.info("main comparison:\n%s", comp.to_string(index=False))
-    abl = ablation(adm)
+    abl = ablation(cfg, adm, reduced)
     save_table(abl, "heuristic_ablation")
     log.info("ablation:\n%s", abl.to_string(index=False))
     log.info("heuristic evaluation done in %.0f s", time.perf_counter() - t0)

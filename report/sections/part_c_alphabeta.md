@@ -24,8 +24,8 @@ Mean nodes, and % saved against Minimax:
 | Minimax | 16.3 | 62.3 | 224.3 | 874.5 | 3,255.9 |
 | none | 13.5 (17%) | 42.8 (31%) | 110.7 (51%) | 314.0 (64%) | 800.3 (75%) |
 | static | 12.6 (22%) | 35.3 (43%) | 88.6 (61%) | 205.1 (77%) | 447.0 (86%) |
-| static+killer | 12.6 (22%) | 35.3 (43%) | 85.5 (62%) | 195.4 (78%) | 407.4 (88%) |
-| ours (default) | 15.5 (5%) | 46.8 (25%) | 105.6 (53%) | 248.3 (72%) | 484.6 (85%) |
+| static+killer (default) | 12.6 (22%) | 35.3 (43%) | 85.5 (62%) | 195.4 (78%) | 407.4 (88%) |
+| ours | 15.5 (5%) | 46.8 (25%) | 105.6 (53%) | 248.3 (72%) | 484.6 (85%) |
 | ours+table | 15.5 (5%) | 46.8 (25%) | 102.2 (54%) | 222.7 (75%) | 395.0 (88%) |
 | theoretical best | 10.2 | 25.5 | 49.0 | 108.7 | 200.1 |
 
@@ -47,7 +47,7 @@ Times are in the tables. They depend on the machine, so compare nodes.
 - **Iterative deepening does not pay for itself here.** "ours" visits 19% *more* nodes than static+killer at depth 6. Its last iteration is much better (236 nodes), but the five shallower searches add another 248.
 - **The transposition table** (separate row) saves 18% against "ours" at depth 6 and nothing at depths 2–3.
 
-We keep "ours" as the default game search, as planned for later sessions. On node count alone static+killer is better than "ours", and the table variant is best at depth 6. Iterative deepening would matter with a time limit per move (a usable move after every iteration), which we have not implemented or measured.
+The default game search is **static+killer** (changed in session 3 for this reason); "ours" stays as a reported variant. On node count static+killer is better than "ours", and the table variant is best at depth 6. Iterative deepening would matter with a time limit per move (a usable move after every iteration), which we have not implemented or measured.
 
 **Never more nodes than Minimax?** True for every position without iterative deepening, and for the last iteration with it. The total over all iterations exceeds Minimax in some tiny trees: 21/50 positions at depth 2, 6/50 at depth 3, 2/50 at depths 4–6.
 

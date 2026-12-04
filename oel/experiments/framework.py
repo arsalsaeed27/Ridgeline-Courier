@@ -52,6 +52,10 @@ FEASIBILITY_STATES = 2_000_000    # memory cap for the feasibility check of a dr
 FEASIBILITY_RESERVE = 20          # a drawn scenario must be feasible with this planning reserve
 
 
+# set by run_all.py for a live change: new cache rows then go to cache/local/ (not committed)
+LIVE = False
+
+
 # ---------------------------------------------------------------- variants
 @dataclasses.dataclass(frozen=True)
 class Variant:
@@ -133,6 +137,9 @@ def make_scenarios(n: int = 30, base_cfg=None, vary_start: bool = False, seed: i
                  "base": {k: v for k, v in planning_fingerprint(base).items() if k not in ("stops", "reserve")}})
     path = CACHE_DIR / "scenario_sets.json"     # (separate from the row caches)
     store = json.loads(path.read_text()) if path.exists() else {}
+    local = CACHE_DIR / "local" / "scenario_sets.json"
+    if local.exists():
+        store.update(json.loads(local.read_text()))
     if key in store:
         out = []
         for i, entry in enumerate(store[key]):
@@ -143,7 +150,9 @@ def make_scenarios(n: int = 30, base_cfg=None, vary_start: bool = False, seed: i
         return out
     out = [make_scenario(i, base, vary_start, seed) for i in range(n)]
     store[key] = [{"start": list(s.start), "stops": [list(c) for c in s.stops]} for s in out]
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    if LIVE:
+        path, store = local, {key: store[key]}
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(store, indent=1))
     return out
 
@@ -214,21 +223,28 @@ class RowCache:
     """{key: row} stored in oel/experiments/cache/<name>.json. Only the parent process writes."""
 
     def __init__(self, name: str):
-        self.path = CACHE_DIR / f"{name}.json"
-        self.rows = json.loads(self.path.read_text()) if self.path.exists() else {}
+        committed = CACHE_DIR / f"{name}.json"
+        local = CACHE_DIR / "local" / f"{name}.json"
+        self.rows = {}
+        for path in (committed, local):
+            if path.exists():
+                self.rows.update(json.loads(path.read_text()))
+        # where new rows are written: only the rows of that file, plus the new ones
+        self.path = local if LIVE else committed
+        self.own = json.loads(self.path.read_text()) if self.path.exists() else {}
         self.dirty = False
 
     def get(self, key):
         return self.rows.get(key)
 
     def put(self, key, row):
-        self.rows[key] = row
+        self.rows[key] = self.own[key] = row
         self.dirty = True
 
     def save(self):
         if self.dirty:
-            CACHE_DIR.mkdir(parents=True, exist_ok=True)
-            self.path.write_text(json.dumps(self.rows, indent=0, sort_keys=True))
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            self.path.write_text(json.dumps(self.own, indent=0, sort_keys=True))
             self.dirty = False
 
 

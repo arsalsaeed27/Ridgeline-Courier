@@ -1,0 +1,7 @@
+# Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97
+reserve,planned_cost,runs,wins,draws,losses,win_rate,win_ci_low,win_ci_high,mean_cost_won,mean_replans,mean_full_replans,mean_waits,mean_slips,deadlocks,mean_sim_runtime_s
+0,329.0,30,0,19,11,0.0,0.0,0.114,,23.8,1.27,378.0,22.1,22,2.1
+5,329.0,30,0,22,8,0.0,0.0,0.114,,29.4,1.53,419.9,27.8,25,3.0
+10,353.0,30,0,26,4,0.0,0.0,0.114,,26.6,0.93,477.6,24.7,29,3.3
+15,353.0,30,0,24,6,0.0,0.0,0.114,,33.0,1.07,420.1,26.5,24,2.8
+20,353.0,30,0,24,6,0.0,0.0,0.114,,21.2,1.1,441.0,22.7,26,4.7

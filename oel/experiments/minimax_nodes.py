@@ -17,6 +17,7 @@ Outputs (stamped):
 """
 from __future__ import annotations
 
+import dataclasses
 import math
 import time
 
@@ -26,6 +27,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
+from oel.config import load_config
 from oel.experiments.stats import bootstrap_mean_ci
 from oel.game.minimax import alphabeta, effective_branching_factor, minimax
 from oel.game.ordering import VARIANTS, Ordering
@@ -36,6 +38,8 @@ from oel.stamp import save_fig, save_table
 N_POSITIONS = 50
 MIN_DEPTH = 2
 QUICK_MAX_DEPTH = 6             # a live change of --rival-depth above this is full mode only
+REDUCED_POSITIONS = 10          # after a live change --quick: fewer positions, shallower,
+REDUCED_MAX_DEPTH = 4           # and without the delivery-fix and gap analyses
 ON_PATH = 1                     # rival within 1 cell (Manhattan) of a path cell = "on our path"
 MINIMAX = "minimax"
 BEST_CASE = "theoretical best"
@@ -275,16 +279,8 @@ def plot(table: pd.DataFrame):
     return path
 
 
-def run(cfg, log):
-    t0 = time.perf_counter()
-    depths = depths_for(cfg)
-    positions = sampled_positions(cfg, N_POSITIONS)
-    runs = search_all(positions, depths)
-    table = main_table(runs)
-    save_table(minimax_table(runs), "minimax_nodes")
-    save_table(table, "alphabeta_nodes")
-    save_table(by_position_table(runs), "alphabeta_by_position")
-    save_table(runs.round(3), "alphabeta_runs")
+def analyses(positions, runs, depths, log) -> None:
+    """The two analyses that only the full-size run does."""
     summary, changes = delivery_fix_changes(positions, depths)
     if len(changes) == 0:
         changes = pd.DataFrame(columns=["depth", "position", "move_before", "move_after", "reason"])
@@ -293,10 +289,28 @@ def run(cfg, log):
     gap = gap_table(runs, positions, max(depths))
     save_table(gap, "alphabeta_gap")
     log.info("why above the theoretical best:\n%s", gap.to_string(index=False))
+    log.info("root moves changed by the delivery bonus:\n%s", summary.to_string(index=False))
+
+
+def run(cfg, log, reduced: bool = False):
+    t0 = time.perf_counter()
+    depths = depths_for(cfg)
+    if reduced:
+        depths = range(MIN_DEPTH, min(max(depths), REDUCED_MAX_DEPTH) + 1)
+    # positions come from runs at the INSTANCE slip, so --slip doesn't change the node counts
+    positions = sampled_positions(dataclasses.replace(cfg, slip=load_config().slip),
+                                  REDUCED_POSITIONS if reduced else N_POSITIONS)
+    runs = search_all(positions, depths)
+    table = main_table(runs)
+    save_table(minimax_table(runs), "minimax_nodes")
+    save_table(table, "alphabeta_nodes")
+    save_table(by_position_table(runs), "alphabeta_by_position")
+    save_table(runs.round(3), "alphabeta_runs")
+    if not reduced:
+        analyses(positions, runs, depths, log)
     plot(table)
     log.info("Minimax nodes:\n%s", minimax_table(runs).to_string(index=False))
     log.info("Minimax vs Alpha-Beta:\n%s", table.to_string(index=False))
-    log.info("root moves changed by the delivery bonus:\n%s", summary.to_string(index=False))
     log.info("node-count experiment: %.0f s", time.perf_counter() - t0)
     return table
 

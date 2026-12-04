@@ -106,6 +106,13 @@ class Config:
     use_tunnels: bool = True
     use_hills: bool = True
     # run options
+    # Part C: which rival the experiments play against (oel/game/rival.py), and our decision
+    # loop (oel/game/agent.py)
+    rival_policy: str = "alphabeta_blocker"
+    agent_depth: int = 4           # plies of our Alpha-Beta when the rival is near
+    near_agent: int = 2            # "near": Manhattan distance of the rival to our cell ...
+    near_path: int = 3             # ... or to one of our next 3 planned cells (same distance)
+    stall_limit: int = 3           # waits in a row before the deadlock rule replans
     quick: bool = False
     seed: int = BASE_SEED
     instance_id: str = INSTANCE_ID
@@ -193,6 +200,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--stop", action="append", default=[], metavar="IDX=R,C",
                    help="move delivery stop IDX to cell (R,C); repeatable")
     p.add_argument("--rival-depth", type=int, help="rival search depth (>= 1)")
+    p.add_argument("--rival", choices=["none", "greedy_blocker", "alphabeta_blocker"],
+                   help="rival policy in the simulator")
+    p.add_argument("--agent-depth", type=int, help="our game-search depth near the rival (>= 1)")
     p.add_argument("--fuel-capacity", type=int, help="fuel tank size (>= 1)")
     p.add_argument("--fuel-reserve", type=int,
                    help="planning safety margin: plans never go below this fuel (0..capacity-1)")
@@ -234,6 +244,16 @@ def parse_cli(argv=None, data_dir: Path = DATA_DIR) -> Config:
             raise ValueError("--rival-depth must be >= 1")
         cfg.rival_depth = args.rival_depth
         cfg.overrides.append(f"rival_depth={args.rival_depth}")
+
+    if args.rival is not None:
+        cfg.rival_policy = args.rival
+        cfg.overrides.append(f"rival={args.rival}")
+
+    if args.agent_depth is not None:
+        if args.agent_depth < 1:
+            raise ValueError("--agent-depth must be >= 1")
+        cfg.agent_depth = args.agent_depth
+        cfg.overrides.append(f"agent_depth={args.agent_depth}")
 
     if args.fuel_capacity is not None:
         if args.fuel_capacity < 1:

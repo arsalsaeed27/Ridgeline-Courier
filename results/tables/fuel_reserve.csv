@@ -1,7 +1,7 @@
 # Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97
-reserve,planned_cost,runs,wins,draws,losses,win_rate,win_ci_low,win_ci_high,mean_cost_won,mean_replans,mean_full_replans,mean_waits,mean_slips,mean_sim_runtime_s
-0,329.0,30,6,4,20,0.2,0.095,0.373,587.3,35.2,3.13,65.7,35.6,0.7
-5,329.0,30,10,5,15,0.333,0.192,0.512,606.7,43.0,3.23,80.1,43.4,1.0
-10,353.0,30,16,7,7,0.533,0.361,0.698,617.8,48.9,3.23,110.1,48.6,1.1
-15,353.0,30,17,7,6,0.567,0.392,0.726,638.0,53.7,3.83,97.8,53.6,1.2
-20,353.0,30,14,8,8,0.467,0.302,0.639,677.1,58.4,5.6,104.6,58.2,1.4
+reserve,planned_cost,runs,wins,draws,losses,win_rate,win_ci_low,win_ci_high,mean_cost_won,mean_replans,mean_full_replans,mean_waits,mean_slips,deadlocks,mean_sim_runtime_s
+0,329.0,30,0,19,11,0.0,0.0,0.114,,23.8,1.27,378.0,22.1,22,2.1
+5,329.0,30,0,22,8,0.0,0.0,0.114,,29.4,1.53,419.9,27.8,25,3.0
+10,353.0,30,0,26,4,0.0,0.0,0.114,,26.6,0.93,477.6,24.7,29,3.3
+15,353.0,30,0,24,6,0.0,0.0,0.114,,33.0,1.07,420.1,26.5,24,2.8
+20,353.0,30,0,24,6,0.0,0.0,0.114,,21.2,1.1,441.0,22.7,26,4.7

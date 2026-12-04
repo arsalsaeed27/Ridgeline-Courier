@@ -1,0 +1,1502 @@
+# Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97
+position,type,depth,tied_best,algorithm,move,value,nodes,final_nodes,time_ms,ebf,cutoffs,first_move_cutoffs,minimax_nodes,best_case_nodes
+0,rival on or next to our path,2,False,minimax,S,0.299,10,10,0.545,2.541,0,0,10,7.624
+0,rival on or next to our path,2,False,none,S,0.299,8,8,0.36,2.193,2,2,10,7.624
+0,rival on or next to our path,2,False,static,S,0.299,8,8,0.318,2.193,2,2,10,7.624
+0,rival on or next to our path,2,False,static+killer,S,0.299,8,8,0.266,2.193,2,2,10,7.624
+0,rival on or next to our path,2,False,ours,S,0.299,12,8,0.437,2.854,2,2,10,7.624
+0,rival on or next to our path,2,False,ours+table,S,0.299,12,8,0.62,2.854,2,2,10,7.624
+1,rival off our path (2+ cells),2,False,minimax,E,1.697,21,21,1.194,4.0,0,0,21,12.0
+1,rival off our path (2+ cells),2,False,none,E,1.697,15,15,0.83,3.275,2,2,21,12.0
+1,rival off our path (2+ cells),2,False,static,E,1.697,15,15,0.932,3.275,2,2,21,12.0
+1,rival off our path (2+ cells),2,False,static+killer,E,1.697,15,15,0.904,3.275,2,2,21,12.0
+1,rival off our path (2+ cells),2,False,ours,E,1.697,17,12,0.658,3.531,3,3,21,12.0
+1,rival off our path (2+ cells),2,False,ours+table,E,1.697,17,12,0.6,3.531,3,3,21,12.0
+2,rival off our path (2+ cells),2,False,minimax,WAIT,0.648,13,13,0.418,3.0,0,0,13,9.0
+2,rival off our path (2+ cells),2,False,none,WAIT,0.648,12,12,0.709,2.854,1,1,13,9.0
+2,rival off our path (2+ cells),2,False,static,WAIT,0.648,11,11,0.697,2.702,2,2,13,9.0
+2,rival off our path (2+ cells),2,False,static+killer,WAIT,0.648,11,11,0.661,2.702,2,2,13,9.0
+2,rival off our path (2+ cells),2,False,ours,WAIT,0.648,15,10,0.747,3.275,3,3,13,9.0
+2,rival off our path (2+ cells),2,False,ours+table,WAIT,0.648,15,10,0.767,3.275,3,3,13,9.0
+3,rival on or next to our path,2,False,minimax,W,2.61,19,19,0.627,3.772,0,0,19,11.316
+3,rival on or next to our path,2,False,none,W,2.61,18,18,0.599,3.653,1,0,19,11.316
+3,rival on or next to our path,2,False,static,W,2.61,15,15,0.558,3.275,1,1,19,11.316
+3,rival on or next to our path,2,False,static+killer,W,2.61,15,15,0.548,3.275,1,1,19,11.316
+3,rival on or next to our path,2,False,ours,W,2.61,15,11,0.602,3.275,2,2,19,11.316
+3,rival on or next to our path,2,False,ours+table,W,2.61,15,11,0.709,3.275,2,2,19,11.316
+4,rival off our path (2+ cells),2,False,minimax,E,5.854,13,13,0.599,3.0,0,0,13,9.0
+4,rival off our path (2+ cells),2,False,none,E,5.854,11,11,0.438,2.702,2,2,13,9.0
+4,rival off our path (2+ cells),2,False,static,E,5.854,10,10,0.471,2.541,3,3,13,9.0
+4,rival off our path (2+ cells),2,False,static+killer,E,5.854,10,10,0.462,2.541,3,3,13,9.0
+4,rival off our path (2+ cells),2,False,ours,E,5.854,15,10,0.817,3.275,3,3,13,9.0
+4,rival off our path (2+ cells),2,False,ours+table,E,5.854,15,10,0.895,3.275,3,3,13,9.0
+5,rival off our path (2+ cells),2,False,minimax,E,9.498,9,9,0.425,2.372,0,0,9,7.117
+5,rival off our path (2+ cells),2,False,none,E,9.498,9,9,0.442,2.372,2,2,9,7.117
+5,rival off our path (2+ cells),2,False,static,E,9.498,9,9,0.275,2.372,2,2,9,7.117
+5,rival off our path (2+ cells),2,False,static+killer,E,9.498,9,9,0.266,2.372,2,2,9,7.117
+5,rival off our path (2+ cells),2,False,ours,E,9.498,14,9,0.504,3.14,3,3,9,7.117
+5,rival off our path (2+ cells),2,False,ours+table,E,9.498,14,9,1.226,3.14,3,3,9,7.117
+6,rival on or next to our path,2,False,minimax,S,0.299,10,10,0.745,2.541,0,0,10,7.624
+6,rival on or next to our path,2,False,none,S,0.299,8,8,0.602,2.193,2,2,10,7.624
+6,rival on or next to our path,2,False,static,S,0.299,8,8,0.4,2.193,2,2,10,7.624
+6,rival on or next to our path,2,False,static+killer,S,0.299,8,8,0.582,2.193,2,2,10,7.624
+6,rival on or next to our path,2,False,ours,S,0.299,12,8,0.588,2.854,2,2,10,7.624
+6,rival on or next to our path,2,False,ours+table,S,0.299,12,8,0.667,2.854,2,2,10,7.624
+7,rival off our path (2+ cells),2,False,minimax,S,2.951,13,13,0.759,3.0,0,0,13,9.0
+7,rival off our path (2+ cells),2,False,none,S,2.951,9,9,0.363,2.372,2,2,13,9.0
+7,rival off our path (2+ cells),2,False,static,S,2.951,9,9,0.459,2.372,2,2,13,9.0
+7,rival off our path (2+ cells),2,False,static+killer,S,2.951,9,9,0.374,2.372,2,2,13,9.0
+7,rival off our path (2+ cells),2,False,ours,S,2.951,13,9,0.599,3.0,2,2,13,9.0
+7,rival off our path (2+ cells),2,False,ours+table,S,2.951,13,9,0.514,3.0,2,2,13,9.0
+8,rival off our path (2+ cells),2,False,minimax,WAIT,1.042,11,11,0.323,2.702,0,0,11,8.105
+8,rival off our path (2+ cells),2,False,none,WAIT,1.042,11,11,0.814,2.702,3,3,11,8.105
+8,rival off our path (2+ cells),2,False,static,WAIT,1.042,11,11,0.638,2.702,3,3,11,8.105
+8,rival off our path (2+ cells),2,False,static+killer,WAIT,1.042,11,11,0.673,2.702,3,3,11,8.105
+8,rival off our path (2+ cells),2,False,ours,WAIT,1.042,17,11,1.274,3.531,4,4,11,8.105
+8,rival off our path (2+ cells),2,False,ours+table,WAIT,1.042,17,11,1.347,3.531,4,4,11,8.105
+9,rival off our path (2+ cells),2,False,minimax,S,0.298,16,16,0.946,3.405,0,0,16,10.215
+9,rival off our path (2+ cells),2,False,none,S,0.298,12,12,0.518,2.854,2,0,16,10.215
+9,rival off our path (2+ cells),2,False,static,S,0.298,10,10,0.46,2.541,2,2,16,10.215
+9,rival off our path (2+ cells),2,False,static+killer,S,0.298,10,10,0.448,2.541,2,2,16,10.215
+9,rival off our path (2+ cells),2,False,ours,S,0.298,14,10,1.56,3.14,2,2,16,10.215
+9,rival off our path (2+ cells),2,False,ours+table,S,0.298,14,10,1.649,3.14,2,2,16,10.215
+10,rival off our path (2+ cells),2,False,minimax,S,-0.021,19,19,0.835,3.772,0,0,19,11.316
+10,rival off our path (2+ cells),2,False,none,S,-0.021,13,13,0.52,3.0,2,0,19,11.316
+10,rival off our path (2+ cells),2,False,static,S,-0.021,15,15,0.651,3.275,1,1,19,11.316
+10,rival off our path (2+ cells),2,False,static+killer,S,-0.021,15,15,0.607,3.275,1,1,19,11.316
+10,rival off our path (2+ cells),2,False,ours,S,-0.021,15,11,0.58,3.275,2,2,19,11.316
+10,rival off our path (2+ cells),2,False,ours+table,S,-0.021,15,11,0.59,3.275,2,2,19,11.316
+11,rival off our path (2+ cells),2,False,minimax,E,1.642,17,17,0.533,3.531,0,0,17,10.593
+11,rival off our path (2+ cells),2,False,none,E,1.642,13,13,0.396,3.0,2,2,17,10.593
+11,rival off our path (2+ cells),2,False,static,E,1.642,11,11,0.368,2.702,3,3,17,10.593
+11,rival off our path (2+ cells),2,False,static+killer,E,1.642,11,11,0.378,2.702,3,3,17,10.593
+11,rival off our path (2+ cells),2,False,ours,E,1.642,16,11,0.564,3.405,3,3,17,10.593
+11,rival off our path (2+ cells),2,False,ours+table,E,1.642,16,11,0.578,3.405,3,3,17,10.593
+12,rival on or next to our path,2,False,minimax,E,7.295,19,19,0.632,3.772,0,0,19,11.316
+12,rival on or next to our path,2,False,none,E,7.295,14,14,0.448,3.14,2,1,19,11.316
+12,rival on or next to our path,2,False,static,E,7.295,12,12,0.423,2.854,2,1,19,11.316
+12,rival on or next to our path,2,False,static+killer,E,7.295,12,12,0.439,2.854,2,1,19,11.316
+12,rival on or next to our path,2,False,ours,E,7.295,16,12,0.601,3.405,2,1,19,11.316
+12,rival on or next to our path,2,False,ours+table,E,7.295,16,12,0.589,3.405,2,1,19,11.316
+13,rival on or next to our path,2,False,minimax,S,0.299,10,10,0.289,2.541,0,0,10,7.624
+13,rival on or next to our path,2,False,none,S,0.299,8,8,0.24,2.193,2,2,10,7.624
+13,rival on or next to our path,2,False,static,S,0.299,8,8,0.252,2.193,2,2,10,7.624
+13,rival on or next to our path,2,False,static+killer,S,0.299,8,8,0.253,2.193,2,2,10,7.624
+13,rival on or next to our path,2,False,ours,S,0.299,12,8,0.407,2.854,2,2,10,7.624
+13,rival on or next to our path,2,False,ours+table,S,0.299,12,8,0.81,2.854,2,2,10,7.624
+14,rival off our path (2+ cells),2,False,minimax,N,-0.822,16,16,0.898,3.405,0,0,16,10.215
+14,rival off our path (2+ cells),2,False,none,N,-0.822,12,12,0.676,2.854,2,0,16,10.215
+14,rival off our path (2+ cells),2,False,static,N,-0.822,13,13,1.316,3.0,1,1,16,10.215
+14,rival off our path (2+ cells),2,False,static+killer,N,-0.822,13,13,1.384,3.0,1,1,16,10.215
+14,rival off our path (2+ cells),2,False,ours,N,-0.822,17,13,1.601,3.531,1,1,16,10.215
+14,rival off our path (2+ cells),2,False,ours+table,N,-0.822,17,13,1.452,3.531,1,1,16,10.215
+15,rival off our path (2+ cells),2,False,minimax,E,0.421,17,17,0.884,3.531,0,0,17,10.593
+15,rival off our path (2+ cells),2,False,none,E,0.421,13,13,0.969,3.0,2,2,17,10.593
+15,rival off our path (2+ cells),2,False,static,E,0.421,13,13,1.454,3.0,2,2,17,10.593
+15,rival off our path (2+ cells),2,False,static+killer,E,0.421,13,13,0.933,3.0,2,2,17,10.593
+15,rival off our path (2+ cells),2,False,ours,E,0.421,16,11,1.504,3.405,3,3,17,10.593
+15,rival off our path (2+ cells),2,False,ours+table,E,0.421,16,11,1.25,3.405,3,3,17,10.593
+16,rival off our path (2+ cells),2,False,minimax,E,3.828,20,20,1.267,3.887,0,0,20,11.662
+16,rival off our path (2+ cells),2,False,none,E,3.828,16,16,0.952,3.405,2,0,20,11.662
+16,rival off our path (2+ cells),2,False,static,E,3.828,14,14,0.938,3.14,2,2,20,11.662
+16,rival off our path (2+ cells),2,False,static+killer,E,3.828,14,14,0.879,3.14,2,2,20,11.662
+16,rival off our path (2+ cells),2,False,ours,E,3.828,16,11,1.021,3.405,3,3,20,11.662
+16,rival off our path (2+ cells),2,False,ours+table,E,3.828,16,11,1.08,3.405,3,3,20,11.662
+17,rival on or next to our path,2,False,minimax,WAIT,2.788,16,16,0.868,3.405,0,0,16,10.215
+17,rival on or next to our path,2,False,none,WAIT,2.788,16,16,0.899,3.405,1,0,16,10.215
+17,rival on or next to our path,2,False,static,WAIT,2.788,14,14,0.821,3.14,1,1,16,10.215
+17,rival on or next to our path,2,False,static+killer,WAIT,2.788,14,14,0.835,3.14,1,1,16,10.215
+17,rival on or next to our path,2,False,ours,WAIT,2.788,15,10,1.204,3.275,3,3,16,10.215
+17,rival on or next to our path,2,False,ours+table,WAIT,2.788,15,10,0.909,3.275,3,3,16,10.215
+18,rival off our path (2+ cells),2,False,minimax,WAIT,5.45,26,26,1.66,4.525,0,0,26,13.575
+18,rival off our path (2+ cells),2,False,none,WAIT,5.45,20,20,1.259,3.887,2,2,26,13.575
+18,rival off our path (2+ cells),2,False,static,WAIT,5.45,23,23,1.465,4.217,1,1,26,13.575
+18,rival off our path (2+ cells),2,False,static+killer,WAIT,5.45,23,23,1.521,4.217,1,1,26,13.575
+18,rival off our path (2+ cells),2,False,ours,WAIT,5.45,20,14,1.35,3.887,4,4,26,13.575
+18,rival off our path (2+ cells),2,False,ours+table,WAIT,5.45,20,14,1.467,3.887,4,4,26,13.575
+19,rival on or next to our path,2,False,minimax,WAIT,4.505,21,21,1.351,4.0,0,0,21,12.0
+19,rival on or next to our path,2,False,none,WAIT,4.505,19,19,1.208,3.772,1,0,21,12.0
+19,rival on or next to our path,2,False,static,WAIT,4.505,18,18,1.191,3.653,1,1,21,12.0
+19,rival on or next to our path,2,False,static+killer,WAIT,4.505,18,18,1.041,3.653,1,1,21,12.0
+19,rival on or next to our path,2,False,ours,WAIT,4.505,17,12,0.741,3.531,3,3,21,12.0
+19,rival on or next to our path,2,False,ours+table,WAIT,4.505,17,12,0.668,3.531,3,3,21,12.0
+20,rival off our path (2+ cells),2,False,minimax,WAIT,0.77,13,13,0.478,3.0,0,0,13,9.0
+20,rival off our path (2+ cells),2,False,none,WAIT,0.77,12,12,0.633,2.854,1,1,13,9.0
+20,rival off our path (2+ cells),2,False,static,WAIT,0.77,11,11,0.392,2.702,2,2,13,9.0
+20,rival off our path (2+ cells),2,False,static+killer,WAIT,0.77,11,11,0.537,2.702,2,2,13,9.0
+20,rival off our path (2+ cells),2,False,ours,WAIT,0.77,15,10,0.789,3.275,3,3,13,9.0
+20,rival off our path (2+ cells),2,False,ours+table,WAIT,0.77,15,10,0.554,3.275,3,3,13,9.0
+21,rival on or next to our path,2,False,minimax,E,-0.211,24,24,1.592,4.322,0,0,24,12.965
+21,rival on or next to our path,2,False,none,E,-0.211,19,19,1.266,3.772,2,2,24,12.965
+21,rival on or next to our path,2,False,static,E,-0.211,16,16,0.811,3.405,3,3,24,12.965
+21,rival on or next to our path,2,False,static+killer,E,-0.211,16,16,0.621,3.405,3,3,24,12.965
+21,rival on or next to our path,2,False,ours,E,-0.211,20,14,1.05,3.887,4,4,24,12.965
+21,rival on or next to our path,2,False,ours+table,E,-0.211,20,14,1.234,3.887,4,4,24,12.965
+22,rival on or next to our path,2,False,minimax,E,-1.745,15,15,0.514,3.275,0,0,15,9.825
+22,rival on or next to our path,2,False,none,E,-1.745,15,15,0.517,3.275,1,0,15,9.825
+22,rival on or next to our path,2,False,static,E,-1.745,13,13,0.6,3.0,1,1,15,9.825
+22,rival on or next to our path,2,False,static+killer,E,-1.745,13,13,0.478,3.0,1,1,15,9.825
+22,rival on or next to our path,2,False,ours,E,-1.745,14,10,0.515,3.14,2,2,15,9.825
+22,rival on or next to our path,2,False,ours+table,E,-1.745,14,10,0.544,3.14,2,2,15,9.825
+23,rival on or next to our path,2,False,minimax,E,-1.745,15,15,0.48,3.275,0,0,15,9.825
+23,rival on or next to our path,2,False,none,E,-1.745,15,15,0.499,3.275,1,0,15,9.825
+23,rival on or next to our path,2,False,static,E,-1.745,13,13,0.546,3.0,1,1,15,9.825
+23,rival on or next to our path,2,False,static+killer,E,-1.745,13,13,0.569,3.0,1,1,15,9.825
+23,rival on or next to our path,2,False,ours,E,-1.745,14,10,0.809,3.14,2,2,15,9.825
+23,rival on or next to our path,2,False,ours+table,E,-1.745,14,10,0.697,3.14,2,2,15,9.825
+24,rival off our path (2+ cells),2,False,minimax,S,4.124,21,21,0.721,4.0,0,0,21,12.0
+24,rival off our path (2+ cells),2,False,none,S,4.124,17,17,0.769,3.531,2,1,21,12.0
+24,rival off our path (2+ cells),2,False,static,S,4.124,12,12,0.713,2.854,3,3,21,12.0
+24,rival off our path (2+ cells),2,False,static+killer,S,4.124,12,12,0.885,2.854,3,3,21,12.0
+24,rival off our path (2+ cells),2,False,ours,S,4.124,17,12,1.152,3.531,3,3,21,12.0
+24,rival off our path (2+ cells),2,False,ours+table,S,4.124,17,12,1.151,3.531,3,3,21,12.0
+25,rival on or next to our path,2,False,minimax,E,2.88,12,12,0.67,2.854,0,0,12,8.562
+25,rival on or next to our path,2,False,none,E,2.88,8,8,0.242,2.193,2,2,12,8.562
+25,rival on or next to our path,2,False,static,E,2.88,8,8,0.261,2.193,2,2,12,8.562
+25,rival on or next to our path,2,False,static+killer,E,2.88,8,8,0.261,2.193,2,2,12,8.562
+25,rival on or next to our path,2,False,ours,E,2.88,12,8,0.422,2.854,2,2,12,8.562
+25,rival on or next to our path,2,False,ours+table,E,2.88,12,8,0.42,2.854,2,2,12,8.562
+26,rival on or next to our path,2,False,minimax,WAIT,2.88,16,16,0.665,3.405,0,0,16,10.215
+26,rival on or next to our path,2,False,none,WAIT,2.88,16,16,0.52,3.405,1,0,16,10.215
+26,rival on or next to our path,2,False,static,WAIT,2.88,14,14,0.48,3.14,1,1,16,10.215
+26,rival on or next to our path,2,False,static+killer,WAIT,2.88,14,14,0.472,3.14,1,1,16,10.215
+26,rival on or next to our path,2,False,ours,WAIT,2.88,15,10,0.541,3.275,3,3,16,10.215
+26,rival on or next to our path,2,False,ours+table,WAIT,2.88,15,10,0.547,3.275,3,3,16,10.215
+27,rival on or next to our path,2,False,minimax,S,0.894,16,16,0.503,3.405,0,0,16,10.215
+27,rival on or next to our path,2,False,none,S,0.894,14,14,0.448,3.14,1,0,16,10.215
+27,rival on or next to our path,2,False,static,S,0.894,10,10,0.663,2.541,2,2,16,10.215
+27,rival on or next to our path,2,False,static+killer,S,0.894,10,10,0.688,2.541,2,2,16,10.215
+27,rival on or next to our path,2,False,ours,S,0.894,14,10,0.961,3.14,2,2,16,10.215
+27,rival on or next to our path,2,False,ours+table,S,0.894,14,10,0.779,3.14,2,2,16,10.215
+28,rival on or next to our path,2,False,minimax,WAIT,4.397,13,13,0.811,3.0,0,0,13,9.0
+28,rival on or next to our path,2,False,none,WAIT,4.397,13,13,0.782,3.0,0,0,13,9.0
+28,rival on or next to our path,2,False,static,WAIT,4.397,12,12,0.736,2.854,1,1,13,9.0
+28,rival on or next to our path,2,False,static+killer,WAIT,4.397,12,12,0.758,2.854,1,1,13,9.0
+28,rival on or next to our path,2,False,ours,WAIT,4.397,15,10,1.009,3.275,3,3,13,9.0
+28,rival on or next to our path,2,False,ours+table,WAIT,4.397,15,10,1.003,3.275,3,3,13,9.0
+29,rival on or next to our path,2,False,minimax,WAIT,-1.349,15,15,0.889,3.275,0,0,15,9.825
+29,rival on or next to our path,2,False,none,WAIT,-1.349,15,15,0.989,3.275,0,0,15,9.825
+29,rival on or next to our path,2,False,static,WAIT,-1.349,15,15,1.011,3.275,0,0,15,9.825
+29,rival on or next to our path,2,False,static+killer,WAIT,-1.349,15,15,1.016,3.275,0,0,15,9.825
+29,rival on or next to our path,2,False,ours,WAIT,-1.349,14,10,0.905,3.14,2,2,15,9.825
+29,rival on or next to our path,2,False,ours+table,WAIT,-1.349,14,10,0.874,3.14,2,2,15,9.825
+30,rival on or next to our path,2,False,minimax,WAIT,0.116,13,13,0.499,3.0,0,0,13,9.0
+30,rival on or next to our path,2,False,none,WAIT,0.116,13,13,0.633,3.0,0,0,13,9.0
+30,rival on or next to our path,2,False,static,WAIT,0.116,12,12,0.425,2.854,1,1,13,9.0
+30,rival on or next to our path,2,False,static+killer,WAIT,0.116,12,12,0.405,2.854,1,1,13,9.0
+30,rival on or next to our path,2,False,ours,WAIT,0.116,15,10,0.535,3.275,3,3,13,9.0
+30,rival on or next to our path,2,False,ours+table,WAIT,0.116,15,10,0.53,3.275,3,3,13,9.0
+31,rival off our path (2+ cells),2,False,minimax,N,0.834,13,13,0.392,3.0,0,0,13,9.0
+31,rival off our path (2+ cells),2,False,none,N,0.834,11,11,0.349,2.702,2,0,13,9.0
+31,rival off our path (2+ cells),2,False,static,N,0.834,9,9,0.294,2.372,2,2,13,9.0
+31,rival off our path (2+ cells),2,False,static+killer,N,0.834,9,9,0.293,2.372,2,2,13,9.0
+31,rival off our path (2+ cells),2,False,ours,N,0.834,15,11,0.516,3.275,1,1,13,9.0
+31,rival off our path (2+ cells),2,False,ours+table,N,0.834,15,11,0.536,3.275,1,1,13,9.0
+32,rival on or next to our path,2,False,minimax,WAIT,0.654,21,21,0.666,4.0,0,0,21,12.0
+32,rival on or next to our path,2,False,none,WAIT,0.654,15,15,0.477,3.275,2,2,21,12.0
+32,rival on or next to our path,2,False,static,WAIT,0.654,18,18,0.643,3.653,1,1,21,12.0
+32,rival on or next to our path,2,False,static+killer,WAIT,0.654,18,18,0.643,3.653,1,1,21,12.0
+32,rival on or next to our path,2,False,ours,WAIT,0.654,17,12,0.607,3.531,3,3,21,12.0
+32,rival on or next to our path,2,False,ours+table,WAIT,0.654,17,12,0.862,3.531,3,3,21,12.0
+33,rival on or next to our path,2,False,minimax,W,2.785,16,16,0.493,3.405,0,0,16,10.215
+33,rival on or next to our path,2,False,none,W,2.785,15,15,0.471,3.275,1,0,16,10.215
+33,rival on or next to our path,2,False,static,W,2.785,13,13,0.643,3.0,1,1,16,10.215
+33,rival on or next to our path,2,False,static+killer,W,2.785,13,13,0.457,3.0,1,1,16,10.215
+33,rival on or next to our path,2,False,ours,W,2.785,14,10,0.486,3.14,2,2,16,10.215
+33,rival on or next to our path,2,False,ours+table,W,2.785,14,10,0.504,3.14,2,2,16,10.215
+34,rival off our path (2+ cells),2,False,minimax,S,8.349,13,13,0.378,3.0,0,0,13,9.0
+34,rival off our path (2+ cells),2,False,none,S,8.349,11,11,0.317,2.702,2,2,13,9.0
+34,rival off our path (2+ cells),2,False,static,S,8.349,10,10,0.306,2.541,3,3,13,9.0
+34,rival off our path (2+ cells),2,False,static+killer,S,8.349,10,10,0.571,2.541,3,3,13,9.0
+34,rival off our path (2+ cells),2,False,ours,S,8.349,15,10,0.784,3.275,3,3,13,9.0
+34,rival off our path (2+ cells),2,False,ours+table,S,8.349,15,10,0.716,3.275,3,3,13,9.0
+35,rival off our path (2+ cells),2,False,minimax,E,8.346,16,16,0.67,3.405,0,0,16,10.215
+35,rival off our path (2+ cells),2,False,none,E,8.346,14,14,0.724,3.14,2,2,16,10.215
+35,rival off our path (2+ cells),2,False,static,E,8.346,13,13,0.763,3.0,3,3,16,10.215
+35,rival off our path (2+ cells),2,False,static+killer,E,8.346,13,13,0.747,3.0,3,3,16,10.215
+35,rival off our path (2+ cells),2,False,ours,E,8.346,18,12,1.103,3.653,4,4,16,10.215
+35,rival off our path (2+ cells),2,False,ours+table,E,8.346,18,12,1.059,3.653,4,4,16,10.215
+36,rival off our path (2+ cells),2,False,minimax,S,10.681,13,13,0.697,3.0,0,0,13,9.0
+36,rival off our path (2+ cells),2,False,none,S,10.681,10,10,0.462,2.541,3,3,13,9.0
+36,rival off our path (2+ cells),2,False,static,S,10.681,10,10,0.491,2.541,3,3,13,9.0
+36,rival off our path (2+ cells),2,False,static+killer,S,10.681,10,10,0.574,2.541,3,3,13,9.0
+36,rival off our path (2+ cells),2,False,ours,S,10.681,15,10,0.926,3.275,3,3,13,9.0
+36,rival off our path (2+ cells),2,False,ours+table,S,10.681,15,10,0.952,3.275,3,3,13,9.0
+37,rival off our path (2+ cells),2,False,minimax,S,0.753,19,19,1.159,3.772,0,0,19,11.316
+37,rival off our path (2+ cells),2,False,none,S,0.753,11,11,0.629,2.702,2,2,19,11.316
+37,rival off our path (2+ cells),2,False,static,S,0.753,11,11,0.678,2.702,2,2,19,11.316
+37,rival off our path (2+ cells),2,False,static+killer,S,0.753,11,11,0.814,2.702,2,2,19,11.316
+37,rival off our path (2+ cells),2,False,ours,S,0.753,15,11,0.987,3.275,2,2,19,11.316
+37,rival off our path (2+ cells),2,False,ours+table,S,0.753,15,11,0.945,3.275,2,2,19,11.316
+38,rival off our path (2+ cells),2,False,minimax,WAIT,-0.839,13,13,0.712,3.0,0,0,13,9.0
+38,rival off our path (2+ cells),2,False,none,WAIT,-0.839,13,13,0.731,3.0,1,0,13,9.0
+38,rival off our path (2+ cells),2,False,static,WAIT,-0.839,11,11,0.624,2.702,2,2,13,9.0
+38,rival off our path (2+ cells),2,False,static+killer,WAIT,-0.839,11,11,0.643,2.702,2,2,13,9.0
+38,rival off our path (2+ cells),2,False,ours,WAIT,-0.839,15,10,0.907,3.275,3,3,13,9.0
+38,rival off our path (2+ cells),2,False,ours+table,WAIT,-0.839,15,10,0.92,3.275,3,3,13,9.0
+39,rival on or next to our path,2,False,minimax,WAIT,0.09,16,16,1.361,3.405,0,0,16,10.215
+39,rival on or next to our path,2,False,none,WAIT,0.09,15,15,0.889,3.275,1,1,16,10.215
+39,rival on or next to our path,2,False,static,WAIT,0.09,16,16,0.985,3.405,0,0,16,10.215
+39,rival on or next to our path,2,False,static+killer,WAIT,0.09,16,16,1.021,3.405,0,0,16,10.215
+39,rival on or next to our path,2,False,ours,WAIT,0.09,18,12,1.203,3.653,4,4,16,10.215
+39,rival on or next to our path,2,False,ours+table,WAIT,0.09,18,12,1.182,3.653,4,4,16,10.215
+40,rival on or next to our path,2,False,minimax,WAIT,6.972,26,26,1.875,4.525,0,0,26,13.575
+40,rival on or next to our path,2,False,none,WAIT,6.972,22,22,1.237,4.11,2,0,26,13.575
+40,rival on or next to our path,2,False,static,WAIT,6.972,20,20,1.079,3.887,2,2,26,13.575
+40,rival on or next to our path,2,False,static+killer,WAIT,6.972,20,20,1.044,3.887,2,2,26,13.575
+40,rival on or next to our path,2,False,ours,WAIT,6.972,20,14,1.023,3.887,4,4,26,13.575
+40,rival on or next to our path,2,False,ours+table,WAIT,6.972,20,14,1.076,3.887,4,4,26,13.575
+41,rival on or next to our path,2,False,minimax,S,6.51,18,18,0.828,3.653,0,0,18,10.96
+41,rival on or next to our path,2,False,none,S,6.51,18,18,0.798,3.653,1,0,18,10.96
+41,rival on or next to our path,2,False,static,S,6.51,11,11,0.574,2.702,2,2,18,10.96
+41,rival on or next to our path,2,False,static+killer,S,6.51,11,11,0.55,2.702,2,2,18,10.96
+41,rival on or next to our path,2,False,ours,S,6.51,15,11,0.765,3.275,2,2,18,10.96
+41,rival on or next to our path,2,False,ours+table,S,6.51,15,11,0.751,3.275,2,2,18,10.96
+42,rival on or next to our path,2,False,minimax,N,-2.272,15,15,0.706,3.275,0,0,15,9.825
+42,rival on or next to our path,2,False,none,N,-2.272,12,12,0.537,2.854,2,1,15,9.825
+42,rival on or next to our path,2,False,static,N,-2.272,10,10,0.923,2.541,2,2,15,9.825
+42,rival on or next to our path,2,False,static+killer,N,-2.272,10,10,0.721,2.541,2,2,15,9.825
+42,rival on or next to our path,2,False,ours,N,-2.272,14,10,1.181,3.14,2,2,15,9.825
+42,rival on or next to our path,2,False,ours+table,N,-2.272,14,10,0.799,3.14,2,2,15,9.825
+43,rival off our path (2+ cells),2,False,minimax,WAIT,0.617,13,13,0.577,3.0,0,0,13,9.0
+43,rival off our path (2+ cells),2,False,none,WAIT,0.617,12,12,0.52,2.854,1,1,13,9.0
+43,rival off our path (2+ cells),2,False,static,WAIT,0.617,11,11,0.527,2.702,2,2,13,9.0
+43,rival off our path (2+ cells),2,False,static+killer,WAIT,0.617,11,11,0.542,2.702,2,2,13,9.0
+43,rival off our path (2+ cells),2,False,ours,WAIT,0.617,15,10,0.755,3.275,3,3,13,9.0
+43,rival off our path (2+ cells),2,False,ours+table,WAIT,0.617,15,10,0.736,3.275,3,3,13,9.0
+44,rival on or next to our path,2,True,minimax,N,1.237,25,25,1.191,4.424,0,0,25,13.273
+44,rival on or next to our path,2,True,none,N,1.237,13,13,0.543,3.0,3,3,25,13.273
+44,rival on or next to our path,2,True,static,N,1.237,13,13,0.684,3.0,3,3,25,13.273
+44,rival on or next to our path,2,True,static+killer,N,1.237,13,13,0.714,3.0,3,3,25,13.273
+44,rival on or next to our path,2,True,ours,N,1.237,18,13,0.992,3.653,3,3,25,13.273
+44,rival on or next to our path,2,True,ours+table,N,1.237,18,13,0.994,3.653,3,3,25,13.273
+45,rival on or next to our path,2,False,minimax,N,0.46,12,12,0.534,2.854,0,0,12,8.562
+45,rival on or next to our path,2,False,none,N,0.46,11,11,0.452,2.702,2,0,12,8.562
+45,rival on or next to our path,2,False,static,N,0.46,9,9,0.424,2.372,2,2,12,8.562
+45,rival on or next to our path,2,False,static+killer,N,0.46,9,9,0.426,2.372,2,2,12,8.562
+45,rival on or next to our path,2,False,ours,N,0.46,13,9,0.86,3.0,2,2,12,8.562
+45,rival on or next to our path,2,False,ours+table,N,0.46,13,9,0.951,3.0,2,2,12,8.562
+46,rival on or next to our path,2,False,minimax,WAIT,-0.124,16,16,0.78,3.405,0,0,16,10.215
+46,rival on or next to our path,2,False,none,WAIT,-0.124,15,15,0.727,3.275,1,1,16,10.215
+46,rival on or next to our path,2,False,static,WAIT,-0.124,16,16,0.817,3.405,0,0,16,10.215
+46,rival on or next to our path,2,False,static+killer,WAIT,-0.124,16,16,0.795,3.405,0,0,16,10.215
+46,rival on or next to our path,2,False,ours,WAIT,-0.124,18,12,0.966,3.653,4,4,16,10.215
+46,rival on or next to our path,2,False,ours+table,WAIT,-0.124,18,12,0.942,3.653,4,4,16,10.215
+47,rival on or next to our path,2,False,minimax,WAIT,0.108,25,25,1.232,4.424,0,0,25,13.273
+47,rival on or next to our path,2,False,none,WAIT,0.108,17,17,0.464,3.531,2,2,25,13.273
+47,rival on or next to our path,2,False,static,WAIT,0.108,21,21,0.621,4.0,1,1,25,13.273
+47,rival on or next to our path,2,False,static+killer,WAIT,0.108,21,21,0.772,4.0,1,1,25,13.273
+47,rival on or next to our path,2,False,ours,WAIT,0.108,18,13,0.564,3.653,3,3,25,13.273
+47,rival on or next to our path,2,False,ours+table,WAIT,0.108,18,13,0.537,3.653,3,3,25,13.273
+48,rival off our path (2+ cells),2,False,minimax,E,1.535,21,21,0.564,4.0,0,0,21,12.0
+48,rival off our path (2+ cells),2,False,none,E,1.535,15,15,0.38,3.275,2,2,21,12.0
+48,rival off our path (2+ cells),2,False,static,E,1.535,15,15,0.419,3.275,2,2,21,12.0
+48,rival off our path (2+ cells),2,False,static+killer,E,1.535,15,15,0.415,3.275,2,2,21,12.0
+48,rival off our path (2+ cells),2,False,ours,E,1.535,17,12,0.501,3.531,3,3,21,12.0
+48,rival off our path (2+ cells),2,False,ours+table,E,1.535,17,12,0.501,3.531,3,3,21,12.0
+49,rival off our path (2+ cells),2,False,minimax,WAIT,0.63,13,13,0.319,3.0,0,0,13,9.0
+49,rival off our path (2+ cells),2,False,none,WAIT,0.63,13,13,0.436,3.0,0,0,13,9.0
+49,rival off our path (2+ cells),2,False,static,WAIT,0.63,12,12,0.348,2.854,2,1,13,9.0
+49,rival off our path (2+ cells),2,False,static+killer,WAIT,0.63,12,12,0.329,2.854,2,1,13,9.0
+49,rival off our path (2+ cells),2,False,ours,WAIT,0.63,16,11,0.682,3.405,3,2,13,9.0
+49,rival off our path (2+ cells),2,False,ours+table,WAIT,0.63,16,11,0.823,3.405,3,2,13,9.0
+0,rival on or next to our path,3,False,minimax,S,0.321,34,34,1.414,2.813,0,0,34,18.17
+0,rival on or next to our path,3,False,none,S,0.321,23,23,0.913,2.401,3,2,34,18.17
+0,rival on or next to our path,3,False,static,S,0.321,23,23,0.689,2.401,3,2,34,18.17
+0,rival on or next to our path,3,False,static+killer,S,0.321,23,23,0.648,2.401,3,2,34,18.17
+0,rival on or next to our path,3,False,ours,S,0.321,35,23,1.041,2.846,5,4,34,18.17
+0,rival on or next to our path,3,False,ours+table,S,0.321,35,23,0.98,2.846,5,4,34,18.17
+1,rival off our path (2+ cells),3,False,minimax,S,1.744,81,81,1.995,3.929,0,0,81,30.149
+1,rival off our path (2+ cells),3,False,none,S,1.744,40,40,1.18,3.0,5,2,81,30.149
+1,rival off our path (2+ cells),3,False,static,S,1.744,58,58,1.589,3.463,7,2,81,30.149
+1,rival off our path (2+ cells),3,False,static+killer,S,1.744,57,57,1.55,3.44,7,4,81,30.149
+1,rival off our path (2+ cells),3,False,ours,S,1.744,59,42,2.037,3.486,9,7,81,30.149
+1,rival off our path (2+ cells),3,False,ours+table,S,1.744,59,42,2.168,3.486,9,7,81,30.149
+2,rival off our path (2+ cells),3,False,minimax,WAIT,0.648,49,49,1.322,3.246,0,0,49,22.525
+2,rival off our path (2+ cells),3,False,none,WAIT,0.648,49,49,1.366,3.246,0,0,49,22.525
+2,rival off our path (2+ cells),3,False,static,WAIT,0.648,37,37,1.051,2.909,4,2,49,22.525
+2,rival off our path (2+ cells),3,False,static+killer,WAIT,0.648,37,37,1.055,2.909,4,2,49,22.525
+2,rival off our path (2+ cells),3,False,ours,WAIT,0.648,47,32,1.372,3.195,7,6,49,22.525
+2,rival off our path (2+ cells),3,False,ours+table,WAIT,0.648,47,32,1.428,3.195,7,6,49,22.525
+3,rival on or next to our path,3,False,minimax,W,2.632,69,69,1.765,3.699,0,0,69,27.48
+3,rival on or next to our path,3,False,none,W,2.632,60,60,1.587,3.508,5,0,69,27.48
+3,rival on or next to our path,3,False,static,W,2.632,33,33,0.884,2.78,9,9,69,27.48
+3,rival on or next to our path,3,False,static+killer,W,2.632,33,33,0.899,2.78,9,9,69,27.48
+3,rival on or next to our path,3,False,ours,W,2.632,40,25,1.375,3.0,8,8,69,27.48
+3,rival on or next to our path,3,False,ours+table,W,2.632,40,25,1.464,3.0,8,8,69,27.48
+4,rival off our path (2+ cells),3,False,minimax,E,5.874,49,49,1.295,3.246,0,0,49,22.525
+4,rival off our path (2+ cells),3,False,none,E,5.874,44,44,1.187,3.114,2,1,49,22.525
+4,rival off our path (2+ cells),3,False,static,E,5.874,29,29,0.8,2.64,4,4,49,22.525
+4,rival off our path (2+ cells),3,False,static+killer,E,5.874,29,29,0.804,2.64,4,4,49,22.525
+4,rival off our path (2+ cells),3,False,ours,E,5.874,44,29,1.26,3.114,7,7,49,22.525
+4,rival off our path (2+ cells),3,False,ours+table,E,5.874,44,29,1.283,3.114,7,7,49,22.525
+5,rival off our path (2+ cells),3,False,minimax,E,9.636,27,27,0.665,2.564,0,0,27,15.832
+5,rival off our path (2+ cells),3,False,none,E,9.636,27,27,0.694,2.564,2,2,27,15.832
+5,rival off our path (2+ cells),3,False,static,E,9.636,27,27,0.722,2.564,2,2,27,15.832
+5,rival off our path (2+ cells),3,False,static+killer,E,9.636,27,27,0.739,2.564,2,2,27,15.832
+5,rival off our path (2+ cells),3,False,ours,E,9.636,41,27,1.538,3.029,6,6,27,15.832
+5,rival off our path (2+ cells),3,False,ours+table,E,9.636,41,27,1.694,3.029,6,6,27,15.832
+6,rival on or next to our path,3,False,minimax,S,0.321,34,34,1.742,2.813,0,0,34,18.17
+6,rival on or next to our path,3,False,none,S,0.321,23,23,0.671,2.401,3,2,34,18.17
+6,rival on or next to our path,3,False,static,S,0.321,23,23,0.663,2.401,3,2,34,18.17
+6,rival on or next to our path,3,False,static+killer,S,0.321,23,23,0.73,2.401,3,2,34,18.17
+6,rival on or next to our path,3,False,ours,S,0.321,35,23,1.062,2.846,5,4,34,18.17
+6,rival on or next to our path,3,False,ours+table,S,0.321,35,23,0.996,2.846,5,4,34,18.17
+7,rival off our path (2+ cells),3,False,minimax,S,2.974,52,52,1.472,3.322,0,0,52,23.319
+7,rival off our path (2+ cells),3,False,none,S,2.974,33,33,0.877,2.78,3,1,52,23.319
+7,rival off our path (2+ cells),3,False,static,S,2.974,40,40,1.143,3.0,2,1,52,23.319
+7,rival off our path (2+ cells),3,False,static+killer,S,2.974,40,40,1.145,3.0,2,1,52,23.319
+7,rival off our path (2+ cells),3,False,ours,S,2.974,45,32,1.29,3.141,6,5,52,23.319
+7,rival off our path (2+ cells),3,False,ours+table,S,2.974,45,32,1.401,3.141,6,5,52,23.319
+8,rival off our path (2+ cells),3,False,minimax,WAIT,1.042,33,33,0.847,2.78,0,0,33,17.851
+8,rival off our path (2+ cells),3,False,none,WAIT,1.042,33,33,0.875,2.78,2,2,33,17.851
+8,rival off our path (2+ cells),3,False,static,WAIT,1.042,33,33,0.929,2.78,2,2,33,17.851
+8,rival off our path (2+ cells),3,False,static+killer,WAIT,1.042,33,33,1.216,2.78,2,2,33,17.851
+8,rival off our path (2+ cells),3,False,ours,WAIT,1.042,50,33,1.834,3.272,8,8,33,17.851
+8,rival off our path (2+ cells),3,False,ours+table,WAIT,1.042,50,33,1.469,3.272,8,8,33,17.851
+9,rival off our path (2+ cells),3,False,minimax,S,0.511,56,56,1.437,3.417,0,0,56,24.347
+9,rival off our path (2+ cells),3,False,none,S,0.511,35,35,0.9,2.846,4,1,56,24.347
+9,rival off our path (2+ cells),3,False,static,S,0.511,23,23,0.624,2.401,5,5,56,24.347
+9,rival off our path (2+ cells),3,False,static+killer,S,0.511,23,23,0.63,2.401,5,5,56,24.347
+9,rival off our path (2+ cells),3,False,ours,S,0.511,37,23,1.034,2.909,7,7,56,24.347
+9,rival off our path (2+ cells),3,False,ours+table,S,0.511,37,23,1.045,2.909,7,7,56,24.347
+10,rival off our path (2+ cells),3,False,minimax,W,0.602,79,79,2.396,3.892,0,0,79,29.717
+10,rival off our path (2+ cells),3,False,none,W,0.602,55,55,1.879,3.394,7,2,79,29.717
+10,rival off our path (2+ cells),3,False,static,W,0.602,27,27,1.81,2.564,6,6,79,29.717
+10,rival off our path (2+ cells),3,False,static+killer,W,0.602,27,27,0.856,2.564,6,6,79,29.717
+10,rival off our path (2+ cells),3,False,ours,W,0.602,51,36,1.579,3.297,11,10,79,29.717
+10,rival off our path (2+ cells),3,False,ours+table,W,0.602,51,36,1.975,3.297,11,10,79,29.717
+11,rival off our path (2+ cells),3,False,minimax,E,1.672,59,59,3.303,3.486,0,0,59,25.096
+11,rival off our path (2+ cells),3,False,none,E,1.672,32,32,2.208,2.746,6,5,59,25.096
+11,rival off our path (2+ cells),3,False,static,E,1.672,27,27,0.74,2.564,5,5,59,25.096
+11,rival off our path (2+ cells),3,False,static+killer,E,1.672,27,27,1.021,2.564,5,5,59,25.096
+11,rival off our path (2+ cells),3,False,ours,E,1.672,43,27,2.415,3.086,8,8,59,25.096
+11,rival off our path (2+ cells),3,False,ours+table,E,1.672,43,27,2.764,3.086,8,8,59,25.096
+12,rival on or next to our path,3,False,minimax,WAIT,7.323,83,83,3.843,3.965,0,0,83,30.577
+12,rival on or next to our path,3,False,none,WAIT,7.323,41,41,1.863,3.029,9,7,83,30.577
+12,rival on or next to our path,3,False,static,WAIT,7.323,39,39,1.915,2.97,9,8,83,30.577
+12,rival on or next to our path,3,False,static+killer,WAIT,7.323,40,40,1.894,3.0,9,7,83,30.577
+12,rival on or next to our path,3,False,ours,WAIT,7.323,57,41,3.076,3.44,10,8,83,30.577
+12,rival on or next to our path,3,False,ours+table,WAIT,7.323,57,41,3.183,3.44,10,8,83,30.577
+13,rival on or next to our path,3,False,minimax,S,0.321,34,34,1.625,2.813,0,0,34,18.17
+13,rival on or next to our path,3,False,none,S,0.321,23,23,1.658,2.401,3,2,34,18.17
+13,rival on or next to our path,3,False,static,S,0.321,23,23,1.098,2.401,3,2,34,18.17
+13,rival on or next to our path,3,False,static+killer,S,0.321,23,23,1.127,2.401,3,2,34,18.17
+13,rival on or next to our path,3,False,ours,S,0.321,35,23,1.696,2.846,5,4,34,18.17
+13,rival on or next to our path,3,False,ours+table,S,0.321,35,23,1.698,2.846,5,4,34,18.17
+14,rival off our path (2+ cells),3,False,minimax,N,0.074,55,55,2.333,3.394,0,0,55,24.093
+14,rival off our path (2+ cells),3,False,none,N,0.074,35,35,1.483,2.846,4,0,55,24.093
+14,rival off our path (2+ cells),3,False,static,N,0.074,31,31,2.226,2.712,7,4,55,24.093
+14,rival off our path (2+ cells),3,False,static+killer,N,0.074,29,29,1.302,2.64,7,6,55,24.093
+14,rival off our path (2+ cells),3,False,ours,N,0.074,40,23,2.547,3.0,6,5,55,24.093
+14,rival off our path (2+ cells),3,False,ours+table,N,0.074,40,23,1.989,3.0,6,5,55,24.093
+15,rival off our path (2+ cells),3,False,minimax,S,1.3,60,60,3.002,3.508,0,0,60,25.342
+15,rival off our path (2+ cells),3,False,none,S,1.3,29,29,1.215,2.64,5,3,60,25.342
+15,rival off our path (2+ cells),3,False,static,S,1.3,32,32,1.538,2.746,5,4,60,25.342
+15,rival off our path (2+ cells),3,False,static+killer,S,1.3,32,32,1.087,2.746,5,4,60,25.342
+15,rival off our path (2+ cells),3,False,ours,S,1.3,50,34,3.199,3.272,8,8,60,25.342
+15,rival off our path (2+ cells),3,False,ours+table,S,1.3,50,34,2.548,3.272,8,8,60,25.342
+16,rival off our path (2+ cells),3,True,minimax,WAIT,3.828,85,85,3.676,4.0,0,0,85,31.0
+16,rival off our path (2+ cells),3,True,none,WAIT,3.828,54,54,2.356,3.37,7,6,85,31.0
+16,rival off our path (2+ cells),3,True,static,WAIT,3.828,43,43,2.162,3.086,9,9,85,31.0
+16,rival off our path (2+ cells),3,True,static+killer,WAIT,3.828,43,43,2.221,3.086,9,9,85,31.0
+16,rival off our path (2+ cells),3,True,ours,WAIT,3.828,53,37,3.077,3.346,10,10,85,31.0
+16,rival off our path (2+ cells),3,True,ours+table,WAIT,3.828,53,37,2.891,3.346,10,10,85,31.0
+17,rival on or next to our path,3,False,minimax,WAIT,2.788,52,52,2.37,3.322,0,0,52,23.319
+17,rival on or next to our path,3,False,none,WAIT,2.788,50,50,2.286,3.272,2,1,52,23.319
+17,rival on or next to our path,3,False,static,WAIT,2.788,37,37,1.862,2.909,6,5,52,23.319
+17,rival on or next to our path,3,False,static+killer,WAIT,2.788,38,38,2.102,2.94,6,4,52,23.319
+17,rival on or next to our path,3,False,ours,WAIT,2.788,44,29,2.607,3.114,7,6,52,23.319
+17,rival on or next to our path,3,False,ours+table,WAIT,2.788,44,29,2.381,3.114,7,6,52,23.319
+18,rival off our path (2+ cells),3,False,minimax,WAIT,5.45,114,114,4.822,4.459,0,0,114,36.719
+18,rival off our path (2+ cells),3,False,none,WAIT,5.45,48,48,2.144,3.221,9,6,114,36.719
+18,rival off our path (2+ cells),3,False,static,WAIT,5.45,51,51,1.844,3.297,11,11,114,36.719
+18,rival off our path (2+ cells),3,False,static+killer,WAIT,5.45,51,51,2.988,3.297,11,11,114,36.719
+18,rival off our path (2+ cells),3,False,ours,WAIT,5.45,59,39,3.415,3.486,11,11,114,36.719
+18,rival off our path (2+ cells),3,False,ours+table,WAIT,5.45,59,39,3.205,3.486,11,11,114,36.719
+19,rival on or next to our path,3,False,minimax,W,4.545,85,85,3.909,4.0,0,0,85,31.0
+19,rival on or next to our path,3,False,none,W,4.545,53,53,2.751,3.346,6,4,85,31.0
+19,rival on or next to our path,3,False,static,W,4.545,37,37,1.752,2.909,8,8,85,31.0
+19,rival on or next to our path,3,False,static+killer,W,4.545,37,37,1.948,2.909,8,8,85,31.0
+19,rival on or next to our path,3,False,ours,W,4.545,54,37,2.9,3.37,11,11,85,31.0
+19,rival on or next to our path,3,False,ours+table,W,4.545,54,37,2.271,3.37,11,11,85,31.0
+20,rival off our path (2+ cells),3,False,minimax,WAIT,0.77,49,49,2.293,3.246,0,0,49,22.525
+20,rival off our path (2+ cells),3,False,none,WAIT,0.77,49,49,2.479,3.246,0,0,49,22.525
+20,rival off our path (2+ cells),3,False,static,WAIT,0.77,37,37,2.072,2.909,4,2,49,22.525
+20,rival off our path (2+ cells),3,False,static+killer,WAIT,0.77,37,37,1.818,2.909,4,2,49,22.525
+20,rival off our path (2+ cells),3,False,ours,WAIT,0.77,47,32,2.858,3.195,7,6,49,22.525
+20,rival off our path (2+ cells),3,False,ours+table,WAIT,0.77,47,32,2.63,3.195,7,6,49,22.525
+21,rival on or next to our path,3,False,minimax,E,0.222,107,107,5.389,4.356,0,0,107,35.402
+21,rival on or next to our path,3,False,none,E,0.222,70,70,2.515,3.719,10,3,107,35.402
+21,rival on or next to our path,3,False,static,E,0.222,46,46,1.39,3.168,8,6,107,35.402
+21,rival on or next to our path,3,False,static+killer,E,0.222,55,55,1.638,3.394,7,5,107,35.402
+21,rival on or next to our path,3,False,ours,E,0.222,68,48,2.069,3.679,11,8,107,35.402
+21,rival on or next to our path,3,False,ours+table,E,0.222,68,48,2.079,3.679,11,8,107,35.402
+22,rival on or next to our path,3,False,minimax,E,-0.303,59,59,1.601,3.486,0,0,59,25.096
+22,rival on or next to our path,3,False,none,E,-0.303,48,48,1.321,3.221,6,0,59,25.096
+22,rival on or next to our path,3,False,static,E,-0.303,36,36,1.045,2.878,6,5,59,25.096
+22,rival on or next to our path,3,False,static+killer,E,-0.303,36,36,1.044,2.878,6,5,59,25.096
+22,rival on or next to our path,3,False,ours,E,-0.303,44,30,1.313,3.114,6,5,59,25.096
+22,rival on or next to our path,3,False,ours+table,E,-0.303,44,30,1.325,3.114,6,5,59,25.096
+23,rival on or next to our path,3,False,minimax,E,-0.303,59,59,1.597,3.486,0,0,59,25.096
+23,rival on or next to our path,3,False,none,E,-0.303,48,48,1.33,3.221,6,0,59,25.096
+23,rival on or next to our path,3,False,static,E,-0.303,36,36,1.053,2.878,6,5,59,25.096
+23,rival on or next to our path,3,False,static+killer,E,-0.303,36,36,2.363,2.878,6,5,59,25.096
+23,rival on or next to our path,3,False,ours,E,-0.303,44,30,2.302,3.114,6,5,59,25.096
+23,rival on or next to our path,3,False,ours+table,E,-0.303,44,30,2.342,3.114,6,5,59,25.096
+24,rival off our path (2+ cells),3,True,minimax,WAIT,4.124,89,89,3.248,4.069,0,0,89,31.834
+24,rival off our path (2+ cells),3,True,none,WAIT,4.124,70,70,3.23,3.719,7,1,89,31.834
+24,rival off our path (2+ cells),3,True,static,WAIT,4.124,42,42,2.505,3.058,8,6,89,31.834
+24,rival off our path (2+ cells),3,True,static+killer,WAIT,4.124,44,44,2.443,3.114,8,4,89,31.834
+24,rival off our path (2+ cells),3,True,ours,WAIT,4.124,61,44,3.267,3.53,11,7,89,31.834
+24,rival off our path (2+ cells),3,True,ours+table,WAIT,4.124,61,44,2.778,3.53,11,7,89,31.834
+25,rival on or next to our path,3,False,minimax,E,2.88,41,41,1.596,3.029,0,0,41,20.292
+25,rival on or next to our path,3,False,none,E,2.88,23,23,1.008,2.401,2,2,41,20.292
+25,rival on or next to our path,3,False,static,E,2.88,23,23,1.169,2.401,3,2,41,20.292
+25,rival on or next to our path,3,False,static+killer,E,2.88,23,23,1.195,2.401,3,2,41,20.292
+25,rival on or next to our path,3,False,ours,E,2.88,35,23,1.627,2.846,5,4,41,20.292
+25,rival on or next to our path,3,False,ours+table,E,2.88,35,23,2.028,2.846,5,4,41,20.292
+26,rival on or next to our path,3,False,minimax,WAIT,2.88,52,52,2.076,3.322,0,0,52,23.319
+26,rival on or next to our path,3,False,none,WAIT,2.88,50,50,2.412,3.272,2,1,52,23.319
+26,rival on or next to our path,3,False,static,WAIT,2.88,37,37,1.799,2.909,6,5,52,23.319
+26,rival on or next to our path,3,False,static+killer,WAIT,2.88,38,38,1.835,2.94,6,4,52,23.319
+26,rival on or next to our path,3,False,ours,WAIT,2.88,44,29,2.196,3.114,7,6,52,23.319
+26,rival on or next to our path,3,False,ours+table,WAIT,2.88,44,29,2.602,3.114,7,6,52,23.319
+27,rival on or next to our path,3,True,minimax,WAIT,0.894,60,60,3.025,3.508,0,0,60,25.342
+27,rival on or next to our path,3,True,none,WAIT,0.894,45,45,2.037,3.141,6,5,60,25.342
+27,rival on or next to our path,3,True,static,WAIT,0.894,30,30,1.342,2.676,7,7,60,25.342
+27,rival on or next to our path,3,True,static+killer,WAIT,0.894,30,30,1.372,2.676,7,7,60,25.342
+27,rival on or next to our path,3,True,ours,WAIT,0.894,44,30,2.135,3.114,9,9,60,25.342
+27,rival on or next to our path,3,True,ours+table,WAIT,0.894,44,30,2.216,3.114,9,9,60,25.342
+28,rival on or next to our path,3,False,minimax,WAIT,4.397,47,47,2.067,3.195,0,0,47,21.983
+28,rival on or next to our path,3,False,none,WAIT,4.397,33,33,0.9,2.78,4,3,47,21.983
+28,rival on or next to our path,3,False,static,WAIT,4.397,35,35,1.024,2.846,4,3,47,21.983
+28,rival on or next to our path,3,False,static+killer,WAIT,4.397,35,35,1.711,2.846,4,3,47,21.983
+28,rival on or next to our path,3,False,ours,WAIT,4.397,43,28,1.931,3.086,7,7,47,21.983
+28,rival on or next to our path,3,False,ours+table,WAIT,4.397,43,28,2.506,3.086,7,7,47,21.983
+29,rival on or next to our path,3,False,minimax,WAIT,-1.247,60,60,2.939,3.508,0,0,60,25.342
+29,rival on or next to our path,3,False,none,WAIT,-1.247,47,47,1.569,3.195,5,4,60,25.342
+29,rival on or next to our path,3,False,static,WAIT,-1.247,50,50,2.764,3.272,6,1,60,25.342
+29,rival on or next to our path,3,False,static+killer,WAIT,-1.247,43,43,2.374,3.086,6,4,60,25.342
+29,rival on or next to our path,3,False,ours,WAIT,-1.247,38,24,1.983,2.94,7,7,60,25.342
+29,rival on or next to our path,3,False,ours+table,WAIT,-1.247,38,24,1.865,2.94,7,7,60,25.342
+30,rival on or next to our path,3,False,minimax,W,0.188,47,47,2.062,3.195,0,0,47,21.983
+30,rival on or next to our path,3,False,none,W,0.188,34,34,1.537,2.813,4,2,47,21.983
+30,rival on or next to our path,3,False,static,W,0.188,32,32,1.603,2.746,4,3,47,21.983
+30,rival on or next to our path,3,False,static+killer,W,0.188,32,32,1.564,2.746,4,3,47,21.983
+30,rival on or next to our path,3,False,ours,W,0.188,45,30,2.119,3.141,7,7,47,21.983
+30,rival on or next to our path,3,False,ours+table,W,0.188,45,30,2.46,3.141,7,7,47,21.983
+31,rival off our path (2+ cells),3,False,minimax,N,0.875,45,45,1.845,3.141,0,0,45,21.431
+31,rival off our path (2+ cells),3,False,none,N,0.875,33,33,1.478,2.78,3,1,45,21.431
+31,rival off our path (2+ cells),3,False,static,N,0.875,21,21,0.895,2.311,4,4,45,21.431
+31,rival off our path (2+ cells),3,False,static+killer,N,0.875,21,21,0.724,2.311,4,4,45,21.431
+31,rival off our path (2+ cells),3,False,ours,N,0.875,36,21,1.855,2.878,5,5,45,21.431
+31,rival off our path (2+ cells),3,False,ours+table,N,0.875,36,21,1.763,2.878,5,5,45,21.431
+32,rival on or next to our path,3,False,minimax,WAIT,0.654,89,89,4.676,4.069,0,0,89,31.834
+32,rival on or next to our path,3,False,none,WAIT,0.654,40,40,1.854,3.0,8,6,89,31.834
+32,rival on or next to our path,3,False,static,WAIT,0.654,45,45,2.206,3.141,10,9,89,31.834
+32,rival on or next to our path,3,False,static+killer,WAIT,0.654,45,45,2.142,3.141,10,9,89,31.834
+32,rival on or next to our path,3,False,ours,WAIT,0.654,50,33,2.808,3.272,9,8,89,31.834
+32,rival on or next to our path,3,False,ours+table,WAIT,0.654,50,33,2.668,3.272,9,8,89,31.834
+33,rival on or next to our path,3,False,minimax,W,2.807,56,56,2.759,3.417,0,0,56,24.347
+33,rival on or next to our path,3,False,none,W,2.807,49,49,2.213,3.246,3,0,56,24.347
+33,rival on or next to our path,3,False,static,W,2.807,29,29,1.358,2.64,7,7,56,24.347
+33,rival on or next to our path,3,False,static+killer,W,2.807,29,29,0.879,2.64,7,7,56,24.347
+33,rival on or next to our path,3,False,ours,W,2.807,37,23,1.196,2.909,7,7,56,24.347
+33,rival on or next to our path,3,False,ours+table,W,2.807,37,23,1.078,2.909,7,7,56,24.347
+34,rival off our path (2+ cells),3,False,minimax,S,8.475,47,47,1.251,3.195,0,0,47,21.983
+34,rival off our path (2+ cells),3,False,none,S,8.475,32,32,0.822,2.746,4,2,47,21.983
+34,rival off our path (2+ cells),3,False,static,S,8.475,31,31,1.881,2.712,3,3,47,21.983
+34,rival off our path (2+ cells),3,False,static+killer,S,8.475,31,31,1.636,2.712,3,3,47,21.983
+34,rival off our path (2+ cells),3,False,ours,S,8.475,43,28,1.334,3.086,7,7,47,21.983
+34,rival off our path (2+ cells),3,False,ours+table,S,8.475,43,28,1.293,3.086,7,7,47,21.983
+35,rival off our path (2+ cells),3,True,minimax,WAIT,8.346,60,60,1.649,3.508,0,0,60,25.342
+35,rival off our path (2+ cells),3,True,none,WAIT,8.346,56,56,1.718,3.417,1,1,60,25.342
+35,rival off our path (2+ cells),3,True,static,WAIT,8.346,41,41,2.122,3.029,5,3,60,25.342
+35,rival off our path (2+ cells),3,True,static+killer,WAIT,8.346,42,42,2.268,3.058,5,2,60,25.342
+35,rival off our path (2+ cells),3,True,ours,WAIT,8.346,56,38,2.955,3.417,9,8,60,25.342
+35,rival off our path (2+ cells),3,True,ours+table,WAIT,8.346,56,38,2.829,3.417,9,8,60,25.342
+36,rival off our path (2+ cells),3,False,minimax,S,10.73,47,47,2.167,3.195,0,0,47,21.983
+36,rival off our path (2+ cells),3,False,none,S,10.73,29,29,1.259,2.64,4,3,47,21.983
+36,rival off our path (2+ cells),3,False,static,S,10.73,37,37,1.848,2.909,3,2,47,21.983
+36,rival off our path (2+ cells),3,False,static+killer,S,10.73,37,37,2.114,2.909,3,2,47,21.983
+36,rival off our path (2+ cells),3,False,ours,S,10.73,48,33,2.428,3.221,7,6,47,21.983
+36,rival off our path (2+ cells),3,False,ours+table,S,10.73,48,33,2.463,3.221,7,6,47,21.983
+37,rival off our path (2+ cells),3,True,minimax,S,0.753,79,79,3.963,3.892,0,0,79,29.717
+37,rival off our path (2+ cells),3,True,none,S,0.753,29,29,1.249,2.64,6,5,79,29.717
+37,rival off our path (2+ cells),3,True,static,S,0.753,29,29,1.345,2.64,6,5,79,29.717
+37,rival off our path (2+ cells),3,True,static+killer,S,0.753,29,29,1.444,2.64,6,5,79,29.717
+37,rival off our path (2+ cells),3,True,ours,S,0.753,44,29,2.169,3.114,8,7,79,29.717
+37,rival off our path (2+ cells),3,True,ours+table,S,0.753,44,29,2.161,3.114,8,7,79,29.717
+38,rival off our path (2+ cells),3,False,minimax,W,-0.482,49,49,2.117,3.246,0,0,49,22.525
+38,rival off our path (2+ cells),3,False,none,W,-0.482,49,49,2.285,3.246,2,0,49,22.525
+38,rival off our path (2+ cells),3,False,static,W,-0.482,29,29,1.419,2.64,4,4,49,22.525
+38,rival off our path (2+ cells),3,False,static+killer,W,-0.482,29,29,1.682,2.64,4,4,49,22.525
+38,rival off our path (2+ cells),3,False,ours,W,-0.482,46,31,1.911,3.168,7,7,49,22.525
+38,rival off our path (2+ cells),3,False,ours+table,W,-0.482,46,31,2.544,3.168,7,7,49,22.525
+39,rival on or next to our path,3,False,minimax,WAIT,0.09,58,58,2.857,3.463,0,0,58,24.848
+39,rival on or next to our path,3,False,none,WAIT,0.09,39,39,1.828,2.97,5,4,58,24.848
+39,rival on or next to our path,3,False,static,WAIT,0.09,41,41,2.225,3.029,5,4,58,24.848
+39,rival on or next to our path,3,False,static+killer,WAIT,0.09,40,40,2.221,3.0,5,5,58,24.848
+39,rival on or next to our path,3,False,ours,WAIT,0.09,53,35,2.751,3.346,9,8,58,24.848
+39,rival on or next to our path,3,False,ours+table,WAIT,0.09,53,35,2.982,3.346,9,8,58,24.848
+40,rival on or next to our path,3,False,minimax,WAIT,6.972,114,114,5.763,4.459,0,0,114,36.719
+40,rival on or next to our path,3,False,none,WAIT,6.972,73,73,3.48,3.778,8,5,114,36.719
+40,rival on or next to our path,3,False,static,WAIT,6.972,52,52,1.855,3.322,11,10,114,36.719
+40,rival on or next to our path,3,False,static+killer,WAIT,6.972,52,52,2.619,3.322,11,10,114,36.719
+40,rival on or next to our path,3,False,ours,WAIT,6.972,59,39,3.075,3.486,11,11,114,36.719
+40,rival on or next to our path,3,False,ours+table,WAIT,6.972,59,39,3.079,3.486,11,11,114,36.719
+41,rival on or next to our path,3,True,minimax,WAIT,6.51,74,74,4.048,3.798,0,0,74,28.615
+41,rival on or next to our path,3,True,none,WAIT,6.51,69,69,3.531,3.699,2,2,74,28.615
+41,rival on or next to our path,3,True,static,WAIT,6.51,34,34,1.847,2.813,8,7,74,28.615
+41,rival on or next to our path,3,True,static+killer,WAIT,6.51,34,34,1.784,2.813,8,7,74,28.615
+41,rival on or next to our path,3,True,ours,WAIT,6.51,49,34,3.092,3.246,10,9,74,28.615
+41,rival on or next to our path,3,True,ours+table,WAIT,6.51,49,34,2.614,3.246,10,9,74,28.615
+42,rival on or next to our path,3,False,minimax,N,-1.415,63,63,3.423,3.574,0,0,63,26.07
+42,rival on or next to our path,3,False,none,N,-1.415,52,52,2.505,3.322,6,2,63,26.07
+42,rival on or next to our path,3,False,static,N,-1.415,32,32,1.7,2.746,4,3,63,26.07
+42,rival on or next to our path,3,False,static+killer,N,-1.415,32,32,1.596,2.746,4,3,63,26.07
+42,rival on or next to our path,3,False,ours,N,-1.415,46,32,2.513,3.168,6,5,63,26.07
+42,rival on or next to our path,3,False,ours+table,N,-1.415,46,32,2.356,3.168,6,5,63,26.07
+43,rival off our path (2+ cells),3,False,minimax,WAIT,0.617,49,49,2.258,3.246,0,0,49,22.525
+43,rival off our path (2+ cells),3,False,none,WAIT,0.617,49,49,2.383,3.246,0,0,49,22.525
+43,rival off our path (2+ cells),3,False,static,WAIT,0.617,37,37,1.833,2.909,4,2,49,22.525
+43,rival off our path (2+ cells),3,False,static+killer,WAIT,0.617,37,37,2.201,2.909,4,2,49,22.525
+43,rival off our path (2+ cells),3,False,ours,WAIT,0.617,47,32,2.422,3.195,7,6,49,22.525
+43,rival off our path (2+ cells),3,False,ours+table,WAIT,0.617,47,32,2.794,3.195,7,6,49,22.525
+44,rival on or next to our path,3,False,minimax,W,1.243,110,110,5.783,4.401,0,0,110,35.971
+44,rival on or next to our path,3,False,none,W,1.243,44,44,2.0,3.114,10,9,110,35.971
+44,rival on or next to our path,3,False,static,W,1.243,42,42,2.67,3.058,10,10,110,35.971
+44,rival on or next to our path,3,False,static+killer,W,1.243,42,42,2.109,3.058,10,10,110,35.971
+44,rival on or next to our path,3,False,ours,W,1.243,60,42,3.112,3.508,13,13,110,35.971
+44,rival on or next to our path,3,False,ours+table,W,1.243,60,42,3.379,3.508,13,13,110,35.971
+45,rival on or next to our path,3,True,minimax,WAIT,0.46,35,35,1.556,2.846,0,0,35,18.484
+45,rival on or next to our path,3,True,none,WAIT,0.46,35,35,1.598,2.846,1,0,35,18.484
+45,rival on or next to our path,3,True,static,WAIT,0.46,23,23,1.246,2.401,4,3,35,18.484
+45,rival on or next to our path,3,True,static+killer,WAIT,0.46,22,22,0.92,2.357,4,4,35,18.484
+45,rival on or next to our path,3,True,ours,WAIT,0.46,35,22,2.012,2.846,6,6,35,18.484
+45,rival on or next to our path,3,True,ours+table,WAIT,0.46,35,22,1.603,2.846,6,6,35,18.484
+46,rival on or next to our path,3,False,minimax,WAIT,-0.124,58,58,2.723,3.463,0,0,58,24.848
+46,rival on or next to our path,3,False,none,WAIT,-0.124,42,42,2.05,3.058,5,2,58,24.848
+46,rival on or next to our path,3,False,static,WAIT,-0.124,43,43,2.184,3.086,5,3,58,24.848
+46,rival on or next to our path,3,False,static+killer,WAIT,-0.124,45,45,2.574,3.141,5,1,58,24.848
+46,rival on or next to our path,3,False,ours,WAIT,-0.124,54,36,2.684,3.37,9,8,58,24.848
+46,rival on or next to our path,3,False,ours+table,WAIT,-0.124,54,36,2.929,3.37,9,8,58,24.848
+47,rival on or next to our path,3,False,minimax,WAIT,0.108,94,94,4.76,4.153,0,0,94,32.854
+47,rival on or next to our path,3,False,none,WAIT,0.108,39,39,1.854,2.97,10,9,94,32.854
+47,rival on or next to our path,3,False,static,WAIT,0.108,46,46,2.131,3.168,13,13,94,32.854
+47,rival on or next to our path,3,False,static+killer,WAIT,0.108,46,46,2.203,3.168,13,13,94,32.854
+47,rival on or next to our path,3,False,ours,WAIT,0.108,48,30,2.422,3.221,10,10,94,32.854
+47,rival on or next to our path,3,False,ours+table,WAIT,0.108,48,30,2.443,3.221,10,10,94,32.854
+48,rival off our path (2+ cells),3,False,minimax,E,1.575,81,81,4.284,3.929,0,0,81,30.149
+48,rival off our path (2+ cells),3,False,none,E,1.575,43,43,2.063,3.086,8,4,81,30.149
+48,rival off our path (2+ cells),3,False,static,E,1.575,45,45,2.073,3.141,8,3,81,30.149
+48,rival off our path (2+ cells),3,False,static+killer,E,1.575,41,41,1.986,3.029,8,6,81,30.149
+48,rival off our path (2+ cells),3,False,ours,E,1.575,49,32,2.862,3.246,9,8,81,30.149
+48,rival off our path (2+ cells),3,False,ours+table,E,1.575,49,32,2.73,3.246,9,8,81,30.149
+49,rival off our path (2+ cells),3,False,minimax,W,0.713,47,47,2.743,3.195,0,0,47,21.983
+49,rival off our path (2+ cells),3,False,none,W,0.713,33,33,1.758,2.78,4,2,47,21.983
+49,rival off our path (2+ cells),3,False,static,W,0.713,31,31,1.597,2.712,3,3,47,21.983
+49,rival off our path (2+ cells),3,False,static+killer,W,0.713,31,31,1.55,2.712,3,3,47,21.983
+49,rival off our path (2+ cells),3,False,ours,W,0.713,46,30,2.284,3.168,7,6,47,21.983
+49,rival off our path (2+ cells),3,False,ours+table,W,0.713,46,30,2.375,3.168,7,6,47,21.983
+0,rival on or next to our path,4,False,minimax,S,0.146,106,106,5.057,2.889,0,0,106,34.593
+0,rival on or next to our path,4,False,none,S,0.146,54,54,2.964,2.372,12,9,106,34.593
+0,rival on or next to our path,4,False,static,S,0.146,46,46,2.809,2.26,14,13,106,34.593
+0,rival on or next to our path,4,False,static+killer,S,0.146,47,47,2.481,2.275,14,12,106,34.593
+0,rival on or next to our path,4,False,ours,S,0.146,73,38,3.888,2.593,19,18,106,34.593
+0,rival on or next to our path,4,False,ours+table,S,0.146,71,36,4.047,2.572,17,16,106,34.593
+1,rival off our path (2+ cells),4,False,minimax,S,1.669,336,336,15.034,3.984,0,0,336,61.551
+1,rival off our path (2+ cells),4,False,none,S,1.669,107,107,3.214,2.897,22,12,336,61.551
+1,rival off our path (2+ cells),4,False,static,S,1.669,160,160,4.324,3.246,30,23,336,61.551
+1,rival off our path (2+ cells),4,False,static+killer,S,1.669,131,131,5.709,3.068,33,30,336,61.551
+1,rival off our path (2+ cells),4,False,ours,S,1.669,125,66,6.254,3.028,29,25,336,61.551
+1,rival off our path (2+ cells),4,False,ours+table,S,1.669,125,66,3.495,3.028,29,25,336,61.551
+2,rival off our path (2+ cells),4,False,minimax,WAIT,0.435,139,139,3.238,3.12,0,0,139,39.685
+2,rival off our path (2+ cells),4,False,none,WAIT,0.435,76,76,1.801,2.624,19,9,139,39.685
+2,rival off our path (2+ cells),4,False,static,WAIT,0.435,107,107,3.054,2.897,21,21,139,39.685
+2,rival off our path (2+ cells),4,False,static+killer,WAIT,0.435,108,108,3.369,2.904,21,20,139,39.685
+2,rival off our path (2+ cells),4,False,ours,WAIT,0.435,139,92,4.025,3.12,41,36,139,39.685
+2,rival off our path (2+ cells),4,False,ours+table,WAIT,0.435,135,88,3.849,3.094,37,32,139,39.685
+3,rival on or next to our path,4,False,minimax,W,2.457,289,289,7.203,3.823,0,0,289,57.146
+3,rival on or next to our path,4,False,none,W,2.457,204,204,7.127,3.473,17,2,289,57.146
+3,rival on or next to our path,4,False,static,W,2.457,94,94,2.569,2.791,14,14,289,57.146
+3,rival on or next to our path,4,False,static+killer,W,2.457,94,94,2.542,2.791,14,14,289,57.146
+3,rival on or next to our path,4,False,ours,W,2.457,96,56,3.062,2.808,23,23,289,57.146
+3,rival on or next to our path,4,False,ours+table,W,2.457,93,53,3.33,2.782,20,20,289,57.146
+4,rival off our path (2+ cells),4,False,minimax,E,5.874,121,121,2.776,3.0,0,0,121,37.0
+4,rival off our path (2+ cells),4,False,none,E,5.874,66,66,1.46,2.518,19,16,121,37.0
+4,rival off our path (2+ cells),4,False,static,E,5.874,50,50,1.243,2.318,21,21,121,37.0
+4,rival off our path (2+ cells),4,False,static+killer,E,5.874,50,50,1.234,2.318,21,21,121,37.0
+4,rival off our path (2+ cells),4,False,ours,E,5.874,94,50,2.589,2.791,28,28,121,37.0
+4,rival off our path (2+ cells),4,False,ours+table,E,5.874,91,47,3.17,2.765,25,25,121,37.0
+5,rival off our path (2+ cells),4,False,minimax,E,9.636,45,45,0.842,2.245,0,0,45,22.1
+5,rival off our path (2+ cells),4,False,none,E,9.636,45,45,1.542,2.245,15,15,45,22.1
+5,rival off our path (2+ cells),4,False,static,E,9.636,45,45,1.717,2.245,16,16,45,22.1
+5,rival off our path (2+ cells),4,False,static+killer,E,9.636,45,45,1.724,2.245,16,16,45,22.1
+5,rival off our path (2+ cells),4,False,ours,E,9.636,86,45,3.904,2.72,26,26,45,22.1
+5,rival off our path (2+ cells),4,False,ours+table,E,9.636,83,42,4.709,2.692,23,23,45,22.1
+6,rival on or next to our path,4,False,minimax,S,0.146,106,106,4.212,2.889,0,0,106,34.593
+6,rival on or next to our path,4,False,none,S,0.146,54,54,1.972,2.372,12,9,106,34.593
+6,rival on or next to our path,4,False,static,S,0.146,46,46,2.022,2.26,14,13,106,34.593
+6,rival on or next to our path,4,False,static+killer,S,0.146,47,47,1.952,2.275,14,12,106,34.593
+6,rival on or next to our path,4,False,ours,S,0.146,73,38,4.007,2.593,19,18,106,34.593
+6,rival on or next to our path,4,False,ours+table,S,0.146,71,36,4.236,2.572,17,16,106,34.593
+7,rival off our path (2+ cells),4,True,minimax,S,2.501,169,169,9.229,3.296,0,0,169,43.777
+7,rival off our path (2+ cells),4,True,none,S,2.501,92,92,4.567,2.774,22,9,169,43.777
+7,rival off our path (2+ cells),4,True,static,S,2.501,111,111,6.195,2.927,33,28,169,43.777
+7,rival off our path (2+ cells),4,True,static+killer,S,2.501,91,91,4.93,2.765,29,26,169,43.777
+7,rival off our path (2+ cells),4,True,ours,S,2.501,109,64,6.009,2.912,25,19,169,43.777
+7,rival off our path (2+ cells),4,True,ours+table,S,2.501,107,62,5.207,2.897,23,17,169,43.777
+8,rival off our path (2+ cells),4,False,minimax,WAIT,1.042,55,55,2.305,2.385,0,0,55,24.606
+8,rival off our path (2+ cells),4,False,none,WAIT,1.042,55,55,2.267,2.385,19,19,55,24.606
+8,rival off our path (2+ cells),4,False,static,WAIT,1.042,55,55,2.692,2.385,19,19,55,24.606
+8,rival off our path (2+ cells),4,False,static+killer,WAIT,1.042,55,55,4.677,2.385,19,19,55,24.606
+8,rival off our path (2+ cells),4,False,ours,WAIT,1.042,105,55,6.325,2.881,33,33,55,24.606
+8,rival off our path (2+ cells),4,False,ours+table,WAIT,1.042,97,47,4.452,2.816,25,25,55,24.606
+9,rival off our path (2+ cells),4,False,minimax,S,-0.064,216,216,9.923,3.529,0,0,216,49.474
+9,rival off our path (2+ cells),4,False,none,S,-0.064,103,103,4.007,2.865,16,2,216,49.474
+9,rival off our path (2+ cells),4,False,static,S,-0.064,48,48,2.11,2.289,14,14,216,49.474
+9,rival off our path (2+ cells),4,False,static+killer,S,-0.064,48,48,1.584,2.289,14,14,216,49.474
+9,rival off our path (2+ cells),4,False,ours,S,-0.064,85,48,5.071,2.711,21,21,216,49.474
+9,rival off our path (2+ cells),4,False,ours+table,S,-0.064,83,46,4.464,2.692,19,19,216,49.474
+10,rival off our path (2+ cells),4,False,minimax,W,0.54,343,343,15.767,4.006,0,0,343,62.179
+10,rival off our path (2+ cells),4,False,none,W,0.54,175,175,7.385,3.328,23,5,343,62.179
+10,rival off our path (2+ cells),4,False,static,W,0.54,60,60,2.94,2.448,17,17,343,62.179
+10,rival off our path (2+ cells),4,False,static+killer,W,0.54,60,60,2.445,2.448,17,17,343,62.179
+10,rival off our path (2+ cells),4,False,ours,W,0.54,111,60,5.393,2.927,28,27,343,62.179
+10,rival off our path (2+ cells),4,False,ours+table,W,0.54,108,57,5.114,2.904,25,24,343,62.179
+11,rival off our path (2+ cells),4,False,minimax,E,1.597,212,212,9.285,3.511,0,0,212,49.017
+11,rival off our path (2+ cells),4,False,none,E,1.597,78,78,2.846,2.644,16,12,212,49.017
+11,rival off our path (2+ cells),4,False,static,E,1.597,51,51,2.343,2.332,18,18,212,49.017
+11,rival off our path (2+ cells),4,False,static+killer,E,1.597,52,52,2.438,2.345,18,17,212,49.017
+11,rival off our path (2+ cells),4,False,ours,E,1.597,94,51,4.016,2.791,26,26,212,49.017
+11,rival off our path (2+ cells),4,False,ours+table,E,1.597,90,47,4.564,2.756,22,22,212,49.017
+12,rival on or next to our path,4,True,minimax,E,7.099,310,310,14.183,3.897,0,0,310,59.157
+12,rival on or next to our path,4,True,none,E,7.099,133,133,5.007,3.081,20,8,310,59.157
+12,rival on or next to our path,4,True,static,E,7.099,84,84,4.025,2.702,19,17,310,59.157
+12,rival on or next to our path,4,True,static+killer,E,7.099,85,85,3.761,2.711,19,17,310,59.157
+12,rival on or next to our path,4,True,ours,E,7.099,148,91,5.923,3.176,31,28,310,59.157
+12,rival on or next to our path,4,True,ours+table,E,7.099,139,82,263.732,3.12,30,27,310,59.157
+13,rival on or next to our path,4,False,minimax,S,0.146,106,106,4.539,2.889,0,0,106,34.593
+13,rival on or next to our path,4,False,none,S,0.146,54,54,2.241,2.372,12,9,106,34.593
+13,rival on or next to our path,4,False,static,S,0.146,46,46,2.186,2.26,14,13,106,34.593
+13,rival on or next to our path,4,False,static+killer,S,0.146,47,47,2.797,2.275,14,12,106,34.593
+13,rival on or next to our path,4,False,ours,S,0.146,73,38,2.976,2.593,19,18,106,34.593
+13,rival on or next to our path,4,False,ours+table,S,0.146,71,36,3.58,2.572,17,16,106,34.593
+14,rival off our path (2+ cells),4,False,minimax,N,-0.226,207,207,7.117,3.488,0,0,207,48.438
+14,rival off our path (2+ cells),4,False,none,N,-0.226,85,85,3.949,2.711,15,5,207,48.438
+14,rival off our path (2+ cells),4,False,static,N,-0.226,88,88,3.159,2.738,12,9,207,48.438
+14,rival off our path (2+ cells),4,False,static+killer,N,-0.226,79,79,2.683,2.654,12,11,207,48.438
+14,rival off our path (2+ cells),4,False,ours,N,-0.226,86,46,3.735,2.72,19,18,207,48.438
+14,rival off our path (2+ cells),4,False,ours+table,N,-0.226,85,45,3.821,2.711,18,17,207,48.438
+15,rival off our path (2+ cells),4,False,minimax,S,1.162,225,225,8.096,3.569,0,0,225,50.487
+15,rival off our path (2+ cells),4,False,none,S,1.162,66,66,2.478,2.518,17,14,225,50.487
+15,rival off our path (2+ cells),4,False,static,S,1.162,64,64,2.655,2.495,21,20,225,50.487
+15,rival off our path (2+ cells),4,False,static+killer,S,1.162,65,65,2.85,2.506,21,19,225,50.487
+15,rival off our path (2+ cells),4,False,ours,S,1.162,102,52,3.757,2.857,26,26,225,50.487
+15,rival off our path (2+ cells),4,False,ours+table,S,1.162,100,50,4.673,2.841,24,24,225,50.487
+16,rival off our path (2+ cells),4,True,minimax,WAIT,3.524,348,348,15.62,4.022,0,0,348,62.623
+16,rival off our path (2+ cells),4,True,none,WAIT,3.524,171,171,7.684,3.307,23,6,348,62.623
+16,rival off our path (2+ cells),4,True,static,WAIT,3.524,108,108,5.483,2.904,22,22,348,62.623
+16,rival off our path (2+ cells),4,True,static+killer,WAIT,3.524,107,107,5.164,2.897,22,22,348,62.623
+16,rival off our path (2+ cells),4,True,ours,WAIT,3.524,119,66,6.15,2.986,33,33,348,62.623
+16,rival off our path (2+ cells),4,True,ours+table,WAIT,3.524,116,63,6.327,2.964,30,30,348,62.623
+17,rival on or next to our path,4,False,minimax,WAIT,2.788,181,181,8.028,3.36,0,0,181,45.304
+17,rival on or next to our path,4,False,none,WAIT,2.788,106,106,5.397,2.889,16,5,181,45.304
+17,rival on or next to our path,4,False,static,WAIT,2.788,108,108,4.528,2.904,20,18,181,45.304
+17,rival on or next to our path,4,False,static+killer,WAIT,2.788,117,117,5.447,2.971,20,13,181,45.304
+17,rival on or next to our path,4,False,ours,WAIT,2.788,88,44,4.256,2.738,24,23,181,45.304
+17,rival on or next to our path,4,False,ours+table,WAIT,2.788,85,41,4.215,2.711,21,20,181,45.304
+18,rival off our path (2+ cells),4,False,minimax,WAIT,5.212,400,400,18.216,4.177,0,0,400,67.057
+18,rival off our path (2+ cells),4,False,none,WAIT,5.212,98,98,4.011,2.825,28,27,400,67.057
+18,rival off our path (2+ cells),4,False,static,WAIT,5.212,120,120,6.786,2.993,27,26,400,67.057
+18,rival off our path (2+ cells),4,False,static+killer,WAIT,5.212,115,115,4.629,2.957,27,27,400,67.057
+18,rival off our path (2+ cells),4,False,ours,WAIT,5.212,137,78,6.041,3.107,39,38,400,67.057
+18,rival off our path (2+ cells),4,False,ours+table,WAIT,5.212,129,70,5.69,3.055,31,30,400,67.057
+19,rival on or next to our path,4,False,minimax,W,4.37,357,357,15.154,4.05,0,0,357,63.414
+19,rival on or next to our path,4,False,none,W,4.37,198,198,8.423,3.445,22,3,357,63.414
+19,rival on or next to our path,4,False,static,W,4.37,98,98,4.457,2.825,20,19,357,63.414
+19,rival on or next to our path,4,False,static+killer,W,4.37,102,102,4.407,2.857,19,18,357,63.414
+19,rival on or next to our path,4,False,ours,W,4.37,117,63,5.597,2.971,32,32,357,63.414
+19,rival on or next to our path,4,False,ours+table,W,4.37,114,60,5.215,2.95,29,29,357,63.414
+20,rival off our path (2+ cells),4,False,minimax,WAIT,0.558,139,139,6.216,3.12,0,0,139,39.685
+20,rival off our path (2+ cells),4,False,none,WAIT,0.558,76,76,2.618,2.624,19,9,139,39.685
+20,rival off our path (2+ cells),4,False,static,WAIT,0.558,107,107,5.334,2.897,21,21,139,39.685
+20,rival off our path (2+ cells),4,False,static+killer,WAIT,0.558,108,108,5.043,2.904,21,20,139,39.685
+20,rival off our path (2+ cells),4,False,ours,WAIT,0.558,139,92,6.956,3.12,41,36,139,39.685
+20,rival off our path (2+ cells),4,False,ours+table,WAIT,0.558,135,88,7.078,3.094,37,32,139,39.685
+21,rival on or next to our path,4,False,minimax,E,-0.224,382,382,17.593,4.125,0,0,382,65.559
+21,rival on or next to our path,4,False,none,E,-0.224,191,191,8.219,3.41,33,14,382,65.559
+21,rival on or next to our path,4,False,static,E,-0.224,114,114,4.988,2.95,25,23,382,65.559
+21,rival on or next to our path,4,False,static+killer,E,-0.224,123,123,5.294,3.014,32,28,382,65.559
+21,rival on or next to our path,4,False,ours,E,-0.224,147,79,9.074,3.17,38,33,382,65.559
+21,rival on or next to our path,4,False,ours+table,E,-0.224,146,78,7.746,3.164,37,32,382,65.559
+22,rival on or next to our path,4,False,minimax,E,-0.79,206,206,9.573,3.483,0,0,206,48.322
+22,rival on or next to our path,4,False,none,E,-0.79,133,133,6.025,3.081,21,9,206,48.322
+22,rival on or next to our path,4,False,static,E,-0.79,113,113,5.635,2.942,22,17,206,48.322
+22,rival on or next to our path,4,False,static+killer,E,-0.79,89,89,5.014,2.747,19,16,206,48.322
+22,rival on or next to our path,4,False,ours,E,-0.79,93,49,5.268,2.782,21,20,206,48.322
+22,rival on or next to our path,4,False,ours+table,E,-0.79,92,48,4.95,2.774,20,19,206,48.322
+23,rival on or next to our path,4,False,minimax,E,-0.79,206,206,8.219,3.483,0,0,206,48.322
+23,rival on or next to our path,4,False,none,E,-0.79,133,133,6.629,3.081,21,9,206,48.322
+23,rival on or next to our path,4,False,static,E,-0.79,113,113,5.936,2.942,22,17,206,48.322
+23,rival on or next to our path,4,False,static+killer,E,-0.79,89,89,4.051,2.747,19,16,206,48.322
+23,rival on or next to our path,4,False,ours,E,-0.79,93,49,5.159,2.782,21,20,206,48.322
+23,rival on or next to our path,4,False,ours+table,E,-0.79,92,48,4.726,2.774,20,19,206,48.322
+24,rival off our path (2+ cells),4,True,minimax,WAIT,3.928,344,344,15.83,4.01,0,0,344,62.268
+24,rival off our path (2+ cells),4,True,none,WAIT,3.928,224,224,9.902,3.565,37,11,344,62.268
+24,rival off our path (2+ cells),4,True,static,WAIT,3.928,123,123,6.052,3.014,19,16,344,62.268
+24,rival off our path (2+ cells),4,True,static+killer,WAIT,3.928,114,114,5.513,2.95,21,18,344,62.268
+24,rival off our path (2+ cells),4,True,ours,WAIT,3.928,124,63,7.149,3.021,33,29,344,62.268
+24,rival off our path (2+ cells),4,True,ours+table,WAIT,3.928,119,58,5.398,2.986,28,24,344,62.268
+25,rival on or next to our path,4,False,minimax,E,2.88,147,147,6.455,3.17,0,0,147,40.819
+25,rival on or next to our path,4,False,none,E,2.88,58,58,2.787,2.423,12,5,147,40.819
+25,rival on or next to our path,4,False,static,E,2.88,48,48,2.273,2.289,13,12,147,40.819
+25,rival on or next to our path,4,False,static+killer,E,2.88,48,48,1.439,2.289,13,12,147,40.819
+25,rival on or next to our path,4,False,ours,E,2.88,69,34,2.974,2.551,17,16,147,40.819
+25,rival on or next to our path,4,False,ours+table,E,2.88,68,33,3.567,2.54,16,15,147,40.819
+26,rival on or next to our path,4,False,minimax,WAIT,2.88,181,181,7.87,3.36,0,0,181,45.304
+26,rival on or next to our path,4,False,none,WAIT,2.88,106,106,4.16,2.889,16,5,181,45.304
+26,rival on or next to our path,4,False,static,WAIT,2.88,108,108,5.371,2.904,20,18,181,45.304
+26,rival on or next to our path,4,False,static+killer,WAIT,2.88,117,117,5.321,2.971,20,13,181,45.304
+26,rival on or next to our path,4,False,ours,WAIT,2.88,88,44,3.269,2.738,24,23,181,45.304
+26,rival on or next to our path,4,False,ours+table,WAIT,2.88,85,41,3.379,2.711,21,20,181,45.304
+27,rival on or next to our path,4,True,minimax,WAIT,0.569,203,203,8.37,3.469,0,0,203,47.97
+27,rival on or next to our path,4,True,none,WAIT,0.569,122,122,5.139,3.007,18,8,203,47.97
+27,rival on or next to our path,4,True,static,WAIT,0.569,68,68,3.273,2.54,15,15,203,47.97
+27,rival on or next to our path,4,True,static+killer,WAIT,0.569,68,68,2.922,2.54,15,15,203,47.97
+27,rival on or next to our path,4,True,ours,WAIT,0.569,91,47,5.187,2.765,24,24,203,47.97
+27,rival on or next to our path,4,True,ours+table,WAIT,0.569,88,44,4.389,2.738,21,21,203,47.97
+28,rival on or next to our path,4,False,minimax,WAIT,4.222,149,149,5.238,3.182,0,0,149,41.097
+28,rival on or next to our path,4,False,none,WAIT,4.222,98,98,4.057,2.825,18,3,149,41.097
+28,rival on or next to our path,4,False,static,WAIT,4.222,94,94,4.55,2.791,14,13,149,41.097
+28,rival on or next to our path,4,False,static+killer,WAIT,4.222,100,100,3.922,2.841,15,5,149,41.097
+28,rival on or next to our path,4,False,ours,WAIT,4.222,93,50,4.138,2.782,27,27,149,41.097
+28,rival on or next to our path,4,False,ours+table,WAIT,4.222,88,45,4.313,2.738,22,22,149,41.097
+29,rival on or next to our path,4,False,minimax,WAIT,-1.361,239,239,10.662,3.629,0,0,239,52.022
+29,rival on or next to our path,4,False,none,WAIT,-1.361,120,120,5.609,2.993,25,20,239,52.022
+29,rival on or next to our path,4,False,static,WAIT,-1.361,156,156,6.813,3.223,20,12,239,52.022
+29,rival on or next to our path,4,False,static+killer,WAIT,-1.361,126,126,6.486,3.035,17,14,239,52.022
+29,rival on or next to our path,4,False,ours,WAIT,-1.361,95,57,4.893,2.8,21,19,239,52.022
+29,rival on or next to our path,4,False,ours+table,WAIT,-1.361,95,57,4.222,2.8,21,19,239,52.022
+30,rival on or next to our path,4,False,minimax,W,0.013,149,149,6.088,3.182,0,0,149,41.097
+30,rival on or next to our path,4,False,none,W,0.013,91,91,3.913,2.765,19,6,149,41.097
+30,rival on or next to our path,4,False,static,W,0.013,75,75,3.314,2.614,15,14,149,41.097
+30,rival on or next to our path,4,False,static+killer,W,0.013,75,75,3.034,2.614,15,14,149,41.097
+30,rival on or next to our path,4,False,ours,W,0.013,95,50,4.202,2.8,27,27,149,41.097
+30,rival on or next to our path,4,False,ours+table,W,0.013,92,47,5.164,2.774,24,24,149,41.097
+31,rival off our path (2+ cells),4,False,minimax,N,0.8,180,180,6.505,3.355,0,0,180,45.179
+31,rival off our path (2+ cells),4,False,none,N,0.8,91,91,3.731,2.765,17,13,180,45.179
+31,rival off our path (2+ cells),4,False,static,N,0.8,43,43,2.021,2.214,13,13,180,45.179
+31,rival off our path (2+ cells),4,False,static+killer,N,0.8,44,44,2.304,2.23,13,12,180,45.179
+31,rival off our path (2+ cells),4,False,ours,N,0.8,79,43,3.743,2.654,18,18,180,45.179
+31,rival off our path (2+ cells),4,False,ours+table,N,0.8,77,41,3.763,2.634,16,16,180,45.179
+32,rival on or next to our path,4,False,minimax,WAIT,0.458,309,309,12.777,3.894,0,0,309,59.063
+32,rival on or next to our path,4,False,none,WAIT,0.458,96,96,3.569,2.808,22,18,309,59.063
+32,rival on or next to our path,4,False,static,WAIT,0.458,101,101,4.162,2.849,24,23,309,59.063
+32,rival on or next to our path,4,False,static+killer,WAIT,0.458,101,101,4.604,2.849,24,23,309,59.063
+32,rival on or next to our path,4,False,ours,WAIT,0.458,112,62,5.13,2.935,31,29,309,59.063
+32,rival on or next to our path,4,False,ours+table,WAIT,0.458,107,57,4.677,2.897,26,24,309,59.063
+33,rival on or next to our path,4,False,minimax,W,2.632,216,216,8.059,3.529,0,0,216,49.474
+33,rival on or next to our path,4,False,none,W,2.632,165,165,6.574,3.274,14,2,216,49.474
+33,rival on or next to our path,4,False,static,W,2.632,77,77,3.539,2.634,13,13,216,49.474
+33,rival on or next to our path,4,False,static+killer,W,2.632,77,77,3.633,2.634,13,13,216,49.474
+33,rival on or next to our path,4,False,ours,W,2.632,85,48,3.556,2.711,21,21,216,49.474
+33,rival on or next to our path,4,False,ours+table,W,2.632,82,45,2.673,2.683,18,18,216,49.474
+34,rival off our path (2+ cells),4,False,minimax,S,8.4,149,149,3.823,3.182,0,0,149,41.097
+34,rival off our path (2+ cells),4,False,none,S,8.4,77,77,2.215,2.634,17,11,149,41.097
+34,rival off our path (2+ cells),4,False,static,S,8.4,58,58,1.655,2.423,22,20,149,41.097
+34,rival off our path (2+ cells),4,False,static+killer,S,8.4,57,57,2.556,2.411,22,21,149,41.097
+34,rival off our path (2+ cells),4,False,ours,S,8.4,95,52,4.394,2.8,27,25,149,41.097
+34,rival off our path (2+ cells),4,False,ours+table,S,8.4,91,48,4.326,2.765,23,21,149,41.097
+35,rival off our path (2+ cells),4,True,minimax,WAIT,8.221,192,192,7.447,3.415,0,0,192,46.657
+35,rival off our path (2+ cells),4,True,none,WAIT,8.221,122,122,4.708,3.007,21,8,192,46.657
+35,rival off our path (2+ cells),4,True,static,WAIT,8.221,109,109,5.117,2.912,28,28,192,46.657
+35,rival off our path (2+ cells),4,True,static+killer,WAIT,8.221,110,110,4.519,2.92,28,27,192,46.657
+35,rival off our path (2+ cells),4,True,ours,WAIT,8.221,151,95,8.325,3.194,46,42,192,46.657
+35,rival off our path (2+ cells),4,True,ours+table,WAIT,8.221,140,84,5.516,3.126,37,33,192,46.657
+36,rival off our path (2+ cells),4,False,minimax,S,10.655,149,149,6.817,3.182,0,0,149,41.097
+36,rival off our path (2+ cells),4,False,none,S,10.655,56,56,1.996,2.398,19,18,149,41.097
+36,rival off our path (2+ cells),4,False,static,S,10.655,74,74,2.702,2.604,26,21,149,41.097
+36,rival off our path (2+ cells),4,False,static+killer,S,10.655,69,69,3.076,2.551,26,24,149,41.097
+36,rival off our path (2+ cells),4,False,ours,S,10.655,101,53,4.873,2.849,27,24,149,41.097
+36,rival off our path (2+ cells),4,False,ours+table,S,10.655,100,52,4.825,2.841,26,23,149,41.097
+37,rival off our path (2+ cells),4,False,minimax,S,0.712,329,329,13.502,3.961,0,0,329,60.916
+37,rival off our path (2+ cells),4,False,none,S,0.712,84,84,3.537,2.702,15,13,329,60.916
+37,rival off our path (2+ cells),4,False,static,S,0.712,75,75,2.741,2.614,18,16,329,60.916
+37,rival off our path (2+ cells),4,False,static+killer,S,0.712,68,68,2.298,2.54,17,15,329,60.916
+37,rival off our path (2+ cells),4,False,ours,S,0.712,105,61,5.109,2.881,24,23,329,60.916
+37,rival off our path (2+ cells),4,False,ours+table,S,0.712,103,59,5.414,2.865,22,21,329,60.916
+38,rival off our path (2+ cells),4,False,minimax,W,-0.482,139,139,5.062,3.12,0,0,139,39.685
+38,rival off our path (2+ cells),4,False,none,W,-0.482,66,66,3.032,2.518,23,19,139,39.685
+38,rival off our path (2+ cells),4,False,static,W,-0.482,56,56,2.237,2.398,20,19,139,39.685
+38,rival off our path (2+ cells),4,False,static+killer,W,-0.482,56,56,2.283,2.398,20,19,139,39.685
+38,rival off our path (2+ cells),4,False,ours,W,-0.482,97,51,4.223,2.816,28,28,139,39.685
+38,rival off our path (2+ cells),4,False,ours+table,W,-0.482,94,48,3.657,2.791,25,25,139,39.685
+39,rival on or next to our path,4,False,minimax,WAIT,-0.085,184,184,8.404,3.375,0,0,184,45.677
+39,rival on or next to our path,4,False,none,WAIT,-0.085,120,120,5.185,2.993,23,5,184,45.677
+39,rival on or next to our path,4,False,static,WAIT,-0.085,95,95,4.686,2.8,21,19,184,45.677
+39,rival on or next to our path,4,False,static+killer,WAIT,-0.085,105,105,5.277,2.881,22,15,184,45.677
+39,rival on or next to our path,4,False,ours,WAIT,-0.085,126,73,5.462,3.035,35,25,184,45.677
+39,rival on or next to our path,4,False,ours+table,WAIT,-0.085,120,67,5.405,2.993,29,19,184,45.677
+40,rival on or next to our path,4,False,minimax,WAIT,6.797,466,466,19.599,4.353,0,0,466,72.27
+40,rival on or next to our path,4,False,none,WAIT,6.797,257,257,12.655,3.702,35,5,466,72.27
+40,rival on or next to our path,4,False,static,WAIT,6.797,149,149,7.845,3.182,26,23,466,72.27
+40,rival on or next to our path,4,False,static+killer,WAIT,6.797,149,149,6.771,3.182,26,23,466,72.27
+40,rival on or next to our path,4,False,ours,WAIT,6.797,140,81,6.567,3.126,39,38,466,72.27
+40,rival on or next to our path,4,False,ours+table,WAIT,6.797,135,76,5.953,3.094,34,33,466,72.27
+41,rival on or next to our path,4,True,minimax,WAIT,6.51,308,308,12.659,3.89,0,0,308,58.969
+41,rival on or next to our path,4,True,none,WAIT,6.51,219,219,8.921,3.542,32,5,308,58.969
+41,rival on or next to our path,4,True,static,WAIT,6.51,138,138,5.936,3.114,23,19,308,58.969
+41,rival on or next to our path,4,True,static+killer,WAIT,6.51,108,108,4.534,2.904,19,12,308,58.969
+41,rival on or next to our path,4,True,ours,WAIT,6.51,102,53,3.56,2.857,26,25,308,58.969
+41,rival on or next to our path,4,True,ours+table,WAIT,6.51,99,50,4.486,2.833,23,22,308,58.969
+42,rival on or next to our path,4,False,minimax,N,-1.415,252,252,9.992,3.682,0,0,252,53.404
+42,rival on or next to our path,4,False,none,N,-1.415,108,108,4.85,2.904,23,18,252,53.404
+42,rival on or next to our path,4,False,static,N,-1.415,85,85,4.606,2.711,21,17,252,53.404
+42,rival on or next to our path,4,False,static+killer,N,-1.415,67,67,3.862,2.529,17,15,252,53.404
+42,rival on or next to our path,4,False,ours,N,-1.415,103,57,5.231,2.865,23,21,252,53.404
+42,rival on or next to our path,4,False,ours+table,N,-1.415,102,56,5.037,2.857,22,20,252,53.404
+43,rival off our path (2+ cells),4,False,minimax,WAIT,0.405,139,139,6.246,3.12,0,0,139,39.685
+43,rival off our path (2+ cells),4,False,none,WAIT,0.405,76,76,2.907,2.624,19,9,139,39.685
+43,rival off our path (2+ cells),4,False,static,WAIT,0.405,107,107,5.465,2.897,21,21,139,39.685
+43,rival off our path (2+ cells),4,False,static+killer,WAIT,0.405,108,108,5.893,2.904,21,20,139,39.685
+43,rival off our path (2+ cells),4,False,ours,WAIT,0.405,139,92,6.368,3.12,41,36,139,39.685
+43,rival off our path (2+ cells),4,False,ours+table,WAIT,0.405,135,88,7.896,3.094,37,32,139,39.685
+44,rival on or next to our path,4,False,minimax,W,1.13,450,450,21.564,4.313,0,0,450,71.044
+44,rival on or next to our path,4,False,none,W,1.13,133,133,5.201,3.081,26,25,450,71.044
+44,rival on or next to our path,4,False,static,W,1.13,136,136,7.429,3.101,25,24,450,71.044
+44,rival on or next to our path,4,False,static+killer,W,1.13,148,148,7.536,3.176,29,20,450,71.044
+44,rival on or next to our path,4,False,ours,W,1.13,130,70,7.032,3.062,36,36,450,71.044
+44,rival on or next to our path,4,False,ours+table,W,1.13,125,65,6.174,3.028,31,31,450,71.044
+45,rival on or next to our path,4,True,minimax,WAIT,0.46,102,102,31.463,2.857,0,0,102,33.921
+45,rival on or next to our path,4,True,none,WAIT,0.46,74,74,9.37,2.604,10,2,102,33.921
+45,rival on or next to our path,4,True,static,WAIT,0.46,73,73,3.1,2.593,9,6,102,33.921
+45,rival on or next to our path,4,True,static+killer,WAIT,0.46,66,66,3.463,2.518,10,7,102,33.921
+45,rival on or next to our path,4,True,ours,WAIT,0.46,67,32,3.254,2.529,17,17,102,33.921
+45,rival on or next to our path,4,True,ours+table,WAIT,0.46,65,30,3.036,2.506,15,15,102,33.921
+46,rival on or next to our path,4,False,minimax,WAIT,-0.299,184,184,7.313,3.375,0,0,184,45.677
+46,rival on or next to our path,4,False,none,WAIT,-0.299,118,118,5.269,2.979,23,6,184,45.677
+46,rival on or next to our path,4,False,static,WAIT,-0.299,95,95,4.726,2.8,21,19,184,45.677
+46,rival on or next to our path,4,False,static+killer,WAIT,-0.299,105,105,3.664,2.881,22,15,184,45.677
+46,rival on or next to our path,4,False,ours,WAIT,-0.299,114,60,3.799,2.95,34,33,184,45.677
+46,rival on or next to our path,4,False,ours+table,WAIT,-0.299,108,54,3.14,2.904,28,27,184,45.677
+47,rival on or next to our path,4,True,minimax,S,-0.126,367,367,9.818,4.081,0,0,367,64.281
+47,rival on or next to our path,4,True,none,S,-0.126,100,100,2.627,2.841,20,17,367,64.281
+47,rival on or next to our path,4,True,static,S,-0.126,63,63,1.749,2.483,18,18,367,64.281
+47,rival on or next to our path,4,True,static+killer,S,-0.126,66,66,1.798,2.518,18,15,367,64.281
+47,rival on or next to our path,4,True,ours,S,-0.126,139,91,5.622,3.12,30,28,367,64.281
+47,rival on or next to our path,4,True,ours+table,S,-0.126,133,85,5.553,3.081,27,25,367,64.281
+48,rival off our path (2+ cells),4,False,minimax,E,1.504,336,336,12.188,3.984,0,0,336,61.551
+48,rival off our path (2+ cells),4,False,none,E,1.504,128,128,6.126,3.048,21,16,336,61.551
+48,rival off our path (2+ cells),4,False,static,E,1.504,127,127,5.14,3.041,22,17,336,61.551
+48,rival off our path (2+ cells),4,False,static+killer,E,1.504,114,114,5.698,2.95,20,18,336,61.551
+48,rival off our path (2+ cells),4,False,ours,E,1.504,110,61,5.176,2.92,29,28,336,61.551
+48,rival off our path (2+ cells),4,False,ours+table,E,1.504,108,59,5.257,2.904,27,26,336,61.551
+49,rival off our path (2+ cells),4,False,minimax,W,0.638,149,149,6.641,3.182,0,0,149,41.097
+49,rival off our path (2+ cells),4,False,none,W,0.638,71,71,2.925,2.572,18,16,149,41.097
+49,rival off our path (2+ cells),4,False,static,W,0.638,60,60,2.341,2.448,22,18,149,41.097
+49,rival off our path (2+ cells),4,False,static+killer,W,0.638,57,57,1.575,2.411,22,21,149,41.097
+49,rival off our path (2+ cells),4,False,ours,W,0.638,96,50,4.668,2.808,27,26,149,41.097
+49,rival off our path (2+ cells),4,False,ours+table,W,0.638,92,46,5.083,2.774,23,22,149,41.097
+0,rival on or next to our path,5,True,minimax,S,0.146,388,388,19.854,3.043,0,0,388,74.375
+0,rival on or next to our path,5,True,none,S,0.146,154,154,6.249,2.471,24,13,388,74.375
+0,rival on or next to our path,5,True,static,S,0.146,109,109,5.891,2.28,24,23,388,74.375
+0,rival on or next to our path,5,True,static+killer,S,0.146,110,110,5.471,2.285,24,22,388,74.375
+0,rival on or next to our path,5,True,ours,S,0.146,163,90,8.816,2.503,38,37,388,74.375
+0,rival on or next to our path,5,True,ours+table,S,0.146,148,77,7.491,2.448,32,31,388,74.375
+1,rival off our path (2+ cells),5,False,minimax,W,3.21,1322,1322,62.794,3.973,0,0,1322,138.715
+1,rival off our path (2+ cells),5,False,none,W,3.21,349,349,13.742,2.972,65,22,1322,138.715
+1,rival off our path (2+ cells),5,False,static,W,3.21,135,135,6.277,2.397,36,36,1322,138.715
+1,rival off our path (2+ cells),5,False,static+killer,W,3.21,135,135,6.019,2.397,36,36,1322,138.715
+1,rival off our path (2+ cells),5,False,ours,W,3.21,321,196,14.923,2.917,82,74,1322,138.715
+1,rival off our path (2+ cells),5,False,ours+table,W,3.21,300,175,10.582,2.874,65,57,1322,138.715
+2,rival off our path (2+ cells),5,False,minimax,WAIT,0.435,514,514,14.851,3.237,0,0,514,85.794
+2,rival off our path (2+ cells),5,False,none,WAIT,0.435,242,242,10.493,2.738,28,14,514,85.794
+2,rival off our path (2+ cells),5,False,static,WAIT,0.435,303,303,14.196,2.88,44,34,514,85.794
+2,rival off our path (2+ cells),5,False,static+killer,WAIT,0.435,305,305,14.225,2.884,43,37,514,85.794
+2,rival off our path (2+ cells),5,False,ours,WAIT,0.435,269,130,12.152,2.804,66,61,514,85.794
+2,rival off our path (2+ cells),5,False,ours+table,WAIT,0.435,246,111,11.932,2.749,57,52,514,85.794
+3,rival on or next to our path,5,True,minimax,WAIT,2.457,1056,1056,39.723,3.785,0,0,1056,123.705
+3,rival on or next to our path,5,True,none,WAIT,2.457,485,485,18.241,3.196,107,66,1056,123.705
+3,rival on or next to our path,5,True,static,WAIT,2.457,226,226,9.549,2.696,84,76,1056,123.705
+3,rival on or next to our path,5,True,static+killer,WAIT,2.457,227,227,10.57,2.699,84,75,1056,123.705
+3,rival on or next to our path,5,True,ours,WAIT,2.457,259,163,11.035,2.781,82,81,1056,123.705
+3,rival on or next to our path,5,True,ours+table,WAIT,2.457,232,139,10.748,2.712,61,60,1056,123.705
+4,rival off our path (2+ cells),5,False,minimax,E,6.036,433,433,20.061,3.117,0,0,433,78.639
+4,rival off our path (2+ cells),5,False,none,E,6.036,177,177,7.288,2.551,29,19,433,78.639
+4,rival off our path (2+ cells),5,False,static,E,6.036,131,131,5.154,2.38,24,24,433,78.639
+4,rival off our path (2+ cells),5,False,static+killer,E,6.036,131,131,6.259,2.38,24,24,433,78.639
+4,rival off our path (2+ cells),5,False,ours,E,6.036,225,131,10.935,2.694,52,52,433,78.639
+4,rival off our path (2+ cells),5,False,ours+table,E,6.036,203,112,9.109,2.632,44,44,433,78.639
+5,rival off our path (2+ cells),5,True,minimax,E,9.636,127,127,4.651,2.363,0,0,127,41.982
+5,rival off our path (2+ cells),5,True,none,E,9.636,127,127,3.632,2.363,15,15,127,41.982
+5,rival off our path (2+ cells),5,True,static,E,9.636,127,127,3.539,2.363,15,15,127,41.982
+5,rival off our path (2+ cells),5,True,static+killer,E,9.636,127,127,3.404,2.363,15,15,127,41.982
+5,rival off our path (2+ cells),5,True,ours,E,9.636,213,127,5.847,2.661,46,46,127,41.982
+5,rival off our path (2+ cells),5,True,ours+table,E,9.636,193,110,5.177,2.602,40,40,127,41.982
+6,rival on or next to our path,5,True,minimax,S,0.146,388,388,10.035,3.043,0,0,388,74.375
+6,rival on or next to our path,5,True,none,S,0.146,154,154,4.043,2.471,24,13,388,74.375
+6,rival on or next to our path,5,True,static,S,0.146,109,109,2.943,2.28,24,23,388,74.375
+6,rival on or next to our path,5,True,static+killer,S,0.146,110,110,3.012,2.285,24,22,388,74.375
+6,rival on or next to our path,5,True,ours,S,0.146,163,90,4.704,2.503,38,37,388,74.375
+6,rival on or next to our path,5,True,ours+table,S,0.146,148,77,4.685,2.448,32,31,388,74.375
+7,rival off our path (2+ cells),5,True,minimax,S,2.501,673,673,32.581,3.434,0,0,673,98.377
+7,rival off our path (2+ cells),5,True,none,S,2.501,324,324,17.457,2.923,37,12,673,98.377
+7,rival off our path (2+ cells),5,True,static,S,2.501,383,383,19.899,3.034,53,36,673,98.377
+7,rival off our path (2+ cells),5,True,static+killer,S,2.501,262,262,8.09,2.788,42,37,673,98.377
+7,rival off our path (2+ cells),5,True,ours,S,2.501,228,119,11.64,2.702,49,41,673,98.377
+7,rival off our path (2+ cells),5,True,ours+table,S,2.501,212,105,10.162,2.658,43,35,673,98.377
+8,rival off our path (2+ cells),5,False,minimax,WAIT,1.042,154,154,6.734,2.471,0,0,154,46.384
+8,rival off our path (2+ cells),5,False,none,WAIT,1.042,154,154,6.623,2.471,18,18,154,46.384
+8,rival off our path (2+ cells),5,False,static,WAIT,1.042,154,154,7.839,2.471,18,18,154,46.384
+8,rival off our path (2+ cells),5,False,static+killer,WAIT,1.042,154,154,7.208,2.471,18,18,154,46.384
+8,rival off our path (2+ cells),5,False,ours,WAIT,1.042,259,154,13.186,2.781,58,58,154,46.384
+8,rival off our path (2+ cells),5,False,ours+table,WAIT,1.042,206,109,9.731,2.641,42,42,154,46.384
+9,rival off our path (2+ cells),5,True,minimax,WAIT,-0.064,775,775,34.017,3.541,0,0,775,105.69
+9,rival off our path (2+ cells),5,True,none,WAIT,-0.064,283,283,12.081,2.836,55,39,775,105.69
+9,rival off our path (2+ cells),5,True,static,WAIT,-0.064,133,133,6.05,2.388,45,45,775,105.69
+9,rival off our path (2+ cells),5,True,static+killer,WAIT,-0.064,133,133,5.468,2.388,45,45,775,105.69
+9,rival off our path (2+ cells),5,True,ours,WAIT,-0.064,218,133,10.112,2.675,66,66,775,105.69
+9,rival off our path (2+ cells),5,True,ours+table,WAIT,-0.064,197,114,7.622,2.614,49,49,775,105.69
+10,rival off our path (2+ cells),5,False,minimax,W,0.582,1375,1375,62.63,4.006,0,0,1375,141.526
+10,rival off our path (2+ cells),5,False,none,W,0.582,526,526,23.072,3.254,101,38,1375,141.526
+10,rival off our path (2+ cells),5,False,static,W,0.582,148,148,6.412,2.448,38,17,1375,141.526
+10,rival off our path (2+ cells),5,False,static+killer,W,0.582,128,128,5.191,2.367,38,37,1375,141.526
+10,rival off our path (2+ cells),5,False,ours,W,0.582,239,128,11.406,2.731,66,64,1375,141.526
+10,rival off our path (2+ cells),5,False,ours+table,W,0.582,210,102,9.311,2.652,49,47,1375,141.526
+11,rival off our path (2+ cells),5,True,minimax,WAIT,1.597,819,819,34.502,3.583,0,0,819,108.699
+11,rival off our path (2+ cells),5,True,none,WAIT,1.597,260,260,10.317,2.783,49,21,819,108.699
+11,rival off our path (2+ cells),5,True,static,WAIT,1.597,150,150,7.389,2.456,37,29,819,108.699
+11,rival off our path (2+ cells),5,True,static+killer,WAIT,1.597,153,153,6.519,2.467,36,34,819,108.699
+11,rival off our path (2+ cells),5,True,ours,WAIT,1.597,240,146,10.963,2.733,64,62,819,108.699
+11,rival off our path (2+ cells),5,True,ours+table,WAIT,1.597,213,123,9.627,2.661,47,45,819,108.699
+12,rival on or next to our path,5,True,minimax,E,7.099,1164,1164,49.051,3.866,0,0,1164,129.997
+12,rival on or next to our path,5,True,none,E,7.099,343,343,14.444,2.961,61,37,1164,129.997
+12,rival on or next to our path,5,True,static,E,7.099,182,182,6.994,2.567,43,41,1164,129.997
+12,rival on or next to our path,5,True,static+killer,E,7.099,184,184,6.275,2.574,46,41,1164,129.997
+12,rival on or next to our path,5,True,ours,E,7.099,295,147,11.76,2.863,69,64,1164,129.997
+12,rival on or next to our path,5,True,ours+table,E,7.099,258,119,12.627,2.778,58,53,1164,129.997
+13,rival on or next to our path,5,True,minimax,S,0.146,388,388,16.781,3.043,0,0,388,74.375
+13,rival on or next to our path,5,True,none,S,0.146,154,154,4.179,2.471,24,13,388,74.375
+13,rival on or next to our path,5,True,static,S,0.146,109,109,3.209,2.28,24,23,388,74.375
+13,rival on or next to our path,5,True,static+killer,S,0.146,110,110,3.728,2.285,24,22,388,74.375
+13,rival on or next to our path,5,True,ours,S,0.146,163,90,6.788,2.503,38,37,388,74.375
+13,rival on or next to our path,5,True,ours+table,S,0.146,148,77,4.216,2.448,32,31,388,74.375
+14,rival off our path (2+ cells),5,False,minimax,N,-0.204,716,716,23.392,3.48,0,0,716,101.522
+14,rival off our path (2+ cells),5,False,none,N,-0.204,267,267,11.359,2.8,46,18,716,101.522
+14,rival off our path (2+ cells),5,False,static,N,-0.204,169,169,6.092,2.524,57,54,716,101.522
+14,rival off our path (2+ cells),5,False,static+killer,N,-0.204,151,151,6.942,2.46,52,50,716,101.522
+14,rival off our path (2+ cells),5,False,ours,N,-0.204,175,89,7.856,2.544,47,46,716,101.522
+14,rival off our path (2+ cells),5,False,ours+table,N,-0.204,162,77,7.316,2.5,38,37,716,101.522
+15,rival off our path (2+ cells),5,True,minimax,WAIT,1.162,823,823,28.81,3.587,0,0,823,108.968
+15,rival off our path (2+ cells),5,True,none,WAIT,1.162,215,215,8.803,2.666,43,24,823,108.968
+15,rival off our path (2+ cells),5,True,static,WAIT,1.162,167,167,7.573,2.517,46,45,823,108.968
+15,rival off our path (2+ cells),5,True,static+killer,WAIT,1.162,185,185,5.936,2.577,44,39,823,108.968
+15,rival off our path (2+ cells),5,True,ours,WAIT,1.162,241,139,8.339,2.736,65,64,823,108.968
+15,rival off our path (2+ cells),5,True,ours+table,WAIT,1.162,227,127,8.513,2.699,55,54,823,108.968
+16,rival off our path (2+ cells),5,False,minimax,E,3.623,1461,1461,61.457,4.059,0,0,1461,145.98
+16,rival off our path (2+ cells),5,False,none,E,3.623,445,445,16.073,3.136,75,51,1461,145.98
+16,rival off our path (2+ cells),5,False,static,E,3.623,189,189,7.496,2.589,50,50,1461,145.98
+16,rival off our path (2+ cells),5,False,static+killer,E,3.623,190,190,9.782,2.592,50,49,1461,145.98
+16,rival off our path (2+ cells),5,False,ours,E,3.623,307,188,16.201,2.888,82,81,1461,145.98
+16,rival off our path (2+ cells),5,False,ours+table,E,3.623,279,163,13.499,2.827,68,67,1461,145.98
+17,rival on or next to our path,5,False,minimax,WAIT,2.788,658,658,29.388,3.417,0,0,658,97.257
+17,rival on or next to our path,5,False,none,WAIT,2.788,291,291,9.123,2.854,55,27,658,97.257
+17,rival on or next to our path,5,False,static,WAIT,2.788,240,240,8.104,2.733,55,43,658,97.257
+17,rival on or next to our path,5,False,static+killer,WAIT,2.788,186,186,9.11,2.58,49,43,658,97.257
+17,rival on or next to our path,5,False,ours,WAIT,2.788,193,105,5.574,2.602,46,44,658,97.257
+17,rival on or next to our path,5,False,ours+table,WAIT,2.788,175,90,5.168,2.544,38,36,658,97.257
+18,rival off our path (2+ cells),5,False,minimax,WAIT,5.212,1687,1687,65.442,4.185,0,0,1687,157.118
+18,rival off our path (2+ cells),5,False,none,WAIT,5.212,226,226,10.073,2.696,55,51,1687,157.118
+18,rival off our path (2+ cells),5,False,static,WAIT,5.212,279,279,12.817,2.827,73,68,1687,157.118
+18,rival off our path (2+ cells),5,False,static+killer,WAIT,5.212,264,264,12.972,2.793,70,69,1687,157.118
+18,rival off our path (2+ cells),5,False,ours,WAIT,5.212,323,186,14.593,2.921,79,76,1687,157.118
+18,rival off our path (2+ cells),5,False,ours+table,WAIT,5.212,268,139,12.88,2.802,61,58,1687,157.118
+19,rival on or next to our path,5,False,minimax,W,4.41,1494,1494,65.382,4.078,0,0,1494,147.655
+19,rival on or next to our path,5,False,none,W,4.41,583,583,22.594,3.328,85,48,1494,147.655
+19,rival on or next to our path,5,False,static,W,4.41,193,193,7.287,2.602,57,55,1494,147.655
+19,rival on or next to our path,5,False,static+killer,W,4.41,192,192,9.244,2.599,57,56,1494,147.655
+19,rival on or next to our path,5,False,ours,W,4.41,262,145,13.059,2.788,69,69,1494,147.655
+19,rival on or next to our path,5,False,ours+table,W,4.41,236,122,7.974,2.723,55,55,1494,147.655
+20,rival off our path (2+ cells),5,False,minimax,WAIT,0.558,514,514,15.445,3.237,0,0,514,85.794
+20,rival off our path (2+ cells),5,False,none,WAIT,0.558,242,242,6.468,2.738,28,14,514,85.794
+20,rival off our path (2+ cells),5,False,static,WAIT,0.558,303,303,12.811,2.88,44,34,514,85.794
+20,rival off our path (2+ cells),5,False,static+killer,WAIT,0.558,305,305,14.972,2.884,43,37,514,85.794
+20,rival off our path (2+ cells),5,False,ours,WAIT,0.558,269,130,10.024,2.804,66,61,514,85.794
+20,rival off our path (2+ cells),5,False,ours+table,WAIT,0.558,246,111,8.352,2.749,57,52,514,85.794
+21,rival on or next to our path,5,False,minimax,E,0.11,1605,1605,47.937,4.141,0,0,1605,153.164
+21,rival on or next to our path,5,False,none,E,0.11,625,625,20.424,3.379,84,22,1605,153.164
+21,rival on or next to our path,5,False,static,E,0.11,289,289,10.095,2.85,57,39,1605,153.164
+21,rival on or next to our path,5,False,static+killer,E,0.11,332,332,11.553,2.939,60,38,1605,153.164
+21,rival on or next to our path,5,False,ours,E,0.11,335,188,12.778,2.945,80,70,1605,153.164
+21,rival on or next to our path,5,False,ours+table,E,0.11,318,172,10.754,2.911,71,61,1605,153.164
+22,rival on or next to our path,5,False,minimax,WAIT,-0.303,835,835,24.498,3.598,0,0,835,109.773
+22,rival on or next to our path,5,False,none,WAIT,-0.303,375,375,13.862,3.02,67,34,835,109.773
+22,rival on or next to our path,5,False,static,WAIT,-0.303,270,270,9.168,2.807,59,44,835,109.773
+22,rival on or next to our path,5,False,static+killer,WAIT,-0.303,239,239,7.399,2.731,57,45,835,109.773
+22,rival on or next to our path,5,False,ours,WAIT,-0.303,253,160,11.158,2.766,52,46,835,109.773
+22,rival on or next to our path,5,False,ours+table,WAIT,-0.303,225,133,13.391,2.694,42,36,835,109.773
+23,rival on or next to our path,5,False,minimax,WAIT,-0.303,835,835,34.614,3.598,0,0,835,109.773
+23,rival on or next to our path,5,False,none,WAIT,-0.303,375,375,10.777,3.02,67,34,835,109.773
+23,rival on or next to our path,5,False,static,WAIT,-0.303,270,270,10.41,2.807,59,44,835,109.773
+23,rival on or next to our path,5,False,static+killer,WAIT,-0.303,239,239,12.645,2.731,57,45,835,109.773
+23,rival on or next to our path,5,False,ours,WAIT,-0.303,253,160,9.223,2.766,52,46,835,109.773
+23,rival on or next to our path,5,False,ours+table,WAIT,-0.303,225,133,9.622,2.694,42,36,835,109.773
+24,rival off our path (2+ cells),5,True,minimax,WAIT,3.928,1422,1422,62.249,4.035,0,0,1422,143.976
+24,rival off our path (2+ cells),5,True,none,WAIT,3.928,737,737,35.388,3.502,94,38,1422,143.976
+24,rival off our path (2+ cells),5,True,static,WAIT,3.928,262,262,10.807,2.788,65,47,1422,143.976
+24,rival off our path (2+ cells),5,True,static+killer,WAIT,3.928,235,235,9.709,2.72,63,56,1422,143.976
+24,rival off our path (2+ cells),5,True,ours,WAIT,3.928,275,151,13.158,2.818,69,64,1422,143.976
+24,rival off our path (2+ cells),5,True,ours+table,WAIT,3.928,236,117,11.924,2.723,52,47,1422,143.976
+25,rival on or next to our path,5,False,minimax,E,2.88,530,530,13.748,3.259,0,0,530,87.139
+25,rival on or next to our path,5,False,none,E,2.88,166,166,5.228,2.514,26,9,530,87.139
+25,rival on or next to our path,5,False,static,E,2.88,116,116,5.316,2.314,24,20,530,87.139
+25,rival on or next to our path,5,False,static+killer,E,2.88,142,142,7.912,2.425,25,13,530,87.139
+25,rival on or next to our path,5,False,ours,E,2.88,146,77,6.724,2.441,34,32,530,87.139
+25,rival on or next to our path,5,False,ours+table,E,2.88,138,70,7.235,2.409,30,28,530,87.139
+26,rival on or next to our path,5,False,minimax,WAIT,2.88,658,658,27.104,3.417,0,0,658,97.257
+26,rival on or next to our path,5,False,none,WAIT,2.88,291,291,11.556,2.854,55,27,658,97.257
+26,rival on or next to our path,5,False,static,WAIT,2.88,240,240,6.779,2.733,55,43,658,97.257
+26,rival on or next to our path,5,False,static+killer,WAIT,2.88,186,186,5.031,2.58,49,43,658,97.257
+26,rival on or next to our path,5,False,ours,WAIT,2.88,193,105,7.073,2.602,46,44,658,97.257
+26,rival on or next to our path,5,False,ours+table,WAIT,2.88,175,90,6.63,2.544,38,36,658,97.257
+27,rival on or next to our path,5,False,minimax,S,0.647,723,723,31.922,3.488,0,0,723,102.025
+27,rival on or next to our path,5,False,none,S,0.647,288,288,12.148,2.848,48,26,723,102.025
+27,rival on or next to our path,5,False,static,S,0.647,99,99,3.471,2.229,27,27,723,102.025
+27,rival on or next to our path,5,False,static+killer,S,0.647,99,99,3.858,2.229,27,27,723,102.025
+27,rival on or next to our path,5,False,ours,S,0.647,220,129,7.984,2.68,64,64,723,102.025
+27,rival on or next to our path,5,False,ours+table,S,0.647,189,101,9.557,2.589,44,44,723,102.025
+28,rival on or next to our path,5,False,minimax,WAIT,4.222,550,550,22.285,3.286,0,0,550,88.794
+28,rival on or next to our path,5,False,none,WAIT,4.222,308,308,10.073,2.891,27,9,550,88.794
+28,rival on or next to our path,5,False,static,WAIT,4.222,193,193,8.851,2.602,44,39,550,88.794
+28,rival on or next to our path,5,False,static+killer,WAIT,4.222,188,188,10.755,2.586,44,40,550,88.794
+28,rival on or next to our path,5,False,ours,WAIT,4.222,218,125,12.949,2.675,52,51,550,88.794
+28,rival on or next to our path,5,False,ours+table,WAIT,4.222,187,99,9.661,2.583,42,41,550,88.794
+29,rival on or next to our path,5,False,minimax,E,4.085,925,925,42.892,3.679,0,0,925,115.64
+29,rival on or next to our path,5,False,none,E,4.085,298,298,14.888,2.869,54,25,925,115.64
+29,rival on or next to our path,5,False,static,E,4.085,148,148,4.21,2.448,44,44,925,115.64
+29,rival on or next to our path,5,False,static+killer,E,4.085,165,165,8.313,2.51,43,31,925,115.64
+29,rival on or next to our path,5,False,ours,E,4.085,281,186,15.54,2.832,80,70,925,115.64
+29,rival on or next to our path,5,False,ours+table,E,4.085,266,171,11.472,2.797,65,55,925,115.64
+30,rival on or next to our path,5,True,minimax,WAIT,0.013,581,581,27.318,3.325,0,0,581,91.301
+30,rival on or next to our path,5,True,none,WAIT,0.013,318,318,12.972,2.911,49,15,581,91.301
+30,rival on or next to our path,5,True,static,WAIT,0.013,201,201,9.345,2.626,42,34,581,91.301
+30,rival on or next to our path,5,True,static+killer,WAIT,0.013,209,209,7.274,2.649,43,31,581,91.301
+30,rival on or next to our path,5,True,ours,WAIT,0.013,250,155,8.14,2.759,58,56,581,91.301
+30,rival on or next to our path,5,True,ours+table,WAIT,0.013,233,141,8.565,2.715,49,47,581,91.301
+31,rival off our path (2+ cells),5,True,minimax,N,0.8,650,650,18.474,3.408,0,0,650,96.655
+31,rival off our path (2+ cells),5,True,none,N,0.8,229,229,9.944,2.705,49,27,650,96.655
+31,rival off our path (2+ cells),5,True,static,N,0.8,84,84,3.958,2.144,25,25,650,96.655
+31,rival off our path (2+ cells),5,True,static+killer,N,0.8,93,93,5.653,2.196,25,23,650,96.655
+31,rival off our path (2+ cells),5,True,ours,N,0.8,169,90,5.338,2.524,43,42,650,96.655
+31,rival off our path (2+ cells),5,True,ours+table,N,0.8,153,76,4.454,2.467,34,33,650,96.655
+32,rival on or next to our path,5,False,minimax,WAIT,0.458,1173,1173,48.242,3.872,0,0,1173,130.508
+32,rival on or next to our path,5,False,none,WAIT,0.458,202,202,6.844,2.629,55,47,1173,130.508
+32,rival on or next to our path,5,False,static,WAIT,0.458,219,219,5.802,2.677,64,57,1173,130.508
+32,rival on or next to our path,5,False,static+killer,WAIT,0.458,214,214,9.249,2.663,64,62,1173,130.508
+32,rival on or next to our path,5,False,ours,WAIT,0.458,251,139,14.175,2.761,65,61,1173,130.508
+32,rival on or next to our path,5,False,ours+table,WAIT,0.458,217,110,9.82,2.672,51,47,1173,130.508
+33,rival on or next to our path,5,True,minimax,WAIT,2.632,776,776,37.512,3.542,0,0,776,105.759
+33,rival on or next to our path,5,True,none,WAIT,2.632,406,406,18.374,3.073,87,36,776,105.759
+33,rival on or next to our path,5,True,static,WAIT,2.632,193,193,9.115,2.602,67,61,776,105.759
+33,rival on or next to our path,5,True,static+killer,WAIT,2.632,190,190,5.234,2.592,67,64,776,105.759
+33,rival on or next to our path,5,True,ours,WAIT,2.632,221,136,8.547,2.683,66,65,776,105.759
+33,rival on or next to our path,5,True,ours+table,WAIT,2.632,202,120,5.578,2.629,53,52,776,105.759
+34,rival off our path (2+ cells),5,False,minimax,S,8.462,587,587,19.119,3.333,0,0,587,91.778
+34,rival off our path (2+ cells),5,False,none,S,8.462,247,247,10.712,2.751,37,9,587,91.778
+34,rival off our path (2+ cells),5,False,static,S,8.462,204,204,10.656,2.635,30,24,587,91.778
+34,rival off our path (2+ cells),5,False,static+killer,S,8.462,201,201,15.258,2.626,31,27,587,91.778
+34,rival off our path (2+ cells),5,False,ours,S,8.462,263,168,11.682,2.79,57,52,587,91.778
+34,rival off our path (2+ cells),5,False,ours+table,S,8.462,230,139,12.054,2.707,46,41,587,91.778
+35,rival off our path (2+ cells),5,False,minimax,N,8.601,786,786,33.356,3.551,0,0,786,106.45
+35,rival off our path (2+ cells),5,False,none,N,8.601,232,232,11.423,2.712,31,24,786,106.45
+35,rival off our path (2+ cells),5,False,static,N,8.601,323,323,16.358,2.921,48,40,786,106.45
+35,rival off our path (2+ cells),5,False,static+killer,N,8.601,313,313,17.967,2.901,48,45,786,106.45
+35,rival off our path (2+ cells),5,False,ours,N,8.601,405,254,22.005,3.072,88,82,786,106.45
+35,rival off our path (2+ cells),5,False,ours+table,N,8.601,357,217,13.371,2.987,66,60,786,106.45
+36,rival off our path (2+ cells),5,False,minimax,S,10.691,605,605,25.003,3.355,0,0,605,93.197
+36,rival off our path (2+ cells),5,False,none,S,10.691,148,148,4.99,2.448,28,24,605,93.197
+36,rival off our path (2+ cells),5,False,static,S,10.691,240,240,6.641,2.733,33,24,605,93.197
+36,rival off our path (2+ cells),5,False,static+killer,S,10.691,200,200,8.724,2.623,30,28,605,93.197
+36,rival off our path (2+ cells),5,False,ours,S,10.691,249,148,8.991,2.756,52,46,605,93.197
+36,rival off our path (2+ cells),5,False,ours+table,S,10.691,240,140,9.502,2.733,48,42,605,93.197
+37,rival off our path (2+ cells),5,False,minimax,S,0.869,1298,1298,43.937,3.957,0,0,1298,137.424
+37,rival off our path (2+ cells),5,False,none,S,0.869,231,231,7.494,2.71,51,38,1298,137.424
+37,rival off our path (2+ cells),5,False,static,S,0.869,145,145,4.154,2.437,38,37,1298,137.424
+37,rival off our path (2+ cells),5,False,static+killer,S,0.869,144,144,3.915,2.433,38,38,1298,137.424
+37,rival off our path (2+ cells),5,False,ours,S,0.869,275,170,32.626,2.818,68,64,1298,137.424
+37,rival off our path (2+ cells),5,False,ours+table,S,0.869,250,147,12.085,2.759,52,48,1298,137.424
+38,rival off our path (2+ cells),5,False,minimax,W,-0.447,489,489,20.768,3.202,0,0,489,83.649
+38,rival off our path (2+ cells),5,False,none,W,-0.447,167,167,6.536,2.517,34,29,489,83.649
+38,rival off our path (2+ cells),5,False,static,W,-0.447,136,136,6.316,2.401,27,26,489,83.649
+38,rival off our path (2+ cells),5,False,static+killer,W,-0.447,136,136,6.309,2.401,27,26,489,83.649
+38,rival off our path (2+ cells),5,False,ours,W,-0.447,222,125,9.637,2.686,53,53,489,83.649
+38,rival off our path (2+ cells),5,False,ours+table,W,-0.447,200,106,8.161,2.623,45,45,489,83.649
+39,rival on or next to our path,5,False,minimax,WAIT,-0.085,717,717,23.334,3.481,0,0,717,101.594
+39,rival on or next to our path,5,False,none,WAIT,-0.085,357,357,12.926,2.987,54,13,717,101.594
+39,rival on or next to our path,5,False,static,WAIT,-0.085,222,222,6.117,2.686,48,42,717,101.594
+39,rival on or next to our path,5,False,static+killer,WAIT,-0.085,221,221,8.8,2.683,49,43,717,101.594
+39,rival on or next to our path,5,False,ours,WAIT,-0.085,290,164,12.187,2.852,65,51,717,101.594
+39,rival on or next to our path,5,False,ours+table,WAIT,-0.085,252,132,8.285,2.763,53,39,717,101.594
+40,rival on or next to our path,5,False,minimax,WAIT,6.797,2112,2112,84.688,4.39,0,0,2112,176.288
+40,rival on or next to our path,5,False,none,WAIT,6.797,899,899,39.057,3.656,120,55,2112,176.288
+40,rival on or next to our path,5,False,static,WAIT,6.797,357,357,20.084,2.987,99,86,2112,176.288
+40,rival on or next to our path,5,False,static+killer,WAIT,6.797,336,336,15.295,2.947,96,89,2112,176.288
+40,rival on or next to our path,5,False,ours,WAIT,6.797,334,194,10.143,2.943,82,79,2112,176.288
+40,rival on or next to our path,5,False,ours+table,WAIT,6.797,301,166,13.728,2.876,71,68,2112,176.288
+41,rival on or next to our path,5,True,minimax,WAIT,6.51,1210,1210,48.595,3.898,0,0,1210,132.591
+41,rival on or next to our path,5,True,none,WAIT,6.51,567,567,24.74,3.308,134,92,1210,132.591
+41,rival on or next to our path,5,True,static,WAIT,6.51,374,374,19.886,3.018,101,82,1210,132.591
+41,rival on or next to our path,5,True,static+killer,WAIT,6.51,312,312,16.44,2.899,78,63,1210,132.591
+41,rival on or next to our path,5,True,ours,WAIT,6.51,260,158,13.587,2.783,72,65,1210,132.591
+41,rival on or next to our path,5,True,ours+table,WAIT,6.51,221,122,11.665,2.683,57,50,1210,132.591
+42,rival on or next to our path,5,False,minimax,N,-1.346,976,976,50.655,3.722,0,0,976,118.841
+42,rival on or next to our path,5,False,none,N,-1.346,268,268,13.579,2.802,57,36,976,118.841
+42,rival on or next to our path,5,False,static,N,-1.346,203,203,10.26,2.632,50,41,976,118.841
+42,rival on or next to our path,5,False,static+killer,N,-1.346,150,150,7.799,2.456,37,35,976,118.841
+42,rival on or next to our path,5,False,ours,N,-1.346,229,126,13.0,2.705,56,52,976,118.841
+42,rival on or next to our path,5,False,ours+table,N,-1.346,214,112,7.396,2.663,46,42,976,118.841
+43,rival off our path (2+ cells),5,False,minimax,WAIT,0.405,514,514,23.675,3.237,0,0,514,85.794
+43,rival off our path (2+ cells),5,False,none,WAIT,0.405,242,242,12.425,2.738,28,14,514,85.794
+43,rival off our path (2+ cells),5,False,static,WAIT,0.405,303,303,15.449,2.88,44,34,514,85.794
+43,rival off our path (2+ cells),5,False,static+killer,WAIT,0.405,305,305,13.022,2.884,43,37,514,85.794
+43,rival off our path (2+ cells),5,False,ours,WAIT,0.405,269,130,13.135,2.804,66,61,514,85.794
+43,rival off our path (2+ cells),5,False,ours+table,WAIT,0.405,246,111,11.469,2.749,57,52,514,85.794
+44,rival on or next to our path,5,True,minimax,WAIT,1.13,1910,1910,78.553,4.297,0,0,1910,167.431
+44,rival on or next to our path,5,True,none,WAIT,1.13,376,376,15.263,3.022,113,82,1910,167.431
+44,rival on or next to our path,5,True,static,WAIT,1.13,372,372,16.856,3.014,115,102,1910,167.431
+44,rival on or next to our path,5,True,static+killer,WAIT,1.13,359,359,17.963,2.991,116,100,1910,167.431
+44,rival on or next to our path,5,True,ours,WAIT,1.13,339,209,18.766,2.953,99,98,1910,167.431
+44,rival on or next to our path,5,True,ours+table,WAIT,1.13,297,172,11.582,2.867,74,73,1910,167.431
+45,rival on or next to our path,5,True,minimax,WAIT,0.46,333,333,14.413,2.941,0,0,333,68.814
+45,rival on or next to our path,5,True,none,WAIT,0.46,182,182,8.767,2.567,36,24,333,68.814
+45,rival on or next to our path,5,True,static,WAIT,0.46,167,167,7.923,2.517,39,31,333,68.814
+45,rival on or next to our path,5,True,static+killer,WAIT,0.46,130,130,7.018,2.376,31,27,333,68.814
+45,rival on or next to our path,5,True,ours,WAIT,0.46,134,67,5.241,2.393,33,33,333,68.814
+45,rival on or next to our path,5,True,ours+table,WAIT,0.46,122,57,6.655,2.341,27,27,333,68.814
+46,rival on or next to our path,5,False,minimax,WAIT,-0.299,717,717,34.617,3.481,0,0,717,101.594
+46,rival on or next to our path,5,False,none,WAIT,-0.299,337,337,16.688,2.949,53,24,717,101.594
+46,rival on or next to our path,5,False,static,WAIT,-0.299,226,226,9.74,2.696,48,38,717,101.594
+46,rival on or next to our path,5,False,static+killer,WAIT,-0.299,221,221,10.608,2.683,49,43,717,101.594
+46,rival on or next to our path,5,False,ours,WAIT,-0.299,270,156,14.29,2.807,64,61,717,101.594
+46,rival on or next to our path,5,False,ours+table,WAIT,-0.299,232,124,10.064,2.712,52,49,717,101.594
+47,rival on or next to our path,5,True,minimax,S,-0.126,1408,1408,63.604,4.027,0,0,1408,143.251
+47,rival on or next to our path,5,True,none,S,-0.126,225,225,8.137,2.694,65,52,1408,143.251
+47,rival on or next to our path,5,True,static,S,-0.126,136,136,6.097,2.401,38,34,1408,143.251
+47,rival on or next to our path,5,True,static+killer,S,-0.126,144,144,5.262,2.433,38,34,1408,143.251
+47,rival on or next to our path,5,True,ours,S,-0.126,274,135,14.967,2.816,66,61,1408,143.251
+47,rival on or next to our path,5,True,ours+table,S,-0.126,244,111,9.191,2.744,51,46,1408,143.251
+48,rival off our path (2+ cells),5,False,minimax,W,2.71,1322,1322,46.351,3.973,0,0,1322,138.715
+48,rival off our path (2+ cells),5,False,none,W,2.71,408,408,20.74,3.077,76,31,1322,138.715
+48,rival off our path (2+ cells),5,False,static,W,2.71,135,135,3.976,2.397,36,36,1322,138.715
+48,rival off our path (2+ cells),5,False,static+killer,W,2.71,135,135,4.598,2.397,36,36,1322,138.715
+48,rival off our path (2+ cells),5,False,ours,W,2.71,294,184,13.592,2.861,83,79,1322,138.715
+48,rival off our path (2+ cells),5,False,ours+table,W,2.71,267,159,12.48,2.8,63,59,1322,138.715
+49,rival off our path (2+ cells),5,False,minimax,W,0.665,550,550,23.206,3.286,0,0,550,88.794
+49,rival off our path (2+ cells),5,False,none,W,0.665,194,194,8.598,2.605,36,20,550,88.794
+49,rival off our path (2+ cells),5,False,static,W,0.665,187,187,9.525,2.583,28,23,550,88.794
+49,rival off our path (2+ cells),5,False,static+killer,W,0.665,189,189,9.767,2.589,30,26,550,88.794
+49,rival off our path (2+ cells),5,False,ours,W,0.665,218,122,10.935,2.675,52,50,550,88.794
+49,rival off our path (2+ cells),5,False,ours+table,W,0.665,191,99,7.996,2.596,42,40,550,88.794
+0,rival on or next to our path,6,True,minimax,S,-0.029,1328,1328,59.012,3.108,0,0,1328,137.116
+0,rival on or next to our path,6,True,none,S,-0.029,334,334,13.258,2.41,93,60,1328,137.116
+0,rival on or next to our path,6,True,static,S,-0.029,215,215,9.534,2.216,68,67,1328,137.116
+0,rival on or next to our path,6,True,static+killer,S,-0.029,217,217,10.05,2.22,69,67,1328,137.116
+0,rival on or next to our path,6,True,ours,S,-0.029,319,156,15.94,2.389,103,102,1328,137.116
+0,rival on or next to our path,6,True,ours+table,S,-0.029,262,114,12.728,2.301,70,69,1328,137.116
+1,rival off our path (2+ cells),6,False,minimax,W,3.035,5312,5312,228.677,3.981,0,0,5312,264.508
+1,rival off our path (2+ cells),6,False,none,W,3.035,832,832,31.586,2.854,194,132,5312,264.508
+1,rival off our path (2+ cells),6,False,static,W,3.035,261,261,13.518,2.3,93,93,5312,264.508
+1,rival off our path (2+ cells),6,False,static+killer,W,3.035,261,261,13.162,2.3,93,93,5312,264.508
+1,rival off our path (2+ cells),6,False,ours,W,3.035,582,261,20.946,2.673,175,167,5312,264.508
+1,rival off our path (2+ cells),6,False,ours+table,W,3.035,511,211,23.537,2.609,142,134,5312,264.508
+2,rival off our path (2+ cells),6,False,minimax,WAIT,0.173,1489,1489,52.383,3.173,0,0,1489,144.768
+2,rival off our path (2+ cells),6,False,none,WAIT,0.173,553,553,14.77,2.648,132,41,1489,144.768
+2,rival off our path (2+ cells),6,False,static,WAIT,0.173,722,722,35.355,2.781,198,188,1489,144.768
+2,rival off our path (2+ cells),6,False,static+killer,WAIT,0.173,588,588,26.529,2.678,169,166,1489,144.768
+2,rival off our path (2+ cells),6,False,ours,WAIT,0.173,486,217,23.882,2.585,165,160,1489,144.768
+2,rival off our path (2+ cells),6,False,ours+table,WAIT,0.173,401,155,20.709,2.494,113,108,1489,144.768
+3,rival on or next to our path,6,False,minimax,S,2.299,4283,4283,128.803,3.832,0,0,4283,238.848
+3,rival on or next to our path,6,False,none,S,2.299,986,986,37.099,2.944,153,55,4283,238.848
+3,rival on or next to our path,6,False,static,S,2.299,325,325,14.456,2.397,69,54,4283,238.848
+3,rival on or next to our path,6,False,static+killer,S,2.299,255,255,12.742,2.29,69,65,4283,238.848
+3,rival on or next to our path,6,False,ours,S,2.299,691,432,34.474,2.759,180,174,4283,238.848
+3,rival on or next to our path,6,False,ours+table,S,2.299,516,284,28.18,2.614,116,110,4283,238.848
+4,rival off our path (2+ cells),6,False,minimax,E,6.036,1057,1057,40.57,2.982,0,0,1057,123.025
+4,rival off our path (2+ cells),6,False,none,E,6.036,323,323,13.811,2.395,119,89,1057,123.025
+4,rival off our path (2+ cells),6,False,static,E,6.036,216,216,7.964,2.218,101,101,1057,123.025
+4,rival off our path (2+ cells),6,False,static+killer,E,6.036,216,216,9.075,2.218,101,101,1057,123.025
+4,rival off our path (2+ cells),6,False,ours,E,6.036,441,216,23.154,2.539,153,153,1057,123.025
+4,rival off our path (2+ cells),6,False,ours+table,E,6.036,357,154,16.605,2.44,101,101,1057,123.025
+5,rival off our path (2+ cells),6,True,minimax,E,9.636,209,209,7.671,2.204,0,0,209,56.366
+5,rival off our path (2+ cells),6,True,none,E,9.636,209,209,6.194,2.204,87,87,209,56.366
+5,rival off our path (2+ cells),6,True,static,E,9.636,209,209,6.218,2.204,89,89,209,56.366
+5,rival off our path (2+ cells),6,True,static+killer,E,9.636,209,209,6.643,2.204,89,89,209,56.366
+5,rival off our path (2+ cells),6,True,ours,E,9.636,422,209,15.197,2.518,147,147,209,56.366
+5,rival off our path (2+ cells),6,True,ours+table,E,9.636,348,155,13.818,2.428,101,101,209,56.366
+6,rival on or next to our path,6,True,minimax,S,-0.029,1328,1328,43.531,3.108,0,0,1328,137.116
+6,rival on or next to our path,6,True,none,S,-0.029,337,337,10.614,2.414,93,57,1328,137.116
+6,rival on or next to our path,6,True,static,S,-0.029,215,215,7.511,2.216,68,67,1328,137.116
+6,rival on or next to our path,6,True,static+killer,S,-0.029,217,217,8.639,2.22,69,67,1328,137.116
+6,rival on or next to our path,6,True,ours,S,-0.029,319,156,14.004,2.389,103,102,1328,137.116
+6,rival on or next to our path,6,True,ours+table,S,-0.029,262,114,8.839,2.301,70,69,1328,137.116
+7,rival off our path (2+ cells),6,True,minimax,S,2.051,2241,2241,87.751,3.415,0,0,2241,175.732
+7,rival off our path (2+ cells),6,True,none,S,2.051,720,720,30.588,2.78,188,123,2241,175.732
+7,rival off our path (2+ cells),6,True,static,S,2.051,903,903,38.938,2.897,269,231,2241,175.732
+7,rival off our path (2+ cells),6,True,static+killer,S,2.051,544,544,21.28,2.64,179,173,2241,175.732
+7,rival off our path (2+ cells),6,True,ours,S,2.051,420,192,17.559,2.516,128,120,2241,175.732
+7,rival off our path (2+ cells),6,True,ours+table,S,2.051,358,146,15.831,2.441,92,84,2241,175.732
+8,rival off our path (2+ cells),6,False,minimax,WAIT,1.042,253,253,8.367,2.286,0,0,253,61.897
+8,rival off our path (2+ cells),6,False,none,WAIT,1.042,253,253,8.445,2.286,109,109,253,61.897
+8,rival off our path (2+ cells),6,False,static,WAIT,1.042,253,253,8.899,2.286,108,108,253,61.897
+8,rival off our path (2+ cells),6,False,static+killer,WAIT,1.042,253,253,8.224,2.286,108,108,253,61.897
+8,rival off our path (2+ cells),6,False,ours,WAIT,1.042,512,253,22.483,2.61,181,181,253,61.897
+8,rival off our path (2+ cells),6,False,ours+table,WAIT,1.042,356,150,13.986,2.439,99,99,253,61.897
+9,rival off our path (2+ cells),6,True,minimax,WAIT,-0.514,2970,2970,125.791,3.591,0,0,2970,200.816
+9,rival off our path (2+ cells),6,True,none,WAIT,-0.514,825,825,30.748,2.85,134,53,2970,200.816
+9,rival off our path (2+ cells),6,True,static,WAIT,-0.514,297,297,10.668,2.357,75,75,2970,200.816
+9,rival off our path (2+ cells),6,True,static+killer,WAIT,-0.514,314,314,14.63,2.382,75,58,2970,200.816
+9,rival off our path (2+ cells),6,True,ours,WAIT,-0.514,412,194,17.065,2.507,128,126,2970,200.816
+9,rival off our path (2+ cells),6,True,ours+table,WAIT,-0.514,330,133,11.567,2.404,84,81,2970,200.816
+10,rival off our path (2+ cells),6,True,minimax,W,0.54,5822,5822,218.275,4.045,0,0,5822,276.258
+10,rival off our path (2+ cells),6,True,none,W,0.54,1534,1534,52.606,3.19,264,79,5822,276.258
+10,rival off our path (2+ cells),6,True,static,W,0.54,388,388,13.587,2.479,83,62,5822,276.258
+10,rival off our path (2+ cells),6,True,static+killer,W,0.54,289,289,10.35,2.345,82,80,5822,276.258
+10,rival off our path (2+ cells),6,True,ours,W,0.54,520,281,20.486,2.618,149,146,5822,276.258
+10,rival off our path (2+ cells),6,True,ours+table,W,0.54,392,182,11.782,2.483,94,91,5822,276.258
+11,rival off our path (2+ cells),6,True,minimax,WAIT,1.522,3221,3221,102.324,3.643,0,0,3221,208.684
+11,rival off our path (2+ cells),6,True,none,WAIT,1.522,651,651,24.511,2.729,140,88,3221,208.684
+11,rival off our path (2+ cells),6,True,static,WAIT,1.522,340,340,13.637,2.418,88,78,3221,208.684
+11,rival off our path (2+ cells),6,True,static+killer,WAIT,1.522,328,328,14.207,2.402,96,89,3221,208.684
+11,rival off our path (2+ cells),6,True,ours,WAIT,1.522,454,214,20.705,2.552,146,144,3221,208.684
+11,rival off our path (2+ cells),6,True,ours+table,WAIT,1.522,366,153,16.961,2.452,98,95,3221,208.684
+12,rival on or next to our path,6,True,minimax,E,6.924,4395,4395,196.193,3.849,0,0,4395,241.788
+12,rival on or next to our path,6,True,none,E,6.924,924,924,33.238,2.91,181,78,4395,241.788
+12,rival on or next to our path,6,True,static,E,6.924,372,372,15.368,2.459,112,104,4395,241.788
+12,rival on or next to our path,6,True,static+killer,E,6.924,367,367,15.357,2.453,110,91,4395,241.788
+12,rival on or next to our path,6,True,ours,E,6.924,527,232,22.734,2.624,147,135,4395,241.788
+12,rival on or next to our path,6,True,ours+table,E,6.924,439,181,15.699,2.536,113,104,4395,241.788
+13,rival on or next to our path,6,True,minimax,S,-0.029,1328,1328,53.074,3.108,0,0,1328,137.116
+13,rival on or next to our path,6,True,none,S,-0.029,336,336,8.638,2.412,93,58,1328,137.116
+13,rival on or next to our path,6,True,static,S,-0.029,215,215,5.696,2.216,68,67,1328,137.116
+13,rival on or next to our path,6,True,static+killer,S,-0.029,217,217,6.187,2.22,69,67,1328,137.116
+13,rival on or next to our path,6,True,ours,S,-0.029,319,156,11.006,2.389,103,102,1328,137.116
+13,rival on or next to our path,6,True,ours+table,S,-0.029,262,114,9.435,2.301,70,69,1328,137.116
+14,rival off our path (2+ cells),6,False,minimax,N,-0.379,2755,2755,94.816,3.543,0,0,2755,193.793
+14,rival off our path (2+ cells),6,False,none,N,-0.379,822,822,28.895,2.848,133,44,2755,193.793
+14,rival off our path (2+ cells),6,False,static,N,-0.379,432,432,18.268,2.529,86,78,2755,193.793
+14,rival off our path (2+ cells),6,False,static+killer,N,-0.379,368,368,9.983,2.454,83,77,2755,193.793
+14,rival off our path (2+ cells),6,False,ours,N,-0.379,366,191,14.741,2.452,103,100,2755,193.793
+14,rival off our path (2+ cells),6,False,ours+table,N,-0.379,303,141,13.97,2.366,77,74,2755,193.793
+15,rival off our path (2+ cells),6,True,minimax,WAIT,1.15,3182,3182,101.931,3.635,0,0,3182,207.483
+15,rival off our path (2+ cells),6,True,none,WAIT,1.15,522,522,12.426,2.62,123,88,3182,207.483
+15,rival off our path (2+ cells),6,True,static,WAIT,1.15,343,343,8.24,2.422,105,103,3182,207.483
+15,rival off our path (2+ cells),6,True,static+killer,WAIT,1.15,375,375,14.057,2.463,115,104,3182,207.483
+15,rival off our path (2+ cells),6,True,ours,WAIT,1.15,471,230,19.072,2.57,148,146,3182,207.483
+15,rival off our path (2+ cells),6,True,ours+table,WAIT,1.15,410,183,16.997,2.504,113,111,3182,207.483
+16,rival off our path (2+ cells),6,False,minimax,E,3.51,5978,5978,205.592,4.064,0,0,5978,279.743
+16,rival off our path (2+ cells),6,False,none,E,3.51,1332,1332,41.737,3.11,241,67,5978,279.743
+16,rival off our path (2+ cells),6,False,static,E,3.51,408,408,18.689,2.502,123,121,5978,279.743
+16,rival off our path (2+ cells),6,False,static+killer,E,3.51,423,423,17.785,2.519,123,114,5978,279.743
+16,rival off our path (2+ cells),6,False,ours,E,3.51,569,262,31.329,2.662,190,189,5978,279.743
+16,rival off our path (2+ cells),6,False,ours+table,E,3.51,470,191,22.644,2.569,131,130,5978,279.743
+17,rival on or next to our path,6,False,minimax,WAIT,2.788,2318,2318,93.396,3.435,0,0,2318,178.567
+17,rival on or next to our path,6,False,none,WAIT,2.788,779,779,24.621,2.82,155,34,2318,178.567
+17,rival on or next to our path,6,False,static,WAIT,2.788,683,683,26.534,2.753,199,174,2318,178.567
+17,rival on or next to our path,6,False,static+killer,WAIT,2.788,605,605,25.825,2.692,148,113,2318,178.567
+17,rival on or next to our path,6,False,ours,WAIT,2.788,364,171,14.596,2.449,119,117,2318,178.567
+17,rival on or next to our path,6,False,ours+table,WAIT,2.788,300,125,8.567,2.361,81,79,2318,178.567
+18,rival off our path (2+ cells),6,False,minimax,WAIT,5.037,6438,6438,233.747,4.118,0,0,6438,289.753
+18,rival off our path (2+ cells),6,False,none,WAIT,5.037,662,662,24.815,2.737,157,61,6438,289.753
+18,rival off our path (2+ cells),6,False,static,WAIT,5.037,619,619,27.291,2.703,169,163,6438,289.753
+18,rival off our path (2+ cells),6,False,static+killer,WAIT,5.037,659,659,32.339,2.735,167,84,6438,289.753
+18,rival off our path (2+ cells),6,False,ours,WAIT,5.037,658,335,29.915,2.734,217,212,6438,289.753
+18,rival off our path (2+ cells),6,False,ours+table,WAIT,5.037,484,216,21.713,2.583,126,121,6438,289.753
+19,rival on or next to our path,6,False,minimax,N,4.184,5965,5965,256.98,4.063,0,0,5965,279.455
+19,rival on or next to our path,6,False,none,N,4.184,1664,1664,69.652,3.237,275,47,5965,279.455
+19,rival on or next to our path,6,False,static,N,4.184,531,531,20.946,2.628,134,124,5965,279.455
+19,rival on or next to our path,6,False,static+killer,N,4.184,497,497,23.309,2.596,133,130,5965,279.455
+19,rival on or next to our path,6,False,ours,N,4.184,653,391,29.069,2.73,187,180,5965,279.455
+19,rival on or next to our path,6,False,ours+table,N,4.184,517,281,26.093,2.615,127,120,5965,279.455
+20,rival off our path (2+ cells),6,False,minimax,WAIT,0.295,1489,1489,65.333,3.173,0,0,1489,144.768
+20,rival off our path (2+ cells),6,False,none,WAIT,0.295,553,553,26.538,2.648,132,41,1489,144.768
+20,rival off our path (2+ cells),6,False,static,WAIT,0.295,722,722,30.342,2.781,198,188,1489,144.768
+20,rival off our path (2+ cells),6,False,static+killer,WAIT,0.295,588,588,32.726,2.678,169,166,1489,144.768
+20,rival off our path (2+ cells),6,False,ours,WAIT,0.295,486,217,24.467,2.585,165,160,1489,144.768
+20,rival off our path (2+ cells),6,False,ours+table,WAIT,0.295,401,155,21.518,2.494,113,108,1489,144.768
+21,rival on or next to our path,6,False,minimax,E,-0.336,5919,5919,365.954,4.057,0,0,5919,278.431
+21,rival on or next to our path,6,False,none,E,-0.336,1609,1609,61.728,3.217,333,149,5919,278.431
+21,rival on or next to our path,6,False,static,E,-0.336,560,560,23.314,2.654,185,174,5919,278.431
+21,rival on or next to our path,6,False,static+killer,E,-0.336,841,841,31.435,2.86,256,206,5919,278.431
+21,rival on or next to our path,6,False,ours,E,-0.336,737,402,40.485,2.792,230,211,5919,278.431
+21,rival on or next to our path,6,False,ours+table,E,-0.336,658,340,32.985,2.734,188,168,5919,278.431
+22,rival on or next to our path,6,False,minimax,WAIT,-0.79,2993,2993,111.097,3.596,0,0,2993,201.551
+22,rival on or next to our path,6,False,none,WAIT,-0.79,955,955,43.365,2.927,194,80,2993,201.551
+22,rival on or next to our path,6,False,static,WAIT,-0.79,576,576,28.475,2.668,154,141,2993,201.551
+22,rival on or next to our path,6,False,static+killer,WAIT,-0.79,518,518,28.61,2.616,144,119,2993,201.551
+22,rival on or next to our path,6,False,ours,WAIT,-0.79,395,142,22.033,2.487,112,105,2993,201.551
+22,rival on or next to our path,6,False,ours+table,WAIT,-0.79,353,128,18.042,2.435,92,85,2993,201.551
+23,rival on or next to our path,6,False,minimax,WAIT,-0.79,2993,2993,118.896,3.596,0,0,2993,201.551
+23,rival on or next to our path,6,False,none,WAIT,-0.79,955,955,21.474,2.927,194,80,2993,201.551
+23,rival on or next to our path,6,False,static,WAIT,-0.79,576,576,13.784,2.668,154,141,2993,201.551
+23,rival on or next to our path,6,False,static+killer,WAIT,-0.79,518,518,12.802,2.616,144,119,2993,201.551
+23,rival on or next to our path,6,False,ours,WAIT,-0.79,395,142,11.093,2.487,112,105,2993,201.551
+23,rival on or next to our path,6,False,ours+table,WAIT,-0.79,353,128,9.387,2.435,92,85,2993,201.551
+24,rival off our path (2+ cells),6,False,minimax,S,3.747,5651,5651,190.657,4.024,0,0,5651,272.381
+24,rival off our path (2+ cells),6,False,none,S,3.747,1729,1729,47.411,3.259,376,173,5651,272.381
+24,rival off our path (2+ cells),6,False,static,S,3.747,466,466,16.867,2.565,127,120,5651,272.381
+24,rival off our path (2+ cells),6,False,static+killer,S,3.747,400,400,13.305,2.493,118,112,5651,272.381
+24,rival off our path (2+ cells),6,False,ours,S,3.747,681,406,24.764,2.751,193,177,5651,272.381
+24,rival off our path (2+ cells),6,False,ours+table,S,3.747,531,295,19.466,2.628,123,108,5651,272.381
+25,rival on or next to our path,6,False,minimax,E,2.88,1884,1884,65.92,3.31,0,0,1884,161.858
+25,rival on or next to our path,6,False,none,E,2.88,376,376,11.658,2.464,86,26,1884,161.858
+25,rival on or next to our path,6,False,static,E,2.88,263,263,8.597,2.303,84,77,1884,161.858
+25,rival on or next to our path,6,False,static+killer,E,2.88,251,251,6.427,2.283,73,61,1884,161.858
+25,rival on or next to our path,6,False,ours,E,2.88,271,125,6.281,2.316,84,82,1884,161.858
+25,rival on or next to our path,6,False,ours+table,E,2.88,238,100,6.089,2.26,65,63,1884,161.858
+26,rival on or next to our path,6,False,minimax,WAIT,2.88,2318,2318,73.1,3.435,0,0,2318,178.567
+26,rival on or next to our path,6,False,none,WAIT,2.88,779,779,20.327,2.82,155,34,2318,178.567
+26,rival on or next to our path,6,False,static,WAIT,2.88,683,683,18.514,2.753,199,174,2318,178.567
+26,rival on or next to our path,6,False,static+killer,WAIT,2.88,605,605,20.483,2.692,148,113,2318,178.567
+26,rival on or next to our path,6,False,ours,WAIT,2.88,364,171,13.266,2.449,119,117,2318,178.567
+26,rival on or next to our path,6,False,ours+table,WAIT,2.88,300,125,12.043,2.361,81,79,2318,178.567
+27,rival on or next to our path,6,False,minimax,S,0.535,2601,2601,83.398,3.507,0,0,2601,188.584
+27,rival on or next to our path,6,False,none,S,0.535,758,758,25.694,2.806,153,87,2601,188.584
+27,rival on or next to our path,6,False,static,S,0.535,184,184,4.26,2.15,66,66,2601,188.584
+27,rival on or next to our path,6,False,static+killer,S,0.535,185,185,4.148,2.153,66,65,2601,188.584
+27,rival on or next to our path,6,False,ours,S,0.535,405,185,13.79,2.499,130,129,2601,188.584
+27,rival on or next to our path,6,False,ours+table,S,0.535,307,118,9.669,2.372,79,78,2601,188.584
+28,rival on or next to our path,6,False,minimax,WAIT,4.026,1881,1881,57.523,3.309,0,0,1881,161.736
+28,rival on or next to our path,6,False,none,WAIT,4.026,799,799,25.856,2.833,146,26,1881,161.736
+28,rival on or next to our path,6,False,static,WAIT,4.026,417,417,14.493,2.512,112,103,1881,161.736
+28,rival on or next to our path,6,False,static+killer,WAIT,4.026,418,418,15.69,2.513,111,101,1881,161.736
+28,rival on or next to our path,6,False,ours,WAIT,4.026,426,208,15.736,2.522,142,139,1881,161.736
+28,rival on or next to our path,6,False,ours+table,WAIT,4.026,322,135,11.191,2.393,86,83,1881,161.736
+29,rival on or next to our path,6,False,minimax,E,4.085,3478,3478,134.282,3.693,0,0,3478,216.413
+29,rival on or next to our path,6,False,none,E,4.085,541,541,19.12,2.637,188,147,3478,216.413
+29,rival on or next to our path,6,False,static,E,4.085,192,192,7.708,2.168,88,88,3478,216.413
+29,rival on or next to our path,6,False,static+killer,E,4.085,264,264,12.536,2.305,92,80,3478,216.413
+29,rival on or next to our path,6,False,ours,E,4.085,405,124,18.049,2.499,138,128,3478,216.413
+29,rival on or next to our path,6,False,ours+table,E,4.085,383,117,17.431,2.473,116,106,3478,216.413
+30,rival on or next to our path,6,True,minimax,WAIT,-0.162,2020,2020,82.728,3.352,0,0,2020,167.295
+30,rival on or next to our path,6,True,none,WAIT,-0.162,916,916,43.324,2.905,190,78,2020,167.295
+30,rival on or next to our path,6,True,static,WAIT,-0.162,426,426,20.312,2.522,120,111,2020,167.295
+30,rival on or next to our path,6,True,static+killer,WAIT,-0.162,445,445,23.981,2.543,121,109,2020,167.295
+30,rival on or next to our path,6,True,ours,WAIT,-0.162,468,218,23.195,2.567,154,152,2020,167.295
+30,rival on or next to our path,6,True,ours+table,WAIT,-0.162,394,161,20.455,2.486,107,105,2020,167.295
+31,rival off our path (2+ cells),6,False,minimax,N,0.682,2595,2595,110.381,3.505,0,0,2595,188.377
+31,rival off our path (2+ cells),6,False,none,N,0.682,518,518,21.075,2.616,114,72,2595,188.377
+31,rival off our path (2+ cells),6,False,static,N,0.682,167,167,6.964,2.11,53,53,2595,188.377
+31,rival off our path (2+ cells),6,False,static+killer,N,0.682,186,186,10.061,2.155,57,52,2595,188.377
+31,rival off our path (2+ cells),6,False,ours,N,0.682,344,175,16.966,2.423,97,95,2595,188.377
+31,rival off our path (2+ cells),6,False,ours+table,N,0.682,279,126,12.371,2.329,67,65,2595,188.377
+32,rival on or next to our path,6,False,minimax,WAIT,0.22,4012,4012,175.949,3.788,0,0,4012,231.564
+32,rival on or next to our path,6,False,none,WAIT,0.22,473,473,11.217,2.572,133,102,4012,231.564
+32,rival on or next to our path,6,False,static,WAIT,0.22,328,328,14.814,2.402,116,110,4012,231.564
+32,rival on or next to our path,6,False,static+killer,WAIT,0.22,327,327,12.26,2.4,112,107,4012,231.564
+32,rival on or next to our path,6,False,ours,WAIT,0.22,510,259,16.48,2.608,164,153,4012,231.564
+32,rival on or next to our path,6,False,ours+table,WAIT,0.22,403,186,16.726,2.496,110,99,4012,231.564
+33,rival on or next to our path,6,True,minimax,WAIT,2.457,3047,3047,120.555,3.607,0,0,3047,203.266
+33,rival on or next to our path,6,True,none,WAIT,2.457,1187,1187,70.365,3.045,184,51,3047,203.266
+33,rival on or next to our path,6,True,static,WAIT,2.457,483,483,24.177,2.582,96,85,3047,203.266
+33,rival on or next to our path,6,True,static+killer,WAIT,2.457,439,439,23.796,2.536,98,94,3047,203.266
+33,rival on or next to our path,6,True,ours,WAIT,2.457,418,197,21.653,2.513,129,128,3047,203.266
+33,rival on or next to our path,6,True,ours+table,WAIT,2.457,348,146,12.023,2.428,90,89,3047,203.266
+34,rival off our path (2+ cells),6,False,minimax,S,8.387,1898,1898,87.034,3.314,0,0,1898,162.427
+34,rival off our path (2+ cells),6,False,none,S,8.387,565,565,25.845,2.658,149,75,1898,162.427
+34,rival off our path (2+ cells),6,False,static,S,8.387,367,367,19.306,2.453,150,135,1898,162.427
+34,rival off our path (2+ cells),6,False,static+killer,S,8.387,367,367,20.553,2.453,148,135,1898,162.427
+34,rival off our path (2+ cells),6,False,ours,S,8.387,482,219,25.836,2.581,154,148,1898,162.427
+34,rival off our path (2+ cells),6,False,ours+table,S,8.387,399,169,18.365,2.492,111,104,1898,162.427
+35,rival off our path (2+ cells),6,False,minimax,N,8.601,2469,2469,110.272,3.474,0,0,2469,183.987
+35,rival off our path (2+ cells),6,False,none,N,8.601,459,459,18.308,2.558,149,123,2469,183.987
+35,rival off our path (2+ cells),6,False,static,N,8.601,613,613,38.824,2.699,218,206,2469,183.987
+35,rival off our path (2+ cells),6,False,static+killer,N,8.601,544,544,29.25,2.64,195,188,2469,183.987
+35,rival off our path (2+ cells),6,False,ours,N,8.601,687,282,39.944,2.756,217,210,2469,183.987
+35,rival off our path (2+ cells),6,False,ours+table,N,8.601,557,200,26.284,2.651,143,136,2469,183.987
+36,rival off our path (2+ cells),6,False,minimax,S,10.616,2125,2125,99.701,3.382,0,0,2125,171.361
+36,rival off our path (2+ cells),6,False,none,S,10.616,271,271,9.997,2.316,107,103,2125,171.361
+36,rival off our path (2+ cells),6,False,static,S,10.616,491,491,19.386,2.59,177,125,2125,171.361
+36,rival off our path (2+ cells),6,False,static+killer,S,10.616,351,351,16.419,2.432,152,149,2125,171.361
+36,rival off our path (2+ cells),6,False,ours,S,10.616,477,228,28.871,2.576,152,145,2125,171.361
+36,rival off our path (2+ cells),6,False,ours+table,S,10.616,433,193,16.955,2.53,124,117,2125,171.361
+37,rival off our path (2+ cells),6,False,minimax,S,0.869,5443,5443,267.459,3.998,0,0,5443,267.581
+37,rival off our path (2+ cells),6,False,none,S,0.869,420,420,21.722,2.516,102,87,5443,267.581
+37,rival off our path (2+ cells),6,False,static,S,0.869,259,259,14.653,2.296,79,79,5443,267.581
+37,rival off our path (2+ cells),6,False,static+killer,S,0.869,271,271,11.741,2.316,83,79,5443,267.581
+37,rival off our path (2+ cells),6,False,ours,S,0.869,635,360,30.55,2.716,170,160,5443,267.581
+37,rival off our path (2+ cells),6,False,ours+table,S,0.869,508,258,28.0,2.606,117,108,5443,267.581
+38,rival off our path (2+ cells),6,False,minimax,W,-0.447,1469,1469,71.154,3.165,0,0,1469,143.842
+38,rival off our path (2+ cells),6,False,none,W,-0.447,360,360,18.714,2.444,112,57,1469,143.842
+38,rival off our path (2+ cells),6,False,static,W,-0.447,234,234,8.228,2.252,97,96,1469,143.842
+38,rival off our path (2+ cells),6,False,static+killer,W,-0.447,235,235,10.262,2.254,97,95,1469,143.842
+38,rival off our path (2+ cells),6,False,ours,W,-0.447,430,208,16.359,2.527,147,147,1469,143.842
+38,rival off our path (2+ cells),6,False,ours+table,W,-0.447,345,145,12.348,2.425,95,95,1469,143.842
+39,rival on or next to our path,6,False,minimax,WAIT,-0.281,2488,2488,113.47,3.479,0,0,2488,184.657
+39,rival on or next to our path,6,False,none,WAIT,-0.281,997,997,46.992,2.95,210,90,2488,184.657
+39,rival on or next to our path,6,False,static,WAIT,-0.281,474,474,27.282,2.573,132,120,2488,184.657
+39,rival on or next to our path,6,False,static+killer,WAIT,-0.281,501,501,31.12,2.6,133,81,2488,184.657
+39,rival on or next to our path,6,False,ours,WAIT,-0.281,558,268,35.991,2.652,182,164,2488,184.657
+39,rival on or next to our path,6,False,ours+table,WAIT,-0.281,437,185,25.403,2.534,113,95,2488,184.657
+40,rival on or next to our path,6,False,minimax,WAIT,6.602,8070,8070,416.679,4.285,0,0,8070,322.537
+40,rival on or next to our path,6,False,none,WAIT,6.602,2414,2414,119.458,3.46,443,102,8070,322.537
+40,rival on or next to our path,6,False,static,WAIT,6.602,995,995,58.369,2.949,234,202,8070,322.537
+40,rival on or next to our path,6,False,static+killer,WAIT,6.602,788,788,49.853,2.826,211,203,8070,322.537
+40,rival on or next to our path,6,False,ours,WAIT,6.602,709,375,43.839,2.772,227,214,8070,322.537
+40,rival on or next to our path,6,False,ours+table,WAIT,6.602,593,292,35.898,2.682,159,146,8070,322.537
+41,rival on or next to our path,6,True,minimax,WAIT,6.51,5085,5085,293.7,3.95,0,0,5085,259.089
+41,rival on or next to our path,6,True,none,WAIT,6.51,1862,1862,100.027,3.303,346,85,5085,259.089
+41,rival on or next to our path,6,True,static,WAIT,6.51,1060,1060,44.949,2.983,283,239,5085,259.089
+41,rival on or next to our path,6,True,static+killer,WAIT,6.51,714,714,55.031,2.775,177,128,5085,259.089
+41,rival on or next to our path,6,True,ours,WAIT,6.51,517,257,34.23,2.615,144,119,5085,259.089
+41,rival on or next to our path,6,True,ours+table,WAIT,6.51,417,196,24.686,2.512,100,73,5085,259.089
+42,rival on or next to our path,6,False,minimax,N,-1.361,3700,3700,208.582,3.734,0,0,3700,222.851
+42,rival on or next to our path,6,False,none,N,-1.361,683,683,27.093,2.753,160,117,3700,222.851
+42,rival on or next to our path,6,False,static,N,-1.361,429,429,23.355,2.526,113,94,3700,222.851
+42,rival on or next to our path,6,False,static+killer,N,-1.361,306,306,15.153,2.37,90,83,3700,222.851
+42,rival on or next to our path,6,False,ours,N,-1.361,511,282,27.675,2.609,150,143,3700,222.851
+42,rival on or next to our path,6,False,ours+table,N,-1.361,440,226,25.068,2.538,117,110,3700,222.851
+43,rival off our path (2+ cells),6,False,minimax,WAIT,0.142,1489,1489,47.497,3.173,0,0,1489,144.768
+43,rival off our path (2+ cells),6,False,none,WAIT,0.142,553,553,25.446,2.648,132,41,1489,144.768
+43,rival off our path (2+ cells),6,False,static,WAIT,0.142,722,722,30.978,2.781,198,188,1489,144.768
+43,rival off our path (2+ cells),6,False,static+killer,WAIT,0.142,588,588,23.781,2.678,169,166,1489,144.768
+43,rival off our path (2+ cells),6,False,ours,WAIT,0.142,486,217,14.861,2.585,165,160,1489,144.768
+43,rival off our path (2+ cells),6,False,ours+table,WAIT,0.142,401,155,15.775,2.494,113,108,1489,144.768
+44,rival on or next to our path,6,True,minimax,WAIT,0.955,7604,7604,320.01,4.24,0,0,7604,313.56
+44,rival on or next to our path,6,True,none,WAIT,0.955,918,918,40.954,2.906,203,171,7604,313.56
+44,rival on or next to our path,6,True,static,WAIT,0.955,900,900,41.261,2.896,215,200,7604,313.56
+44,rival on or next to our path,6,True,static+killer,WAIT,0.955,848,848,33.188,2.864,199,186,7604,313.56
+44,rival on or next to our path,6,True,ours,WAIT,0.955,651,312,24.858,2.729,213,212,7604,313.56
+44,rival on or next to our path,6,True,ours+table,WAIT,0.955,489,192,23.778,2.588,135,134,7604,313.56
+45,rival on or next to our path,6,True,minimax,WAIT,0.46,1050,1050,38.497,2.978,0,0,1050,122.637
+45,rival on or next to our path,6,True,none,WAIT,0.46,612,612,24.984,2.698,129,21,1050,122.637
+45,rival on or next to our path,6,True,static,WAIT,0.46,451,451,14.16,2.549,135,111,1050,122.637
+45,rival on or next to our path,6,True,static+killer,WAIT,0.46,281,281,9.452,2.332,71,63,1050,122.637
+45,rival on or next to our path,6,True,ours,WAIT,0.46,258,124,12.581,2.295,78,76,1050,122.637
+45,rival on or next to our path,6,True,ours+table,WAIT,0.46,224,102,9.717,2.234,54,52,1050,122.637
+46,rival on or next to our path,6,False,minimax,WAIT,-0.495,2488,2488,84.259,3.479,0,0,2488,184.657
+46,rival on or next to our path,6,False,none,WAIT,-0.495,995,995,38.633,2.949,210,91,2488,184.657
+46,rival on or next to our path,6,False,static,WAIT,-0.495,474,474,17.892,2.573,132,120,2488,184.657
+46,rival on or next to our path,6,False,static+killer,WAIT,-0.495,501,501,23.325,2.6,133,81,2488,184.657
+46,rival on or next to our path,6,False,ours,WAIT,-0.495,534,264,20.78,2.631,181,174,2488,184.657
+46,rival on or next to our path,6,False,ours+table,WAIT,-0.495,413,181,21.142,2.508,112,105,2488,184.657
+47,rival on or next to our path,6,True,minimax,S,-0.126,5536,5536,254.75,4.01,0,0,5536,269.739
+47,rival on or next to our path,6,True,none,S,-0.126,792,792,32.553,2.829,158,64,5536,269.739
+47,rival on or next to our path,6,True,static,S,-0.126,282,282,13.796,2.334,85,81,5536,269.739
+47,rival on or next to our path,6,True,static+killer,S,-0.126,285,285,12.906,2.339,83,63,5536,269.739
+47,rival on or next to our path,6,True,ours,S,-0.126,505,231,24.669,2.603,146,141,5536,269.739
+47,rival on or next to our path,6,True,ours+table,S,-0.126,392,148,15.821,2.483,97,92,5536,269.739
+48,rival off our path (2+ cells),6,False,minimax,W,2.535,5312,5312,209.113,3.981,0,0,5312,264.508
+48,rival off our path (2+ cells),6,False,none,W,2.535,967,967,36.762,2.934,208,141,5312,264.508
+48,rival off our path (2+ cells),6,False,static,W,2.535,261,261,12.109,2.3,93,93,5312,264.508
+48,rival off our path (2+ cells),6,False,static+killer,W,2.535,261,261,10.278,2.3,93,93,5312,264.508
+48,rival off our path (2+ cells),6,False,ours,W,2.535,555,261,27.654,2.649,176,172,5312,264.508
+48,rival off our path (2+ cells),6,False,ours+table,W,2.535,456,189,23.96,2.555,125,121,5312,264.508
+49,rival off our path (2+ cells),6,False,minimax,W,0.59,1814,1814,67.174,3.288,0,0,1814,158.979
+49,rival off our path (2+ cells),6,False,none,W,0.59,403,403,18.834,2.496,115,102,1814,158.979
+49,rival off our path (2+ cells),6,False,static,W,0.59,350,350,16.926,2.431,133,116,1814,158.979
+49,rival off our path (2+ cells),6,False,static+killer,W,0.59,341,341,18.465,2.419,136,130,1814,158.979
+49,rival off our path (2+ cells),6,False,ours,W,0.59,423,205,22.227,2.519,142,140,1814,158.979
+49,rival off our path (2+ cells),6,False,ours+table,W,0.59,332,141,18.149,2.407,91,89,1814,158.979

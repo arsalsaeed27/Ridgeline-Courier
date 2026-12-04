@@ -14,10 +14,10 @@ setting,heuristic,states,violations,violation_pct,max_overestimate,mean_h_over_h
 "small, fuel ON",h_ours,216,0,0.0,0.0,0.854
 "small, fuel ON",h_ours_no_tunnels,216,0,0.0,0.0,0.854
 "small, fuel ON",h_ours_no_hills,216,0,0.0,0.0,0.8
-full map,h_manhattan_raw,17,2,11.8,34.0,0.514
-full map,h_manhattan,17,0,0.0,0.0,0.137
-full map,h_farthest,17,0,0.0,0.0,0.566
-full map,h_mst,17,0,0.0,0.0,0.881
-full map,h_ours,17,0,0.0,0.0,0.881
-full map,h_ours_no_tunnels,17,17,100.0,136.0,2.486
-full map,h_ours_no_hills,17,0,0.0,0.0,0.826
+full map,h_manhattan_raw,9,0,0.0,0.0,0.158
+full map,h_manhattan,9,0,0.0,0.0,0.158
+full map,h_farthest,9,0,0.0,0.0,0.595
+full map,h_mst,9,0,0.0,0.0,0.818
+full map,h_ours,9,0,0.0,0.0,0.818
+full map,h_ours_no_tunnels,9,0,0.0,0.0,0.818
+full map,h_ours_no_hills,9,0,0.0,0.0,0.752

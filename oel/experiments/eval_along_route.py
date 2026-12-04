@@ -82,7 +82,8 @@ def describe(name, seed, rep, df) -> dict:
 
 def plot(runs):
     rows = ["score"] + FEATURES
-    fig, axes = plt.subplots(len(rows), len(runs), figsize=(13, 2.0 * len(rows) + 1), sharex="col")
+    fig, axes = plt.subplots(len(rows), len(runs), figsize=(13, 2.0 * len(rows) + 1), sharex="col",
+                             squeeze=False)      # keep 2-D when there is only one run (no winning seed)
     for col, (title, df) in enumerate(runs):
         delivered = df.step[df.delivered.diff().fillna(0) > 0]
         slips = df.step[df.event.isin(["slip", "slip_failed"])]

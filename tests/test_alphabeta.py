@@ -89,6 +89,13 @@ def test_killer_and_best_move_go_first(positions):
     assert order.order(s, game.moves(s), 0)[:2] == [best, WAIT]
 
 
-def test_choose_move_defaults_to_alphabeta_ours(positions):
+def test_choose_move_defaults_to_alphabeta_static_killer(positions):
     _, _, stats = choose_move(positions[0], 4)
-    assert (stats["algorithm"], stats["ordering"]) == ("alphabeta", "ours")
+    assert (stats["algorithm"], stats["ordering"]) == ("alphabeta", "static+killer")
+
+
+def test_choose_move_passes_the_delivery_constants_on():
+    cfg = parse_cli([])
+    state = P.hand_made_positions(cfg)[0][1]                    # "deliver now"
+    assert choose_move(state, 3)[0] == "S"
+    assert choose_move(state, 3, delivery_bonus=0.0, delay_penalty=0.0)[0] == "E"

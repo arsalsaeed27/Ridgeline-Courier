@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+from contextlib import contextmanager
 from pathlib import Path
 
 from oel.config import INSTANCE_ID, MEMBERS, RESULTS_DIR
@@ -18,10 +19,35 @@ LOG_DIR = RESULTS_DIR / "logs"
 MANIFEST = RESULTS_DIR / "manifest.json"
 
 
+# set while a REDUCED --quick experiment runs: "QUICK, n=8" (see quick_label)
+_QUICK = []
+RECORDED = []     # every file saved by save_fig / save_table (the dependency cache reads it)
+
+
 def stamp() -> str:
-    """'Laiba Rehman (505099) | ... | M. Rayyan (534733) | instance 38bfda97'"""
+    """'Laiba Rehman (505099) | ... | M. Rayyan (534733) | instance 38bfda97'
+    (+ " | QUICK, n=8" inside quick_label)."""
     people = " | ".join(f"{name} ({cms})" for name, cms in MEMBERS)
-    return f"{people} | instance {INSTANCE_ID}"
+    line = f"{people} | instance {INSTANCE_ID}"
+    return f"{line} | {_QUICK[-1]}" if _QUICK else line
+
+
+@contextmanager
+def quick_label(label: str | None):
+    """Inside this block every saved table / figure is a reduced one: "_quick" is added to its
+    file name and `label` to its stamp line, so it can't be taken for the full results."""
+    if label is None:
+        yield
+        return
+    _QUICK.append(label)
+    try:
+        yield
+    finally:
+        _QUICK.pop()
+
+
+def _suffixed(name: str) -> str:
+    return f"{name}_quick" if _QUICK else name
 
 
 def _record(path: Path) -> None:
@@ -30,13 +56,13 @@ def _record(path: Path) -> None:
     rel = path.relative_to(RESULTS_DIR).as_posix()
     data[rel] = stamp()
     MANIFEST.write_text(json.dumps(data, indent=2, sort_keys=True))
+    RECORDED.append(path)
 
 
 def save_fig(fig, name: str, dpi: int = 150) -> Path:
     """Put the stamp at the top of the figure and save it to results/figures/<name>.png."""
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    if not name.endswith(".png"):
-        name += ".png"
+    name = _suffixed(name.removesuffix(".png")) + ".png"
     fig.suptitle(stamp(), fontsize=7, y=0.995)
     path = FIG_DIR / name
     # also embed the stamp as PNG text metadata, so the file itself carries it
@@ -48,7 +74,7 @@ def save_fig(fig, name: str, dpi: int = 150) -> Path:
 def save_table(df, name: str) -> tuple:
     """Save a DataFrame as CSV and Markdown in results/tables/, stamp on the first line."""
     TABLE_DIR.mkdir(parents=True, exist_ok=True)
-    base = name.removesuffix(".csv").removesuffix(".md")
+    base = _suffixed(name.removesuffix(".csv").removesuffix(".md"))
     csv_path = TABLE_DIR / f"{base}.csv"
     md_path = TABLE_DIR / f"{base}.md"
     # '#' first line: pandas can read it back with pd.read_csv(path, comment="#")

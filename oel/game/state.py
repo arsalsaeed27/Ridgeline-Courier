@@ -110,7 +110,9 @@ class GameContext:
 
     @classmethod
     def for_problem(cls, problem) -> "GameContext":
-        key = (_signature(problem, True, True), problem.capacity, problem.cfg.use_fuel)
+        c = problem.cfg                  # the fuel need field also depends on the fuel settings
+        key = (_signature(problem, True, True), problem.capacity, c.use_fuel, c.max_steps,
+               repr((c.stations, c.depot_recharges, c.fuel_burn, c.up_fuel, c.regen, c.tunnel_fuel, c.start)))
         if key not in _CONTEXTS:
             cfg = problem.cfg
             agent_free = np.zeros((cfg.n, cfg.n), dtype=bool)

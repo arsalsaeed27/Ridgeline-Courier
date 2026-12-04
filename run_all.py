@@ -9,11 +9,55 @@ import time
 from collections import defaultdict
 
 from oel.config import RESULTS_DIR, parse_cli
-from oel.experiments import (eval_along_route, fuel_reserve, heuristic_eval, heuristic_scenarios, llm_eval,
-                            memory_limit, minimax_nodes, search_small, standin_demo, validator_fault_injection,
-                            weighted_astar)
+from oel.experiments import (cost_gap, depcache, eval_along_route, framework, fuel_reserve, heuristic_eval,
+                            heuristic_scenarios, llm_eval, memory_limit, minimax_nodes, search_small,
+                            slip_analysis, standin_demo, validator_fault_injection, weighted_astar)
 from oel.stamp import get_logger, stamp
 from oel.world.plots import plot_elevation_map, plot_instance_map
+
+
+# ---------------------------------------------------------------- what each experiment depends on
+MAP = ("grid", "elevation", "start", "terrain_cost", "fuel_capacity", "fuel_burn", "stations", "depot_recharges",
+       "tunnels", "tunnel_cost", "tunnel_fuel", "up_cost", "up_fuel", "regen", "use_fuel", "use_tunnels", "use_hills")
+PLAN = MAP + ("stops", "fuel_reserve")
+SIM = ("slip", "seed", "max_steps", "rejoin_radius", "failed_move_cost")
+GAME = ("rival_policy", "rival_depth", "agent_depth", "near_agent", "near_path", "stall_limit")
+SEARCH_CODE = ("oel/search", "oel/world", "oel/config.py", "oel/experiments/stats.py")
+RUNNER = SEARCH_CODE + ("oel/experiments/framework.py", "oel/experiments/small_instances.py",
+                        "oel/experiments/routes.py")
+GAMES = SEARCH_CODE + ("oel/game", "oel/experiments/games.py")
+
+
+def _code(base, name: str) -> tuple:
+    return base + (f"oel/experiments/{name}.py",)
+
+
+def _experiment(module, fields, base, reduced_n=None, takes_reduced=True,
+                full_only=False) -> "depcache.Experiment":
+    name = module.__name__.rsplit(".", 1)[-1]
+    run = module.run
+    if reduced_n is not None and not takes_reduced:   # it already reduces itself under --quick
+        run = lambda cfg, log, reduced=False: module.run(cfg, log)             # noqa: E731
+    return depcache.Experiment(name, run, fields, _code(base, name), reduced_n, full_only)
+
+
+EXPERIMENTS = [
+    _experiment(standin_demo, PLAN + SIM + GAME, GAMES),                 # the demo run
+    _experiment(fuel_reserve, MAP + ("stops",) + SIM + GAME, GAMES, "8"),
+    _experiment(search_small, MAP, RUNNER),
+    _experiment(heuristic_eval, MAP + ("stops",), RUNNER, "1 map, fast planners only"),
+    # two side studies of Part B (35-50 s each, nothing depends on them): full mode only
+    _experiment(weighted_astar, PLAN, RUNNER, full_only=True),
+    _experiment(memory_limit, MAP + ("fuel_reserve",), RUNNER, full_only=True),
+    # (the 30 scenarios re-draw the stops, so a moved stop does not change them)
+    _experiment(heuristic_scenarios, MAP + ("fuel_reserve",), RUNNER, "30 scenarios, fast variants", False),
+    # placeholder rival + plain replanner: minutes per game at high slip, so full mode only
+    _experiment(eval_along_route, PLAN + SIM, GAMES, full_only=True),
+    _experiment(minimax_nodes, PLAN + ("rival_depth",), GAMES, "10 positions, depths 2-4"),
+    # (the sweep sets its own slip values, so --slip reuses it)
+    _experiment(slip_analysis, PLAN + ("seed", "max_steps", "rejoin_radius", "failed_move_cost") + GAME, GAMES, "4"),
+    _experiment(cost_gap, PLAN + SIM + GAME, GAMES, "8"),
+]
 
 
 def output_summary(since: float) -> str:
@@ -48,40 +92,18 @@ def main(argv=None):
     log.info("saved %s", plot_instance_map(cfg).name)
     log.info("saved %s", plot_elevation_map(cfg).name)
 
-    # ------------------------------------------------------------ pipeline demo (Turn 1)
-    # plan with the default planner (A* + h_ours + fuel pruning), execute it in the simulator
-    # (slip + rival, rejoin/full replanning), save standin_route.png + standin_summary.
-    standin_demo.run(cfg, log)
-
-    # fuel-reserve experiment (Turn 1): 5 reserves x 30 seeds (--quick: 10 seeds). It took
-    # ~28 min with UCS replans, so it was skipped in --quick; with A* replans it fits again.
-    fuel_reserve.run(cfg, log)
+    # ------------------------------------------------------------ the slow experiments
+    # Each one declares what it depends on. --quick reuses the saved results of an experiment whose
+    # inputs (config values + code) didn't change, and recomputes the others, some in a REDUCED
+    # form (*_quick files, stamped "QUICK, n=..."). Full mode recomputes everything.
+    framework.LIVE = bool(cfg.overrides)
+    status = {}
+    for exp in EXPERIMENTS:
+        status[exp.name] = depcache.run_experiment(exp, cfg, log)
+        log.info("== %s: %s", exp.name, status[exp.name])
 
     # ------------------------------------------------------------ Part A (Turn 4: M. Rayyan)
     # TODO: vectorised cost map + loop benchmark table, PEAS / environment tables.
-
-    # ------------------------------------------------------------ Part B (Turn 2: Laiba Rehman)
-    # all six algorithms on 30 small instances (7x7 window, ~6 s, so also in --quick)
-    search_small.run(cfg, log)
-    # heuristics: admissibility + consistency checks, full-map comparison, ablation
-    # (~100 s in --quick; the full run also measures peak memory, which is 5-8x slower for UCS)
-    heuristic_eval.run(cfg, log)
-    # The next three cache their runs in oel/experiments/cache/ (instant when nothing changed;
-    # a live change that alters planning recomputes them).
-    # weighted A* (w = 1..5) and inadmissible A* on the full map, pruning off/on (~35 s uncached)
-    weighted_astar.run(cfg, log)
-    # A* / UCS with a memory cap vs IDS vs IDA* on 30 small + 30 medium instances (~30 s uncached)
-    memory_limit.run(cfg, log)
-    # main comparison + ablation over 30 re-drawn scenarios, failure analysis. --quick runs only
-    # the fast variants and reads UCS / A*+h_manhattan / A*+h_farthest from the cache (computing
-    # them takes ~10 min on 4 processes: full mode only).
-    heuristic_scenarios.run(cfg, log)
-
-    # ------------------------------------------------------------ Part C (Turn 3: Ali Salman Mustafa)
-    # Turn 2 (Laiba): the evaluation function along two simulated runs (sanity check, ~3 s)
-    eval_along_route.run(cfg, log)
-    # Turn 3: Minimax vs Alpha-Beta node counts on 50 saved positions, depths 2-6 (~1 min)
-    minimax_nodes.run(cfg, log)
     # TODO (Turn 3): weight tuning with oel/game/tuning.py, 100-game tournament (Wilson CIs).
 
     # ------------------------------------------------------------ Part D (Turn 1: M. Arsal Saeed)
@@ -96,6 +118,8 @@ def main(argv=None):
     # The Streamlit UI (streamlit run ui/app.py) shows everything above; it needs no extra outputs.
 
     log.info("%s", output_summary(started))
+    log.info("experiments reused / recomputed:\n%s",
+             "\n".join(f"  {name:20s} {what}" for name, what in status.items()))
     log.info("total runtime %.2f s", time.perf_counter() - t0)
     print(stamp())
 

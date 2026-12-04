@@ -1,0 +1,6 @@
+# Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97
+case,outcome,cost,planned_cost,first_delivery_cost,deliveries,steps,slips,failed_moves,waits,recharges,game_overrides
+"(a) no slip, no rival",win,353.0,353.0,14.0,5,147,0,0,0,3,0
+(b) slip only,loss,350.0,353.0,32.0,2,132,37,8,0,6,0
+(c) rival only,draw,742.0,353.0,14.0,2,600,0,0,518,1,506
+(d) slip and rival,draw,893.0,353.0,32.0,1,600,43,10,452,7,464

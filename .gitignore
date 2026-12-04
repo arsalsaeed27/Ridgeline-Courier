@@ -17,6 +17,9 @@ Thumbs.db
 
 # large or throwaway result dumps (figures/, tables/, manifest.json and data/ ARE committed)
 results/logs/*.log
+# reduced --quick results and the cache of live changes are local only
+results/**/*_quick.*
+oel/experiments/cache/local/
 results/raw/
 results/**/*.npy
 results/**/*.pkl

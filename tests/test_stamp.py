@@ -34,7 +34,11 @@ def test_every_result_file_is_stamped():
         if path.suffix in TEXT_SUFFIXES:
             ok = stamp() in path.read_text(encoding="utf-8", errors="ignore")
         elif path.suffix == ".png":
-            ok = manifest.get(rel) == stamp() and Image.open(path).text.get("Description") == stamp()
+            # a reduced --quick figure carries the stamp plus " | QUICK, n=..."
+            line = manifest.get(rel, "")
+            ok = (line == stamp() or line.startswith(stamp() + " | QUICK, n=")) \
+                and Image.open(path).text.get("Description") == line
+            ok = ok and (("_quick" in path.stem) == ("QUICK" in line))
         else:
             ok = manifest.get(rel) == stamp()
         if not ok:

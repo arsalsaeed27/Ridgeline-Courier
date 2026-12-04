@@ -466,3 +466,35 @@ Sessions 1-2 were built by M. Arsal Saeed on my behalf (see their entries above)
 - Still to do in Turn 3: the real Alpha-Beta blocker in the simulator, slip analysis, weight tuning, 100-game tournament.
 ### What the next person needs to know
 - Use `choose_move(state, depth)` for game decisions. For the rival pass a state with `to_move="rival"`.
+
+---
+
+## Turn 3 (session 3): Ali's part, M. Arsal Saeed (506676), 2026-12-03
+### What I built
+- `oel/game/rival.py` (Alpha-Beta blocker at depth 6, rival registry, `--rival`), `oel/game/agent.py` (decision loop with game-search override and deadlock rule).
+- `oel/experiments/games.py` (seeded, cached, parallel games + classification), `slip_analysis.py`, `cost_gap.py`, `depcache.py` (dependency-aware `--quick`).
+- Default game ordering is now `static+killer`; `choose_move` accepts `delivery_bonus` / `delay_penalty` (session 4 tuning).
+- `report/sections/part_c_slip.md`, viva notes, `tests/test_blocker_agent.py`, `tests/test_depcache.py`.
+### How to run it
+- `python run_all.py --quick`: unchanged **8 s**; `--slip 0.5` **84 s**; `--stop 2=14,23` **163 s**; `--no-hills` **178 s** (this laptop; its speed has varied 2-3x, so time it before the viva).
+- `python run_all.py` (full) recomputes and saves the committed results in `oel/experiments/cache/outputs/`. **After changing code an experiment depends on, run the full pipeline before committing**, or `--quick` treats it as changed.
+- **Full mode only after a change** (reused if unchanged, otherwise skipped): `weighted_astar`, `memory_limit`, `eval_along_route`; fault injection and Part D plans as before.
+- **Reduced after a change** (`*_quick` files): fuel reserve and cost gap 8 seeds; slip sweep 3 levels x 4 seeds without the rival comparison; node counts 10 positions, depths 2-4; heuristic comparison without the slow planners; scenarios fast variants.
+### Key results / numbers
+- `pytest -q`: 186 passed.
+- Blocker, slip 0.25: **0 of 30 wins** with every agent variant. Slip sweep win rate 13 / 7 / 0 / 0 / 0%.
+- Game-search override without the deadlock rule is worse than plain replanning (7% vs 30%, greedy rival).
+- Cost gap: no slip + no rival = 353 on 30/30; slip alone +368 (18 paired won seeds).
+- Fuel reserve: 0 wins at every reserve; stays 20. Committed cache about 5 MB.
+### Files I created or changed
+- New: the files above, `oel/experiments/cache/games.json`, `cache/outputs/`, new tables and figures.
+- Changed: `run_all.py`, `oel/config.py`, `oel/stamp.py`, `oel/game/{minimax,positions,state}.py`, `oel/experiments/{framework,fuel_reserve,standin_demo,minimax_nodes,heuristic_eval,eval_along_route}.py`, `ui/app.py`, `.gitignore`, `CLAUDE.md`, tests.
+### Changes to other people's code (if any)
+- Laiba: `state.py` (map cache key now includes fuel settings and stations); `framework.py` (live-change rows go to the uncommitted `cache/local/`); `heuristic_eval.py` (**it ignored live changes before**, now follows the config); `eval_along_route.py` (crash with only one run fixed).
+### Known issues / TODOs
+- The rival comparison and cost gap leave no winning setting against the blocker: weight tuning and the tournament (session 4) will see mostly draws.
+- Walling the rival's neighbours can never find a route that walling its cell could not; it only forces a wider berth after a second stall.
+- `eval_along_route` and the saved game positions still use `greedy_blocker`; Part D simulations too.
+- Optional, not built: a "limited patience" rival as a separately labelled variant.
+### What the next person needs to know
+- Tuning (`oel/game/tuning.py`): use `oel.experiments.games.play`; parameters are the six weights, DELIVERY_BONUS and DELIVERY_DELAY_PENALTY. `cached_move` in `rival.py` assumes default weights: pass weights through it before tuning.

@@ -1,18 +1,18 @@
 _Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97_
 
-|   reserve | planner                    |   cost | optimal   |   nodes_expanded |   max_frontier | reopenings   | pruned   |   runtime_s | peak_mem_mb            |
-|----------:|:---------------------------|-------:|:----------|-----------------:|---------------:|:-------------|:---------|------------:|:-----------------------|
-|         0 | UCS                        |    329 | yes       |          1775457 |          41946 | -            | -        |       19.78 | not measured (--quick) |
-|         0 | A* + h_manhattan           |    329 | yes       |          1596654 |          47953 | 0            | -        |       25.3  | not measured (--quick) |
-|         0 | A* + h_farthest            |    329 | yes       |           686321 |          52912 | 0            | -        |       11.21 | not measured (--quick) |
-|         0 | A* + h_mst                 |    329 | yes       |            29542 |          13500 | 4525         | -        |        0.37 | not measured (--quick) |
-|         0 | A* + h_ours                |    329 | yes       |            29542 |          13500 | 4525         | -        |        0.4  | not measured (--quick) |
-|         0 | Greedy + h_ours            |    485 | no        |            20617 |           7506 | -            | -        |        0.19 | not measured (--quick) |
-|         0 | A* + h_ours + fuel pruning |    329 | yes       |             2752 |            852 | 105          | 3878     |        0.1  | not measured (--quick) |
-|        20 | UCS                        |    353 | yes       |          1326200 |          30970 | -            | -        |       13.47 | not measured (--quick) |
-|        20 | A* + h_manhattan           |    353 | yes       |          1194228 |          34734 | 0            | -        |       18.51 | not measured (--quick) |
-|        20 | A* + h_farthest            |    353 | yes       |           596735 |          37340 | 0            | -        |        9.22 | not measured (--quick) |
-|        20 | A* + h_mst                 |    353 | yes       |            79615 |          17926 | 11456        | -        |        1.1  | not measured (--quick) |
-|        20 | A* + h_ours                |    353 | yes       |            79615 |          17926 | 11456        | -        |        1.12 | not measured (--quick) |
-|        20 | Greedy + h_ours            |    541 | no        |            17719 |           5948 | -            | -        |        0.17 | not measured (--quick) |
-|        20 | A* + h_ours + fuel pruning |    353 | yes       |             7007 |           1156 | 166          | 9318     |        0.23 | not measured (--quick) |
+|   reserve | planner                    |   cost | optimal   |   nodes_expanded |   max_frontier | reopenings   | pruned   |   runtime_s |   peak_mem_mb |
+|----------:|:---------------------------|-------:|:----------|-----------------:|---------------:|:-------------|:---------|------------:|--------------:|
+|         0 | UCS                        |    329 | yes       |          1775457 |          41946 | -            | -        |       56.53 |         441.2 |
+|         0 | A* + h_manhattan           |    329 | yes       |          1596654 |          47953 | 0            | -        |       75.94 |         498.8 |
+|         0 | A* + h_farthest            |    329 | yes       |           686321 |          52912 | 0            | -        |       31.24 |         262.4 |
+|         0 | A* + h_mst                 |    329 | yes       |            29542 |          13500 | 4525         | -        |        1.58 |          14.3 |
+|         0 | A* + h_ours                |    329 | yes       |            29542 |          13500 | 4525         | -        |        1.59 |          14.3 |
+|         0 | Greedy + h_ours            |    485 | no        |            20617 |           7506 | -            | -        |        0.67 |           6.6 |
+|         0 | A* + h_ours + fuel pruning |    329 | yes       |             2752 |            852 | 105          | 3878     |        0.41 |           1.7 |
+|        20 | UCS                        |    353 | yes       |          1326200 |          30970 | -            | -        |       38.49 |         292.8 |
+|        20 | A* + h_manhattan           |    353 | yes       |          1194228 |          34734 | 0            | -        |       53.3  |         319.4 |
+|        20 | A* + h_farthest            |    353 | yes       |           596735 |          37340 | 0            | -        |       25.12 |         173.2 |
+|        20 | A* + h_mst                 |    353 | yes       |            79615 |          17926 | 11456        | -        |        3.8  |          28.6 |
+|        20 | A* + h_ours                |    353 | yes       |            79615 |          17926 | 11456        | -        |        3.79 |          28.6 |
+|        20 | Greedy + h_ours            |    541 | no        |            17719 |           5948 | -            | -        |        0.6  |           6   |
+|        20 | A* + h_ours + fuel pruning |    353 | yes       |             7007 |           1156 | 166          | 9318     |        0.86 |           4   |
