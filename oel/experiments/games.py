@@ -7,7 +7,8 @@ keyed by the planning config, slip, seed, rival, agent settings and the code fin
 
 CLASSIFICATION of every game that was not won (the rules are fixed, applied automatically):
   category  "deadlock (waiting)"    at least half of the last 100 steps were waits
-            "fuel or detour loop"   stranded (loss), or the last 100 steps stayed within 30 cells
+            "stranded"              a loss: no legal move (empty tank away from a station)
+            "fuel or detour loop"   the last 100 steps stayed within 30 cells (not waiting)
             "other"                 anything else
   cause     deadlock: "rival parked on a stop" (the rival ends on an undelivered stop),
               "slip next to the rival, then blocked" (a slip with the rival within 2 cells in the
@@ -82,8 +83,8 @@ def classify(cfg, run, sim) -> tuple:
     if report.outcome == "loss":
         burnt = lambda entries: sum(max(e["fuel_used"], 0) for e in entries)      # noqa: E731
         slips_first = slip_log and burnt(slip_log) >= burnt(detour_log)
-        return "fuel or detour loop", ("fuel stranding after slip-wasted fuel" if slips_first
-                                       else "fuel stranding after overrides and detours")
+        return "stranded", ("fuel stranding after slip-wasted fuel" if slips_first
+                            else "fuel stranding after overrides and detours")
     if tail and len({e["cell"] for e in tail}) <= 30:
         return "fuel or detour loop", "going back and forth"
     if any(_dead_end(cfg, e["cell"]) for e in slip_log):

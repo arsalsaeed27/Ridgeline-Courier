@@ -1,0 +1,36 @@
+{
+ "stamp": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97",
+ "rule": "one-at-a-time, tie-break mean deliveries, tuning seeds only",
+ "tuning_seeds": "952098431..952098450",
+ "rival": "alphabeta_blocker_patient",
+ "levels_chosen": {
+  "delivered": 1.0,
+  "progress": 1.0,
+  "fuel_safety": 1.0,
+  "interference": 1.0,
+  "race": 2.0,
+  "mobility": 0.5,
+  "delivery_bonus": 1.0,
+  "delay_penalty": 1.0
+ },
+ "baseline": {
+  "delivered": 10.0,
+  "progress": 4.0,
+  "fuel_safety": 3.0,
+  "interference": 2.0,
+  "race": 1.5,
+  "mobility": 0.5,
+  "delivery_bonus": 5.0,
+  "delay_penalty": 0.5
+ },
+ "tuned": {
+  "delivered": 10.0,
+  "progress": 4.0,
+  "fuel_safety": 3.0,
+  "interference": 2.0,
+  "race": 3.0,
+  "mobility": 0.25,
+  "delivery_bonus": 5.0,
+  "delay_penalty": 0.5
+ }
+}

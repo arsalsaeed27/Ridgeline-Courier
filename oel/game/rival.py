@@ -33,18 +33,23 @@ _MEMO = {}                 # position -> move (a standoff repeats the same posit
 _MEMO_LIMIT = 200_000
 
 
-def cached_move(state, depth: int):
+def cached_move(state, depth: int, weights=None, delivery=(5.0, 0.5)):
     """choose_move(state, depth)[0], remembered. The step number only matters near the step limit
-    (elsewhere it shifts every win/loss score equally), so it is left out of the key there."""
+    (elsewhere it shifts every win/loss score equally), so it is left out of the key there.
+    weights: None = default evaluation weights, or a tuple of (name, value) pairs (our tuned agent).
+    The weights and the delivery constants are part of the key: the same position can need a
+    different move under different weights. The rival always uses the defaults."""
     cfg = state.ctx.problem.cfg
+    w = None if weights is None else dict(weights)
+    bonus, penalty = delivery
     if state.step + depth >= cfg.max_steps:
-        return choose_move(state, depth)[0]
+        return choose_move(state, depth, weights=w, delivery_bonus=bonus, delay_penalty=penalty)[0]
     key = (id(state.ctx), state.agent, state.rival, state.delivered_mask, state.fuel, state.target_stop,
-           state.path, state.to_move, depth)
+           state.path, state.to_move, depth, weights, delivery)
     if key not in _MEMO:
         if len(_MEMO) >= _MEMO_LIMIT:
             _MEMO.clear()
-        _MEMO[key] = choose_move(state, depth)[0]
+        _MEMO[key] = choose_move(state, depth, weights=w, delivery_bonus=bonus, delay_penalty=penalty)[0]
     return _MEMO[key]
 
 

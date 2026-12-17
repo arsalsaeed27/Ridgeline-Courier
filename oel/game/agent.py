@@ -43,6 +43,10 @@ class AgentSettings:
     anti_stall: bool = True          # the deadlock rule
     use_game: bool = True            # False = plain replanner (rejoin / wait / full)
     detour_hold: int = 8             # steps a detour is followed without game search
+    # tuned evaluation weights for OUR game search (None = DEFAULT_WEIGHTS), as sorted (name, value)
+    # pairs so the settings stay hashable; and the two delivery constants (bonus, delay penalty)
+    weights: tuple | None = None
+    delivery: tuple = (5.0, 0.5)
 
     @classmethod
     def from_config(cls, cfg, **changes) -> "AgentSettings":
@@ -143,7 +147,8 @@ class Agent:
         if self.s.use_game and self.hold == 0 and self.rival_near():
             t0 = time.perf_counter()
             self._publish(self.i)
-            move = cached_move(from_simulator(self.sim), self.s.depth)
+            move = cached_move(from_simulator(self.sim), self.s.depth,
+                               weights=self.s.weights, delivery=self.s.delivery)
             self._record_replan("game_override", 0, t0)
             return (None if move == WAIT else move), "game"
 

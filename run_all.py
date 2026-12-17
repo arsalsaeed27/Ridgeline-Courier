@@ -11,7 +11,7 @@ from collections import defaultdict
 from oel.config import RESULTS_DIR, parse_cli
 from oel.experiments import (cost_gap, depcache, eval_along_route, framework, fuel_reserve, heuristic_eval,
                             heuristic_scenarios, llm_eval, memory_limit, minimax_nodes, search_small,
-                            slip_analysis, standin_demo, validator_fault_injection, weighted_astar)
+                            slip_analysis, standin_demo, validator_fault_injection, weighted_astar, part_a)
 from oel.stamp import get_logger, stamp
 from oel.world.plots import plot_elevation_map, plot_instance_map
 
@@ -57,6 +57,8 @@ EXPERIMENTS = [
     # (the sweep sets its own slip values, so --slip reuses it)
     _experiment(slip_analysis, PLAN + ("seed", "max_steps", "rejoin_radius", "failed_move_cost") + GAME, GAMES, "4"),
     _experiment(cost_gap, PLAN + SIM + GAME, GAMES, "8"),
+    depcache.Experiment("part_a", part_a.run, MAP, ("oel/world/grid.py", "oel/experiments/part_a.py",
+                                                     "oel/config.py"), None),
 ]
 
 
@@ -103,7 +105,8 @@ def main(argv=None):
         log.info("== %s: %s", exp.name, status[exp.name])
 
     # ------------------------------------------------------------ Part A (Turn 4: M. Rayyan)
-    # TODO: vectorised cost map + loop benchmark table, PEAS / environment tables.
+    # cost-map benchmark (NumPy vs loop, 3 sizes), PEAS, environment classification, agent type
+    # (~5 s; the table of PEAS / environment / agent type is cached like the others)
     # TODO (Turn 3): weight tuning with oel/game/tuning.py, 100-game tournament (Wilson CIs).
 
     # ------------------------------------------------------------ Part D (Turn 1: M. Arsal Saeed)

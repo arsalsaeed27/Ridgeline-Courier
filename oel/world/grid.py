@@ -9,7 +9,17 @@ import numpy as np
 
 from oel.config import TERRAINS
 
-# TODO(Rayyan): loop version + benchmark (Part A), e.g. build_cost_map_loop() and a timing plot.
+def build_cost_map_loop(grid: np.ndarray, terrain_costs: dict) -> np.ndarray:
+    """The SAME cost map as build_cost_map, written the obvious way: a Python loop over every cell.
+    Kept only for the Part A benchmark and as an independent check (tests/test_grid.py): the two
+    must agree exactly. Slow on purpose: it shows what the vectorised version saves."""
+    n_rows, n_cols = grid.shape
+    out = np.empty((n_rows, n_cols), dtype=float)
+    for r in range(n_rows):
+        for c in range(n_cols):
+            code = int(grid[r, c])
+            out[r, c] = np.inf if code == -1 else terrain_costs[TERRAINS[code]]
+    return out
 
 
 def _lookup_map(grid: np.ndarray, value_per_terrain: dict) -> np.ndarray:
