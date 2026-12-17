@@ -1,0 +1,19 @@
+{
+ "files": {
+  "tables/scenarios_comparison_quick.csv": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=30 scenarios, fast variants",
+  "tables/scenarios_comparison_quick.md": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=30 scenarios, fast variants",
+  "figures/scenarios_comparison_quick.png": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=30 scenarios, fast variants",
+  "tables/scenarios_ablation_quick.csv": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=30 scenarios, fast variants",
+  "tables/scenarios_ablation_quick.md": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=30 scenarios, fast variants",
+  "figures/scenarios_ablation_quick.png": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=30 scenarios, fast variants",
+  "tables/scenarios_hardest_quick.csv": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=30 scenarios, fast variants",
+  "tables/scenarios_hardest_quick.md": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=30 scenarios, fast variants",
+  "tables/scenarios_greedy_worst_quick.csv": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=30 scenarios, fast variants",
+  "tables/scenarios_greedy_worst_quick.md": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=30 scenarios, fast variants",
+  "figures/scenarios_hardness_quick.png": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=30 scenarios, fast variants",
+  "figures/scenarios_greedy_worst_quick.png": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=30 scenarios, fast variants",
+  "figures/scenarios_hardest_route_quick.png": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=30 scenarios, fast variants",
+  "tables/scenarios_runs_quick.csv": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=30 scenarios, fast variants",
+  "tables/scenarios_runs_quick.md": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=30 scenarios, fast variants"
+ }
+}

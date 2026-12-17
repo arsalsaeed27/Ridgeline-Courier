@@ -1,0 +1,13 @@
+{
+ "files": {
+  "tables/slip_sweep_quick.csv": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=4",
+  "tables/slip_sweep_quick.md": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=4",
+  "tables/slip_causes_quick.csv": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=4",
+  "tables/slip_causes_quick.md": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=4",
+  "tables/slip_runs_quick.csv": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=4",
+  "tables/slip_runs_quick.md": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=4",
+  "figures/slip_sweep_quick.png": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=4",
+  "figures/slip_replay_1_quick.png": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=4",
+  "figures/slip_replay_2_quick.png": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=4"
+ }
+}

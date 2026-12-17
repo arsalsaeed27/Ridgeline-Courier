@@ -1,0 +1,13 @@
+{
+ "files": {
+  "tables/minimax_nodes_quick.csv": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=10 positions, depths 2-4",
+  "tables/minimax_nodes_quick.md": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=10 positions, depths 2-4",
+  "tables/alphabeta_nodes_quick.csv": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=10 positions, depths 2-4",
+  "tables/alphabeta_nodes_quick.md": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=10 positions, depths 2-4",
+  "tables/alphabeta_by_position_quick.csv": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=10 positions, depths 2-4",
+  "tables/alphabeta_by_position_quick.md": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=10 positions, depths 2-4",
+  "tables/alphabeta_runs_quick.csv": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=10 positions, depths 2-4",
+  "tables/alphabeta_runs_quick.md": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=10 positions, depths 2-4",
+  "figures/alphabeta_nodes_quick.png": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97 | QUICK, n=10 positions, depths 2-4"
+ }
+}

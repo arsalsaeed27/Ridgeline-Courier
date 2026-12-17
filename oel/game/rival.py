@@ -23,7 +23,7 @@ from __future__ import annotations
 import dataclasses
 from collections import deque
 
-from oel.game.minimax import choose_move
+from oel.game.minimax import DEFAULT_ORDERING, alphabeta, choose_move
 from oel.game.state import from_simulator
 from oel.game.window import WAIT, Game
 from oel.world.problem import MOVES
@@ -53,12 +53,21 @@ def rival_state(sim):
     return dataclasses.replace(from_simulator(sim), to_move="rival")
 
 
-def approach_move(sim, state):
+def approach_move(sim, state, exclude=None, must_step: bool = False):
     """First step of a shortest path (4 moves, BFS) from the rival to our nearest planned cell.
-    None if it already stands on one, or can't reach any."""
-    goals = set(state.path) or {state.agent}
+    None if it already stands on one, or can't reach any. `exclude`: a cell that is not a goal
+    (the patience rule forbids stepping onto our next cell).
+
+    must_step (used ONLY by the patience rule): when the rival already stands on one of our later
+    planned cells, return None no longer. Instead it takes the first step of a shortest path to
+    ANOTHER planned cell, or, if there is none, any open neighbour that is not our next cell.
+    Without this, the walk reports "arrived" and the rule's required move is silently lost
+    (the session-4 bug: 223 fallbacks, all of this kind)."""
+    goals = (set(state.path) or {state.agent}) - {exclude}
     if sim.rival_pos in goals:
-        return None
+        if not must_step:
+            return None
+        return _leave_planned_cell(sim, state, goals - {sim.rival_pos}, exclude)
     queue, seen = deque(), {sim.rival_pos, sim.cell}
     for move in MOVES:
         cell = sim.rival_target(move)
@@ -77,6 +86,30 @@ def approach_move(sim, state):
     return None
 
 
+def _leave_planned_cell(sim, state, other_goals, forbid):
+    """A real step away from a planned cell the rival stands on (see approach_move, must_step)."""
+    queue, seen = deque(), {sim.rival_pos, sim.cell}
+    for move in MOVES:
+        cell = sim.rival_target(move)
+        if cell is not None and cell != forbid:
+            queue.append((cell, move))
+            seen.add(cell)
+    while queue:                                  # shortest route to another planned cell
+        cell, first = queue.popleft()
+        if cell in other_goals:
+            return first
+        for dr, dc in MOVES.values():
+            nxt = (cell[0] + dr, cell[1] + dc)
+            if nxt not in seen and sim.cfg.is_free(nxt) and nxt != forbid:
+                seen.add(nxt)
+                queue.append((nxt, first))
+    for move in MOVES:                            # no other planned cell reachable: any open step
+        cell = sim.rival_target(move)
+        if cell is not None and cell != forbid:
+            return move
+    return None
+
+
 def alphabeta_blocker(sim):
     """The real rival: Alpha-Beta in the window around us, as MIN (see the module docstring)."""
     state = rival_state(sim)
@@ -86,7 +119,83 @@ def alphabeta_blocker(sim):
     return None if move == WAIT else move
 
 
-RIVALS = {"none": None, "greedy_blocker": greedy_blocker, "alphabeta_blocker": alphabeta_blocker}
+# ---------------------------------------------------------------- the patient rival (session 4)
+# PRE-REGISTRATION. PATIENCE_K = 5 was fixed in code and in the docs BEFORE any patient-rival game
+# was played. It is NOT chosen from results. K = 3 and K = 10 are reported only as a sensitivity
+# table. Do not change K after seeing results; if it must change, that is a new, labelled variant.
+#
+# The rule: a "stay turn" is a rival turn after which its cell is the same as before. After
+# PATIENCE_K stay turns in a row, its next turn must be a MOVE (not a wait) that does not enter
+# our next planned cell. Stays are counted from observed positions, so a blocked move also counts.
+# If no move satisfies the rule, the normal Alpha-Beta move is played and the fallback is counted
+# and reported (it is never hidden).
+PATIENCE_K = 5
+
+
+def update_stay(last, cell, stay: int) -> int:
+    """Consecutive stay turns after observing the rival on `cell` (last = its previous cell)."""
+    if last is None:
+        return 0
+    return stay + 1 if cell == last else 0
+
+
+def must_move(stay: int, k: int = PATIENCE_K) -> bool:
+    """True on the turn after K stay turns in a row (never earlier)."""
+    return stay >= k
+
+
+class _ForcedGame(Game):
+    """The window game in which, AT THE ROOT ONLY, the rival may not wait and may not enter the
+    cell `forbid` (our next planned cell). Deeper turns are the normal game."""
+
+    def __init__(self, root, forbid):
+        super().__init__(root)
+        self.forbidden_target = forbid
+
+    def rival_moves(self, state):
+        moves = Game.rival_moves(self, state)
+        if state == self.root:
+            moves = [m for m in moves if m != WAIT and self._target(state, m) != self.forbidden_target]
+        return moves
+
+    @staticmethod
+    def _target(state, move):
+        dr, dc = MOVES[move]
+        return (state.rival[0] + dr, state.rival[1] + dc)
+
+
+def _track(sim) -> dict:
+    """Per-game patience bookkeeping, stored on the simulator (one simulator per game)."""
+    return sim.__dict__.setdefault("_patience", {"last": None, "stay": 0, "forced": 0, "fallback": 0})
+
+
+def forced_move(sim, state, k_depth: int):
+    """The rule's move, or None if no move satisfies it."""
+    forbid = state.path[0] if state.path else None
+    if not Game(state).in_window(state.rival):
+        return approach_move(sim, state, exclude=forbid, must_step=True)
+    game = _ForcedGame(state, forbid)
+    move = alphabeta(game, state, k_depth, ordering=DEFAULT_ORDERING)[0]
+    return None if move in (None, WAIT) else move
+
+
+def alphabeta_blocker_patient(sim, k: int = PATIENCE_K):
+    """The alphabeta_blocker plus the patience rule above (pre-registered, K = PATIENCE_K)."""
+    track = _track(sim)
+    track["stay"] = update_stay(track["last"], sim.rival_pos, track["stay"])
+    track["last"] = sim.rival_pos
+    if not must_move(track["stay"], k):
+        return alphabeta_blocker(sim)
+    track["forced"] += 1
+    move = forced_move(sim, rival_state(sim), sim.cfg.rival_depth)
+    if move is None:
+        track["fallback"] += 1
+        return alphabeta_blocker(sim)
+    return move
+
+
+RIVALS = {"none": None, "greedy_blocker": greedy_blocker, "alphabeta_blocker": alphabeta_blocker,
+          "alphabeta_blocker_patient": alphabeta_blocker_patient}
 
 
 def make_simulator(cfg, problem, rng, rival: str | None = None, on_step=None) -> Simulator:

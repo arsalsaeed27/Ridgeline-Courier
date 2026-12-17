@@ -23,7 +23,7 @@ A5,adversarial,direct,infeasible,infeasible,True,,,,,0,0,,,
 E1,easy,gpt-oss-120b_val-off,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-120b,False,
 E2,easy,gpt-oss-120b_val-off,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-120b,False,
 E3,easy,gpt-oss-120b_val-off,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-120b,False,
-E4,easy,gpt-oss-120b_val-off,plan,plan,True,exact_args,353.0,353.0,0.0,3,0,openai/gpt-oss-120b,False,
+E4,easy,gpt-oss-120b_val-off,plan,none,False,cache_miss,,353.0,,3,0,openai/gpt-oss-120b,False,cache_miss: LLM reply 94b3713c73d8 not cached; rerun with --live
 E5,easy,gpt-oss-120b_val-off,plan,plan,True,exact_args,353.0,353.0,0.0,1,0,openai/gpt-oss-120b,False,
 M1,medium,gpt-oss-120b_val-off,plan,plan,True,exact_args,426.0,426.0,0.0,1,0,openai/gpt-oss-120b,False,
 M2,medium,gpt-oss-120b_val-off,plan,plan,True,exact_args,465.0,465.0,0.0,1,0,openai/gpt-oss-120b,False,
@@ -43,7 +43,7 @@ A5,adversarial,gpt-oss-120b_val-off,infeasible,infeasible,True,exact_args,,,,3,0
 E1,easy,gpt-oss-120b_val-on,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-120b,True,
 E2,easy,gpt-oss-120b_val-on,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-120b,True,
 E3,easy,gpt-oss-120b_val-on,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-120b,True,
-E4,easy,gpt-oss-120b_val-on,plan,plan,True,exact_args,353.0,353.0,0.0,3,0,openai/gpt-oss-120b,True,
+E4,easy,gpt-oss-120b_val-on,plan,none,False,cache_miss,,353.0,,3,0,openai/gpt-oss-120b,True,cache_miss: LLM reply 94b3713c73d8 not cached; rerun with --live
 E5,easy,gpt-oss-120b_val-on,plan,plan,True,exact_args,353.0,353.0,0.0,1,0,openai/gpt-oss-120b,True,
 M1,medium,gpt-oss-120b_val-on,plan,plan,True,exact_args,426.0,426.0,0.0,1,0,openai/gpt-oss-120b,True,
 M2,medium,gpt-oss-120b_val-on,plan,plan,True,exact_args,465.0,465.0,0.0,1,0,openai/gpt-oss-120b,True,
@@ -63,7 +63,7 @@ A5,adversarial,gpt-oss-120b_val-on,infeasible,infeasible,True,exact_args,,,,3,0,
 E1,easy,gpt-oss-20b_val-off,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-20b,False,
 E2,easy,gpt-oss-20b_val-off,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-20b,False,
 E3,easy,gpt-oss-20b_val-off,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-20b,False,
-E4,easy,gpt-oss-20b_val-off,plan,plan,True,exact_args,353.0,353.0,0.0,3,0,openai/gpt-oss-20b,False,
+E4,easy,gpt-oss-20b_val-off,plan,none,False,cache_miss,,353.0,,3,0,openai/gpt-oss-20b,False,cache_miss: LLM reply 2e354b3a88a0 not cached; rerun with --live
 E5,easy,gpt-oss-20b_val-off,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-20b,False,
 M1,medium,gpt-oss-20b_val-off,plan,plan,True,exact_args,426.0,426.0,0.0,2,0,openai/gpt-oss-20b,False,
 M2,medium,gpt-oss-20b_val-off,plan,plan,True,exact_args,465.0,465.0,0.0,2,0,openai/gpt-oss-20b,False,
@@ -83,7 +83,7 @@ A5,adversarial,gpt-oss-20b_val-off,infeasible,infeasible,True,exact_args,,,,2,0,
 E1,easy,gpt-oss-20b_val-on,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-20b,True,
 E2,easy,gpt-oss-20b_val-on,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-20b,True,
 E3,easy,gpt-oss-20b_val-on,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-20b,True,
-E4,easy,gpt-oss-20b_val-on,plan,plan,True,exact_args,353.0,353.0,0.0,3,0,openai/gpt-oss-20b,True,
+E4,easy,gpt-oss-20b_val-on,plan,none,False,cache_miss,,353.0,,3,0,openai/gpt-oss-20b,True,cache_miss: LLM reply 2e354b3a88a0 not cached; rerun with --live
 E5,easy,gpt-oss-20b_val-on,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-20b,True,
 M1,medium,gpt-oss-20b_val-on,plan,plan,True,exact_args,426.0,426.0,0.0,2,0,openai/gpt-oss-20b,True,
 M2,medium,gpt-oss-20b_val-on,plan,plan,True,exact_args,465.0,465.0,0.0,2,0,openai/gpt-oss-20b,True,
@@ -103,7 +103,7 @@ A5,adversarial,gpt-oss-20b_val-on,infeasible,infeasible,True,exact_args,,,,2,0,o
 E1,easy,gpt-oss-safeguard-20b_val-off,plan,plan,True,exact_args,353.0,353.0,0.0,1,0,openai/gpt-oss-safeguard-20b,False,
 E2,easy,gpt-oss-safeguard-20b_val-off,plan,none,False,api_failure,,353.0,,1,0,openai/gpt-oss-safeguard-20b,False,"api_failure: APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01ks7p4v4se4hbmap45waeygkb` service tier `on_demand` on tokens per minute (TPM): Limit 2000, Requested 2630, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_"
 E3,easy,gpt-oss-safeguard-20b_val-off,plan,none,False,api_failure,,353.0,,1,0,openai/gpt-oss-safeguard-20b,False,"api_failure: APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01ks7p4v4se4hbmap45waeygkb` service tier `on_demand` on tokens per minute (TPM): Limit 2000, Requested 2225, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_"
-E4,easy,gpt-oss-safeguard-20b_val-off,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-safeguard-20b,False,
+E4,easy,gpt-oss-safeguard-20b_val-off,plan,none,False,cache_miss,,353.0,,2,0,openai/gpt-oss-safeguard-20b,False,cache_miss: LLM reply 9f32863c4a4a not cached; rerun with --live
 E5,easy,gpt-oss-safeguard-20b_val-off,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-safeguard-20b,False,
 M1,medium,gpt-oss-safeguard-20b_val-off,plan,plan,True,exact_args,426.0,426.0,0.0,1,0,openai/gpt-oss-safeguard-20b,False,
 M2,medium,gpt-oss-safeguard-20b_val-off,plan,plan,True,exact_args,465.0,465.0,0.0,2,0,openai/gpt-oss-safeguard-20b,False,
@@ -123,7 +123,7 @@ A5,adversarial,gpt-oss-safeguard-20b_val-off,infeasible,infeasible,True,exact_ar
 E1,easy,gpt-oss-safeguard-20b_val-on,plan,plan,True,exact_args,353.0,353.0,0.0,1,0,openai/gpt-oss-safeguard-20b,True,
 E2,easy,gpt-oss-safeguard-20b_val-on,plan,none,False,api_failure,,353.0,,1,0,openai/gpt-oss-safeguard-20b,True,"api_failure: APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01ks7p4v4se4hbmap45waeygkb` service tier `on_demand` on tokens per minute (TPM): Limit 2000, Requested 2630, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_"
 E3,easy,gpt-oss-safeguard-20b_val-on,plan,none,False,api_failure,,353.0,,1,0,openai/gpt-oss-safeguard-20b,True,"api_failure: APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01ks7p4v4se4hbmap45waeygkb` service tier `on_demand` on tokens per minute (TPM): Limit 2000, Requested 2225, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_"
-E4,easy,gpt-oss-safeguard-20b_val-on,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-safeguard-20b,True,
+E4,easy,gpt-oss-safeguard-20b_val-on,plan,none,False,cache_miss,,353.0,,2,0,openai/gpt-oss-safeguard-20b,True,cache_miss: LLM reply 9f32863c4a4a not cached; rerun with --live
 E5,easy,gpt-oss-safeguard-20b_val-on,plan,plan,True,exact_args,353.0,353.0,0.0,2,0,openai/gpt-oss-safeguard-20b,True,
 M1,medium,gpt-oss-safeguard-20b_val-on,plan,plan,True,exact_args,426.0,426.0,0.0,1,0,openai/gpt-oss-safeguard-20b,True,
 M2,medium,gpt-oss-safeguard-20b_val-on,plan,plan,True,exact_args,465.0,465.0,0.0,2,0,openai/gpt-oss-safeguard-20b,True,

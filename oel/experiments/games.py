@@ -109,6 +109,8 @@ def game_row(cfg, seed: int, rival: str, settings: AgentSettings) -> dict:
             "game_overrides": kinds.count("game_override"), "detours": kinds.count("detour"),
             "recharges": sum(1 for e in log if e["cell"] != e["from"] and e["cell"] in refuel),
             "deliveries": bin(sim.state[2]).count("1"),
+            "patience_forced": sim.__dict__.get("_patience", {}).get("forced", 0),
+            "patience_fallbacks": sim.__dict__.get("_patience", {}).get("fallback", 0),
             "first_delivery_cost": None if first is None else sum(e["cost"] for e in log[:first + 1]),
             "category": category, "cause": cause, "runtime_s": round(time.perf_counter() - t0, 3)}
 

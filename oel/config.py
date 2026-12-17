@@ -200,7 +200,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--stop", action="append", default=[], metavar="IDX=R,C",
                    help="move delivery stop IDX to cell (R,C); repeatable")
     p.add_argument("--rival-depth", type=int, help="rival search depth (>= 1)")
-    p.add_argument("--rival", choices=["none", "greedy_blocker", "alphabeta_blocker"],
+    p.add_argument("--rival", choices=["none", "greedy_blocker", "alphabeta_blocker", "alphabeta_blocker_patient"],
                    help="rival policy in the simulator")
     p.add_argument("--agent-depth", type=int, help="our game-search depth near the rival (>= 1)")
     p.add_argument("--fuel-capacity", type=int, help="fuel tank size (>= 1)")

@@ -222,30 +222,24 @@
     "seed": 7,
     "outcome": "loss",
     "end_reason": "stranded: no plan can finish from here",
-    "real_cost": 621.0,
+    "real_cost": 425.0,
     "planned_cost": 353.0,
     "extra_cost": "n/a (stranded)",
-    "steps": 236,
-    "slips": 59,
-    "failed_moves": 13,
+    "steps": 179,
+    "slips": 83,
+    "failed_moves": 39,
     "waits": 0,
-    "replans": 58,
-    "full_replans": 8
+    "replans": 82,
+    "full_replans": 4
    }
-  },
-  {
-   "thought": "We need to answer: \"Find a delivery route for all stops, then simulate it with seed 7. Did the robot win?\" We have plan_id and simulation outcome. The outcome is \"loss\". So answer: The robot did not win. Provide brief answer and final line with RESULT: plan_id=... or infeasible or invalid. Since we have plan_id, we output plan_id. The final line: RESULT: plan_id=cd656f4d09a7.",
-   "action": null,
-   "observation": null,
-   "answer": "The robot did not win \u2013 it got stranded during the simulation.  \nRESULT: plan_id=cd656f4d09a7"
   }
  ],
- "final_text": "The robot did not win \u2013 it got stranded during the simulation.  \nRESULT: plan_id=cd656f4d09a7",
- "error": null,
+ "final_text": "",
+ "error": "cache_miss: LLM reply 2e354b3a88a0 not cached; rerun with --live",
  "tool_calls": 3,
  "result": {
-  "kind": "plan",
-  "plan_id": "cd656f4d09a7"
+  "kind": "none",
+  "plan_id": null
  },
  "plan_calls": [
   {
