@@ -47,7 +47,7 @@ Code: `oel/game/evaluation.py` (features, weights) and `oel/game/state.py` (the 
   - a rival 3 cells ahead on our path is a problem.
 
   Measuring closeness to the *path* captures exactly the blocker's threat.
-- **Why the path, specifically on our map:** corridors between walls (28.5% of cells are blocked) and tunnel entrances are chokepoints. A blocker sitting on one forces a long detour, and the A\* path tells us exactly which chokepoints we're about to use.
+- **Why the path, specifically on our map:** corridors between walls (30.1% of cells are blocked; the instance's obstacle density parameter is 0.285) and tunnel entrances are chokepoints. A blocker sitting on one forces a long detour, and the A\* path tells us exactly which chokepoints we're about to use.
 
 ### 4. Race: who reaches our next stop first
 - **What it measures:** (the rival's moves to the stop our plan delivers next − our moves), counted in **moves**, not cost.

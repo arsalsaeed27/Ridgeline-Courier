@@ -509,7 +509,7 @@ Sessions 1-2 were built by M. Arsal Saeed on my behalf (see their entries above)
 - **Patient rival (session 4):** K = 5 fixed before any result. Stop-check run 1 (walk bug present): 0/30 wins, 223 fallbacks. Run 2 (walk fixed, same seeds): 0/30 wins, 0 fallbacks. Stop applied; the rule and K were not changed. Diagnosis: all 223 run-1 fallbacks came from one walk bug.
 - **Tournament (patient rival, 100 games per agent, slip 0.25):** 0/100 wins for all three agents; no agent wins against the patient blocker. Tuned weights were chosen by a pre-written rule on 20 games with zero wins in every setting (not optimised). (c) against (b) is suggestive, not significant.
 - **Part A:** cost-map benchmark (NumPy vs loop at 3 sizes), PEAS, environment and agent-type tables. The loop version added to `oel/world/grid.py`, see below.
-- **Ethics section** (`report/sections/ethics.md`), **key-numbers check** (`oel/experiments/key_numbers.py`, 47 strict numbers), **loose coverage check** (`oel/experiments/quote_check.py`, coverage only, see `report/sections/methods_verification.md`).
+- **Ethics section** (`report/sections/ethics.md`), **key-numbers check** (`oel/experiments/key_numbers.py`, 50 strict numbers), **loose coverage check** (`oel/experiments/quote_check.py`, coverage only, see `report/sections/methods_verification.md`).
 
 ### Not yet done
 - **The tournament and the tuning sensitivity are NOT wired into `run_all.py`** (only a TODO comment). Quick-mode timings therefore exclude them.

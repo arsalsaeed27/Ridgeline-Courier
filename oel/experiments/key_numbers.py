@@ -189,7 +189,8 @@ SECTION_FILE = {"tournament": "part_c_tournament.md", "part_a": "part_a.md", "pa
                 "part_b_heuristic": "part_b_heuristic.md", "part_c_slip": "part_c_slip.md",
                 "part_c_minimax": "part_c_minimax.md", "part_c_alphabeta": "part_c_alphabeta.md",
                 "part_d": "part_d.md", "ethics": "ethics.md", "part_b_weighted": "part_b_weighted.md",
-                "part_b_failures": "part_b_failures.md"}
+                "part_b_failures": "part_b_failures.md", "part_b_memory": "part_b_memory.md",
+                "part_b_heuristic": "part_b_heuristic.md", "part_c_evaluation": "part_c_evaluation.md"}
 
 
 def _weighted_claims() -> list:
@@ -239,8 +240,56 @@ def _scenario_ratio_claims() -> list:
     return out
 
 
+def _pct_of(cell: str) -> int:
+    return round(float(cell.split(" [")[0]))
+
+
+def _memory_claims() -> list:
+    m = pd.read_csv(TABLES / "memory_limit.csv", comment="#")
+    med = m[m["set"].str.startswith("medium")].set_index("algorithm")
+    solved = {k: _pct_of(med.loc[k, "solved % [95% CI]"]) for k in med.index}
+    # the report compares STORED STATES (peak memory), not nodes expanded
+    nodes = {k: int(round(float(str(med.loc[k, "peak stored states"]).split(" [")[0].replace(",", "")))) for k in med.index}
+    q1 = f"A\\* solves {solved['A* (cap 25)']}% with 25 states, {solved['A* (cap 100)']}% with 100, {solved['A* (cap 1,000)']}% with 1,000"
+    q2 = f"({nodes['UCS (no cap)']:,} vs {nodes['A* (no cap)']} on medium)"
+    q3 = f"solves {solved['UCS (cap 1,000)']}% of the medium instances and A\\* {solved['A* (cap 1,000)']}%"
+    q4 = f"solves {solved['IDA*']}% instead of {solved['IDS']}%"
+    return [("part_b_memory", "A* solved at caps 25/100/1,000", "memory_limit", q1, q1),
+            ("part_b_memory", "UCS vs A* nodes on medium", "memory_limit", q2, q2),
+            ("part_b_memory", "UCS and A* solved at cap 1,000", "memory_limit", q3, q3),
+            ("part_b_memory", "IDA* vs IDS solved", "memory_limit", q4, q4)]
+
+
+def _heuristic_start_claims() -> list:
+    a = pd.read_csv(TABLES / "heuristic_ablation.csv", comment="#")
+    h = int(round(float(a[a.variant == "h_ours (full)"].h_at_start.iloc[0])))
+    c = pd.read_csv(TABLES / "heuristic_comparison.csv", comment="#")
+    opt = int(c[(c.reserve == 0) & (c.planner == "UCS")].cost.iloc[0])
+    tight = round(100 * h / opt)
+    q1 = f"h_ours = {h}"
+    q2 = f"({tight}% tight)"
+    q3 = f"against a true optimal cost of {opt}"
+    return [("part_b_heuristic", "h_ours at the start", "heuristic_ablation", q1, q1),
+            ("part_b_heuristic", "tightness", "heuristic_comparison", q2, q2),
+            ("part_b_heuristic", "optimal cost", "heuristic_comparison", q3, q3)]
+
+
+def _evaluation_claims() -> list:
+    from oel.game.evaluation import WIN_VALUE
+    w = int(WIN_VALUE)
+    q = f"+{w} / −{w} / 0"
+    from oel.config import load_config
+    cfg = load_config()
+    blocked = f"({100 * float((cfg.grid == -1).mean()):.1f}% of cells are blocked;"
+    inst = json.loads((ROOT / "data" / "instance_38bfda97.json").read_text(encoding="utf-8"))
+    density = f"obstacle density parameter is {float(inst['obstacle_density']):g})"
+    return [("part_c_evaluation", "win, loss and draw values", "oel/game/evaluation.py (WIN_VALUE)", q, q),
+            ("part_c_evaluation", "realised blocked share", "data/grid (instance 38bfda97)", blocked, blocked),
+            ("part_c_evaluation", "obstacle density parameter", "data/instance_38bfda97.json", density, density)]
+
+
 def claims() -> list:
-    return (_minimax_fix_claims() + _scenario_ratio_claims() + _tournament_claims() + _tuned_claims() + _part_a_claims() + _search_claims() + _heuristic_claims()
+    return (_memory_claims() + _heuristic_start_claims() + _evaluation_claims() + _minimax_fix_claims() + _scenario_ratio_claims() + _tournament_claims() + _tuned_claims() + _part_a_claims() + _search_claims() + _heuristic_claims()
             + _cost_gap_claims() + _slip_claims() + _minimax_claims() + _alphabeta_claims() + _part_d_claims()
             + _ethics_claims() + _weighted_claims() + _scenario_claims())
 

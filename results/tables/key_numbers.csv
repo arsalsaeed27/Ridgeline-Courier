@@ -1,5 +1,15 @@
 # Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97
 section,claim,source,recomputed,quoted_in_section
+part_b_memory,"A* solved at caps 25/100/1,000",memory_limit,"A\* solves 10% with 25 states, 47% with 100, 80% with 1,000",True
+part_b_memory,UCS vs A* nodes on medium,memory_limit,"(3,999 vs 550 on medium)",True
+part_b_memory,"UCS and A* solved at cap 1,000",memory_limit,solves 17% of the medium instances and A\* 80%,True
+part_b_memory,IDA* vs IDS solved,memory_limit,solves 80% instead of 27%,True
+part_b_heuristic,h_ours at the start,heuristic_ablation,h_ours = 277,True
+part_b_heuristic,tightness,heuristic_comparison,(84% tight),True
+part_b_heuristic,optimal cost,heuristic_comparison,against a true optimal cost of 329,True
+part_c_evaluation,"win, loss and draw values",oel/game/evaluation.py (WIN_VALUE),+1000 / −1000 / 0,True
+part_c_evaluation,realised blocked share,data/grid (instance 38bfda97),(30.1% of cells are blocked;,True
+part_c_evaluation,obstacle density parameter,data/instance_38bfda97.json,obstacle density parameter is 0.285),True
 part_c_minimax,E value without the fix,minimax_handmade,"(E, 1.63)",True
 part_c_minimax,S value without the fix,minimax_handmade,"(S, 1.39)",True
 part_b_failures,"median reopenings, reserve 0",scenarios_runs,"1,886.5",True

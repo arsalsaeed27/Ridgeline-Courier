@@ -12,4 +12,4 @@ _Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) |
 
 **Honest reporting.** No tested agent wins against the patient blocker (0 of 100 games per agent). The patience rule, its threshold and the tuning seeds were fixed before the runs they govern, and the stop rule was applied when it failed. A tuned setting is described as chosen by a pre-written rule, not as the best possible.
 
-**Open points for the group.** How to disclose AI assistance (our CLAUDE.md forbids AI attribution in documents), and the environmental cost of the experiments, which is small but not zero.
+**Environmental cost.** The experiments take minutes of laptop time per run. The cost is small, but it is not zero, and we have not measured its energy use.
