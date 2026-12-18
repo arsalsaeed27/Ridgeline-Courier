@@ -1,0 +1,152 @@
+# Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97
+reserve,seed,outcome,end_reason,cost,planned_cost,steps,slips,failed_moves,waits,triggers,rejoin,full_replans,game_overrides,detours,recharges,deliveries,patience_forced,patience_fallbacks,first_delivery_cost,category,cause,runtime_s,replans
+0,952097431,draw,step limit reached,698.0,329.0,600,15,3,544,15,11,2,545,2,3,1,0,0,32.0,deadlock (waiting),rival blocks the route,5.314,15
+0,952097432,draw,step limit reached,692.0,329.0,600,10,6,534,10,14,1,538,5,2,1,0,0,110.0,deadlock (waiting),"slip next to the rival, then blocked",2.856,20
+0,952097433,loss,stranded: no plan can finish from here,441.0,329.0,184,35,11,28,35,22,1,36,8,7,2,0,0,42.0,stranded,fuel stranding after overrides and detours,4.272,31
+0,952097434,draw,step limit reached,750.0,329.0,600,20,5,496,20,16,2,485,12,3,2,0,0,18.0,deadlock (waiting),rival blocks the route,4.046,30
+0,952097435,draw,step limit reached,718.0,329.0,600,21,8,514,21,18,3,518,2,1,2,0,0,14.0,deadlock (waiting),rival blocks the route,1.569,23
+0,952097436,draw,step limit reached,852.0,329.0,600,37,17,459,37,27,1,476,9,11,1,0,0,42.0,deadlock (waiting),"slip next to the rival, then blocked",5.34,37
+0,952097437,loss,stranded: no plan can finish from here,495.0,329.0,214,34,10,44,34,24,2,58,14,5,1,0,0,37.0,stranded,fuel stranding after overrides and detours,5.456,40
+0,952097438,loss,stranded: no plan can finish from here,425.0,329.0,157,25,15,36,25,21,0,54,11,1,1,0,0,14.0,stranded,fuel stranding after overrides and detours,5.264,32
+0,952097439,draw,step limit reached,816.0,329.0,600,37,13,483,37,29,0,491,9,4,1,0,0,18.0,deadlock (waiting),"slip next to the rival, then blocked",4.439,38
+0,952097440,draw,step limit reached,752.0,329.0,600,27,19,474,27,19,0,467,14,7,2,0,0,19.0,deadlock (waiting),"slip next to the rival, then blocked",3.722,33
+0,952097441,loss,stranded: no plan can finish from here,749.0,329.0,598,12,6,542,12,1,0,530,8,0,1,0,0,267.0,deadlock (waiting),"slip next to the rival, then blocked",9.74,9
+0,952097442,loss,stranded: no plan can finish from here,339.0,329.0,158,35,12,29,35,20,3,22,9,4,2,0,0,19.0,stranded,fuel stranding after overrides and detours,4.224,32
+0,952097443,loss,stranded: no plan can finish from here,197.0,329.0,85,14,1,8,14,15,2,15,2,1,2,0,0,14.0,stranded,fuel stranding after slip-wasted fuel,1.301,19
+0,952097444,loss,stranded: no plan can finish from here,211.0,329.0,82,24,6,0,24,14,3,0,0,2,2,0,0,26.0,stranded,fuel stranding after slip-wasted fuel,2.421,17
+0,952097445,draw,step limit reached,842.0,329.0,600,30,10,446,30,28,0,443,15,5,1,0,0,18.0,deadlock (waiting),rival blocks the route,5.555,43
+0,952097446,loss,stranded: no plan can finish from here,725.0,329.0,599,14,6,511,14,20,0,515,7,2,2,0,0,16.0,deadlock (waiting),"slip next to the rival, then blocked",3.545,27
+0,952097447,draw,step limit reached,650.0,329.0,600,5,1,561,5,1,1,562,2,1,1,0,0,14.0,deadlock (waiting),"slip next to the rival, then blocked",0.915,4
+0,952097448,draw,step limit reached,704.0,329.0,600,23,9,519,23,12,3,541,3,2,1,0,0,26.0,deadlock (waiting),"slip next to the rival, then blocked",2.068,18
+0,952097449,draw,step limit reached,730.0,329.0,600,25,8,519,25,15,3,515,5,1,1,0,0,64.0,deadlock (waiting),rival blocks the route,2.42,23
+0,952097450,loss,stranded: no plan can finish from here,160.0,329.0,65,14,6,9,14,7,0,7,3,0,1,0,0,28.0,stranded,fuel stranding after overrides and detours,1.003,10
+0,952097451,draw,step limit reached,776.0,329.0,600,34,15,482,34,21,1,490,8,5,1,0,0,30.0,deadlock (waiting),"slip next to the rival, then blocked",5.858,30
+0,952097452,draw,step limit reached,682.0,329.0,600,19,8,528,19,9,2,523,2,1,2,0,0,23.0,deadlock (waiting),rival blocks the route,0.838,13
+0,952097453,draw,step limit reached,698.0,329.0,600,12,3,534,12,7,2,527,2,1,2,0,0,22.0,deadlock (waiting),rival blocks the route,0.902,11
+0,952097454,loss,stranded: no plan can finish from here,756.0,329.0,598,16,4,524,16,10,1,531,7,2,1,0,0,14.0,deadlock (waiting),rival blocks the route,3.564,18
+0,952097455,draw,step limit reached,912.0,329.0,600,40,19,411,40,37,0,423,17,4,2,0,0,19.0,deadlock (waiting),"slip next to the rival, then blocked",8.611,54
+0,952097456,draw,step limit reached,854.0,329.0,600,26,18,467,26,31,1,474,11,3,1,0,0,14.0,deadlock (waiting),rival blocks the route,5.632,43
+0,952097457,draw,step limit reached,660.0,329.0,600,12,6,548,12,4,0,554,2,2,1,0,0,18.0,deadlock (waiting),rival blocks the route,1.05,6
+0,952097458,draw,step limit reached,668.0,329.0,600,12,4,550,12,6,1,549,1,1,1,0,0,26.0,deadlock (waiting),"slip next to the rival, then blocked",3.082,8
+0,952097459,draw,step limit reached,704.0,329.0,600,17,8,535,17,10,2,530,4,3,1,0,0,28.0,deadlock (waiting),"slip next to the rival, then blocked",2.753,16
+0,952097460,loss,stranded: no plan can finish from here,237.0,329.0,95,17,6,6,17,12,1,7,2,2,2,0,0,18.0,stranded,fuel stranding after slip-wasted fuel,1.0,15
+5,952097431,draw,step limit reached,688.0,329.0,600,15,3,544,15,12,1,545,2,3,1,0,0,32.0,deadlock (waiting),rival blocks the route,8.813,15
+5,952097432,loss,stranded: no plan can finish from here,707.0,329.0,599,12,3,525,12,11,1,527,3,2,2,0,0,100.0,deadlock (waiting),"slip next to the rival, then blocked",2.148,15
+5,952097433,draw,step limit reached,814.0,329.0,600,28,12,476,28,25,1,479,11,6,1,0,0,42.0,deadlock (waiting),rival blocks the route,4.304,37
+5,952097434,draw,step limit reached,756.0,329.0,600,19,7,501,19,18,1,487,10,3,1,0,0,18.0,deadlock (waiting),rival blocks the route,7.19,29
+5,952097435,loss,stranded: no plan can finish from here,885.0,329.0,597,38,15,444,38,19,0,463,8,8,2,0,0,14.0,deadlock (waiting),"slip next to the rival, then blocked",4.136,27
+5,952097436,draw,step limit reached,876.0,329.0,600,48,21,423,48,28,1,440,10,16,1,0,0,42.0,deadlock (waiting),rival blocks the route,4.06,39
+5,952097437,draw,step limit reached,1422.0,329.0,600,117,50,122,117,73,5,189,38,20,1,0,0,37.0,other,step limit,12.696,116
+5,952097438,loss,stranded: no plan can finish from here,425.0,329.0,157,25,15,36,25,21,0,54,11,1,1,0,0,14.0,stranded,fuel stranding after overrides and detours,4.829,32
+5,952097439,loss,stranded: no plan can finish from here,342.0,329.0,148,39,8,26,39,28,1,45,8,4,1,0,0,18.0,stranded,fuel stranding after overrides and detours,3.364,37
+5,952097440,draw,step limit reached,804.0,329.0,600,25,14,482,25,23,2,480,11,7,1,0,0,19.0,deadlock (waiting),rival blocks the route,5.087,36
+5,952097441,loss,stranded: no plan can finish from here,749.0,329.0,598,12,6,542,12,1,0,530,8,0,1,0,0,267.0,deadlock (waiting),"slip next to the rival, then blocked",14.326,9
+5,952097442,draw,step limit reached,712.0,329.0,600,25,9,504,25,19,1,501,8,2,2,0,0,19.0,deadlock (waiting),rival blocks the route,3.119,28
+5,952097443,draw,step limit reached,728.0,329.0,600,14,1,517,14,16,3,520,2,3,2,0,0,14.0,deadlock (waiting),rival blocks the route,1.343,21
+5,952097444,draw,step limit reached,820.0,329.0,600,30,9,484,30,29,2,493,6,4,1,0,0,26.0,deadlock (waiting),rival blocks the route,2.789,37
+5,952097445,draw,step limit reached,750.0,329.0,600,15,6,516,15,7,2,510,8,2,2,0,0,18.0,deadlock (waiting),rival blocks the route,2.988,17
+5,952097446,draw,step limit reached,740.0,329.0,600,10,4,536,10,10,1,542,3,3,1,0,0,16.0,deadlock (waiting),rival blocks the route,7.77,14
+5,952097447,draw,step limit reached,650.0,329.0,600,5,1,561,5,2,0,562,2,1,1,0,0,14.0,deadlock (waiting),"slip next to the rival, then blocked",0.848,4
+5,952097448,draw,step limit reached,704.0,329.0,600,23,9,519,23,15,0,541,3,2,1,0,0,26.0,deadlock (waiting),"slip next to the rival, then blocked",1.982,18
+5,952097449,draw,step limit reached,752.0,329.0,600,28,9,500,28,22,3,495,8,1,1,0,0,64.0,deadlock (waiting),rival blocks the route,7.025,33
+5,952097450,draw,step limit reached,792.0,329.0,600,28,13,484,28,11,2,482,5,2,1,0,0,28.0,deadlock (waiting),rival blocks the route,2.376,18
+5,952097451,draw,step limit reached,806.0,329.0,600,30,13,493,30,20,0,488,8,3,1,0,0,30.0,deadlock (waiting),"slip next to the rival, then blocked",6.016,28
+5,952097452,draw,step limit reached,682.0,329.0,600,19,8,528,19,9,2,523,2,1,2,0,0,23.0,deadlock (waiting),rival blocks the route,1.034,13
+5,952097453,draw,step limit reached,700.0,329.0,600,12,2,531,12,9,1,524,2,2,2,0,0,22.0,deadlock (waiting),rival blocks the route,1.042,12
+5,952097454,draw,step limit reached,1094.0,329.0,600,62,32,318,62,72,2,324,25,7,1,0,0,14.0,deadlock (waiting),"slip next to the rival, then blocked",8.169,99
+5,952097455,draw,step limit reached,722.0,329.0,600,16,11,532,16,14,0,536,4,2,1,0,0,19.0,deadlock (waiting),rival blocks the route,3.076,18
+5,952097456,draw,step limit reached,692.0,329.0,600,15,9,520,15,15,2,523,4,1,2,0,0,14.0,deadlock (waiting),rival blocks the route,3.009,21
+5,952097457,loss,stranded: no plan can finish from here,305.0,329.0,126,30,8,16,30,12,5,32,5,3,1,0,0,18.0,stranded,fuel stranding after overrides and detours,3.415,22
+5,952097458,draw,step limit reached,668.0,329.0,600,12,4,550,12,6,1,549,1,1,1,0,0,26.0,deadlock (waiting),"slip next to the rival, then blocked",4.313,8
+5,952097459,loss,stranded: no plan can finish from here,990.0,329.0,599,64,21,360,64,46,5,372,13,11,1,0,0,28.0,deadlock (waiting),"slip next to the rival, then blocked",11.173,64
+5,952097460,loss,stranded: no plan can finish from here,249.0,329.0,95,17,6,6,17,12,1,7,2,2,2,0,0,18.0,stranded,fuel stranding after slip-wasted fuel,1.036,15
+10,952097431,draw,step limit reached,698.0,353.0,600,15,3,544,15,13,0,545,2,3,1,0,0,32.0,deadlock (waiting),rival blocks the route,9.366,15
+10,952097432,draw,step limit reached,987.0,353.0,600,57,25,372,57,36,4,345,22,5,2,0,0,100.0,deadlock (waiting),"slip next to the rival, then blocked",6.333,62
+10,952097433,draw,step limit reached,818.0,353.0,600,28,12,476,28,27,1,477,11,7,1,0,0,42.0,deadlock (waiting),rival blocks the route,4.635,39
+10,952097434,draw,step limit reached,688.0,353.0,600,12,3,535,12,14,1,528,4,2,1,0,0,18.0,deadlock (waiting),rival blocks the route,6.864,19
+10,952097435,draw,step limit reached,702.0,353.0,600,20,4,525,20,15,1,525,2,1,2,0,0,14.0,deadlock (waiting),"slip next to the rival, then blocked",1.427,18
+10,952097436,draw,step limit reached,816.0,353.0,600,39,14,455,39,29,0,461,10,12,1,0,0,42.0,deadlock (waiting),"slip next to the rival, then blocked",12.002,39
+10,952097437,draw,step limit reached,844.0,353.0,600,19,9,490,19,24,1,504,10,2,1,0,0,37.0,deadlock (waiting),"slip next to the rival, then blocked",4.226,35
+10,952097438,draw,step limit reached,702.0,353.0,600,7,2,548,7,8,0,546,6,0,1,0,0,14.0,deadlock (waiting),"slip next to the rival, then blocked",1.562,14
+10,952097439,draw,step limit reached,806.0,353.0,600,43,14,452,43,43,1,470,9,4,1,0,0,18.0,deadlock (waiting),rival blocks the route,7.497,53
+10,952097440,loss,stranded: no plan can finish from here,751.0,353.0,599,28,19,467,28,31,1,469,12,7,2,0,0,19.0,deadlock (waiting),"slip next to the rival, then blocked",3.561,44
+10,952097441,loss,stranded: no plan can finish from here,749.0,353.0,598,12,6,542,12,1,0,530,8,0,1,0,0,267.0,deadlock (waiting),"slip next to the rival, then blocked",13.229,9
+10,952097442,draw,step limit reached,850.0,353.0,600,29,13,490,29,23,0,491,9,4,1,0,0,19.0,deadlock (waiting),"slip next to the rival, then blocked",3.975,32
+10,952097443,loss,stranded: no plan can finish from here,713.0,353.0,599,14,2,520,14,16,2,519,3,1,2,0,0,14.0,deadlock (waiting),"slip next to the rival, then blocked",1.794,21
+10,952097444,draw,step limit reached,1236.0,353.0,600,91,27,239,91,65,2,282,27,11,1,0,0,26.0,deadlock (waiting),"slip next to the rival, then blocked",13.491,94
+10,952097445,draw,step limit reached,716.0,353.0,600,12,4,526,12,7,0,529,6,1,1,0,0,18.0,deadlock (waiting),"slip next to the rival, then blocked",3.856,13
+10,952097446,draw,step limit reached,714.0,353.0,600,13,6,513,13,27,1,504,7,1,2,0,0,16.0,deadlock (waiting),"slip next to the rival, then blocked",2.413,35
+10,952097447,draw,step limit reached,650.0,353.0,600,5,1,561,5,2,0,562,2,1,1,0,0,14.0,deadlock (waiting),"slip next to the rival, then blocked",0.95,4
+10,952097448,draw,step limit reached,704.0,353.0,600,23,9,519,23,15,0,541,3,2,1,0,0,26.0,deadlock (waiting),"slip next to the rival, then blocked",2.334,18
+10,952097449,draw,step limit reached,716.0,353.0,600,25,7,519,25,18,3,517,4,1,1,0,0,64.0,deadlock (waiting),rival blocks the route,6.593,25
+10,952097450,draw,step limit reached,705.0,353.0,600,18,11,529,18,5,1,527,3,2,1,0,0,28.0,deadlock (waiting),"slip next to the rival, then blocked",1.583,9
+10,952097451,draw,step limit reached,730.0,353.0,600,26,6,513,26,20,2,511,5,1,1,0,0,30.0,deadlock (waiting),rival blocks the route,4.164,27
+10,952097452,draw,step limit reached,682.0,353.0,600,19,8,528,19,11,0,523,2,1,2,0,0,23.0,deadlock (waiting),rival blocks the route,0.723,13
+10,952097453,draw,step limit reached,698.0,353.0,600,12,3,534,12,9,0,527,2,1,2,0,0,22.0,deadlock (waiting),rival blocks the route,0.821,11
+10,952097454,draw,step limit reached,990.0,353.0,600,54,15,360,54,27,3,401,16,9,2,0,0,14.0,deadlock (waiting),rival blocks the route,16.135,46
+10,952097455,draw,step limit reached,766.0,353.0,600,23,9,496,23,14,1,506,6,4,1,0,0,19.0,deadlock (waiting),"slip next to the rival, then blocked",6.376,21
+10,952097456,draw,step limit reached,686.0,353.0,600,11,3,536,11,4,0,540,4,1,2,0,0,14.0,deadlock (waiting),rival blocks the route,10.012,8
+10,952097457,draw,step limit reached,662.0,353.0,600,12,7,547,12,4,0,557,2,2,1,0,0,18.0,deadlock (waiting),rival blocks the route,1.328,6
+10,952097458,draw,step limit reached,668.0,353.0,600,12,4,550,12,6,1,549,1,1,1,0,0,26.0,deadlock (waiting),"slip next to the rival, then blocked",4.95,8
+10,952097459,draw,step limit reached,886.0,353.0,600,45,11,436,45,33,1,440,10,10,1,0,0,28.0,deadlock (waiting),rival blocks the route,5.052,44
+10,952097460,loss,stranded: no plan can finish from here,237.0,353.0,95,17,6,6,17,12,1,7,2,2,2,0,0,18.0,stranded,fuel stranding after slip-wasted fuel,1.288,15
+15,952097431,draw,step limit reached,698.0,353.0,600,15,3,544,15,13,0,545,2,3,1,0,0,32.0,deadlock (waiting),rival blocks the route,8.077,15
+15,952097432,draw,step limit reached,692.0,353.0,600,10,6,534,10,15,0,538,5,2,1,0,0,110.0,deadlock (waiting),"slip next to the rival, then blocked",2.387,20
+15,952097433,draw,step limit reached,730.0,353.0,600,26,12,492,26,34,0,495,10,5,2,0,0,42.0,deadlock (waiting),rival blocks the route,3.699,44
+15,952097434,draw,step limit reached,686.0,353.0,600,9,2,550,9,8,0,549,2,2,1,0,0,18.0,deadlock (waiting),rival blocks the route,8.432,10
+15,952097435,draw,step limit reached,712.0,353.0,600,21,6,517,21,12,3,523,2,1,2,0,0,14.0,deadlock (waiting),rival blocks the route,1.707,17
+15,952097436,draw,step limit reached,903.0,353.0,600,47,15,424,47,30,1,455,6,14,1,0,0,42.0,deadlock (waiting),"slip next to the rival, then blocked",3.791,37
+15,952097437,draw,step limit reached,754.0,353.0,600,7,2,547,7,11,1,552,4,1,1,0,0,37.0,deadlock (waiting),rival blocks the route,1.982,16
+15,952097438,draw,step limit reached,702.0,353.0,600,7,2,548,7,8,0,546,6,0,1,0,0,14.0,deadlock (waiting),"slip next to the rival, then blocked",0.974,14
+15,952097439,loss,stranded: no plan can finish from here,510.0,353.0,203,51,27,34,51,27,1,55,10,5,1,0,0,18.0,stranded,fuel stranding after overrides and detours,12.958,38
+15,952097440,draw,step limit reached,736.0,353.0,600,23,16,492,23,15,1,491,10,7,2,0,0,19.0,deadlock (waiting),"slip next to the rival, then blocked",1.667,26
+15,952097441,loss,stranded: no plan can finish from here,749.0,353.0,598,12,6,542,12,1,0,530,8,0,1,0,0,267.0,deadlock (waiting),"slip next to the rival, then blocked",75.354,9
+15,952097442,draw,step limit reached,914.0,353.0,600,42,13,442,42,35,2,454,9,11,1,0,0,19.0,deadlock (waiting),"slip next to the rival, then blocked",17.176,46
+15,952097443,loss,stranded: no plan can finish from here,197.0,353.0,87,14,2,10,14,17,1,10,3,1,2,0,0,14.0,stranded,fuel stranding after slip-wasted fuel,5.968,21
+15,952097444,draw,step limit reached,828.0,353.0,600,32,14,480,32,18,2,472,9,3,1,0,0,26.0,deadlock (waiting),"slip next to the rival, then blocked",15.305,29
+15,952097445,loss,stranded: no plan can finish from here,702.0,353.0,343,60,30,61,60,54,4,86,20,8,2,0,0,18.0,stranded,fuel stranding after overrides and detours,33.38,78
+15,952097446,draw,step limit reached,740.0,353.0,600,13,6,515,13,27,0,509,5,1,2,0,0,16.0,deadlock (waiting),"slip next to the rival, then blocked",5.712,32
+15,952097447,draw,step limit reached,650.0,353.0,600,5,1,561,5,2,0,562,2,1,1,0,0,14.0,deadlock (waiting),"slip next to the rival, then blocked",1.849,4
+15,952097448,draw,step limit reached,712.0,353.0,600,23,9,512,23,17,1,526,5,2,1,0,0,26.0,deadlock (waiting),rival blocks the route,28.185,23
+15,952097449,draw,step limit reached,724.0,353.0,600,25,9,518,25,13,2,518,4,1,1,0,0,64.0,deadlock (waiting),rival blocks the route,18.159,19
+15,952097450,draw,step limit reached,705.0,353.0,600,18,11,529,18,5,1,527,3,2,1,0,0,28.0,deadlock (waiting),"slip next to the rival, then blocked",16.904,9
+15,952097451,draw,step limit reached,940.0,353.0,600,54,24,403,54,37,1,404,17,10,1,0,0,30.0,deadlock (waiting),rival blocks the route,60.8,55
+15,952097452,draw,step limit reached,682.0,353.0,600,19,8,528,19,10,1,523,2,1,2,0,0,23.0,deadlock (waiting),rival blocks the route,17.166,13
+15,952097453,draw,step limit reached,1000.0,353.0,600,98,81,177,98,213,1,119,59,124,2,0,0,22.0,fuel or detour loop,going back and forth,28.287,273
+15,952097454,draw,step limit reached,774.0,353.0,600,17,7,516,17,10,1,526,5,2,1,0,0,14.0,deadlock (waiting),rival blocks the route,17.467,16
+15,952097455,loss,stranded: no plan can finish from here,720.0,353.0,282,51,20,52,51,33,3,66,16,8,2,0,0,19.0,stranded,fuel stranding after overrides and detours,39.162,52
+15,952097456,draw,step limit reached,686.0,353.0,600,11,3,536,11,4,0,540,4,1,2,0,0,14.0,deadlock (waiting),rival blocks the route,34.13,8
+15,952097457,draw,step limit reached,662.0,353.0,600,12,7,547,12,4,0,557,2,2,1,0,0,18.0,deadlock (waiting),rival blocks the route,3.647,6
+15,952097458,draw,step limit reached,668.0,353.0,600,12,4,550,12,6,1,549,1,1,1,0,0,26.0,deadlock (waiting),"slip next to the rival, then blocked",18.155,8
+15,952097459,draw,step limit reached,856.0,353.0,600,45,15,432,45,26,3,440,5,7,2,0,0,28.0,deadlock (waiting),rival blocks the route,21.979,34
+15,952097460,loss,stranded: no plan can finish from here,236.0,353.0,98,17,5,9,17,13,1,8,3,2,2,0,0,18.0,stranded,fuel stranding after slip-wasted fuel,3.635,17
+20,952097431,draw,step limit reached,893.0,353.0,600,43,10,452,43,25,3,464,6,7,1,0,0,32.0,deadlock (waiting),"slip next to the rival, then blocked",17.406,34
+20,952097432,draw,step limit reached,692.0,353.0,600,10,6,534,10,15,0,538,5,2,1,0,0,110.0,deadlock (waiting),"slip next to the rival, then blocked",10.366,20
+20,952097433,draw,step limit reached,708.0,353.0,600,22,9,516,22,23,1,511,8,5,2,0,0,42.0,deadlock (waiting),"slip next to the rival, then blocked",4.144,32
+20,952097434,draw,step limit reached,686.0,353.0,600,9,2,550,9,7,1,549,2,2,1,0,0,18.0,deadlock (waiting),rival blocks the route,18.394,10
+20,952097435,loss,stranded: no plan can finish from here,735.0,353.0,599,25,5,494,25,11,3,527,1,1,2,0,0,14.0,deadlock (waiting),rival blocks the route,7.4,15
+20,952097436,loss,stranded: no plan can finish from here,343.0,353.0,128,33,11,10,33,17,0,24,3,9,1,0,0,42.0,stranded,fuel stranding after slip-wasted fuel,5.001,20
+20,952097437,draw,step limit reached,768.0,353.0,600,18,9,491,18,14,0,514,8,3,1,0,0,37.0,deadlock (waiting),rival blocks the route,20.557,22
+20,952097438,draw,step limit reached,702.0,353.0,600,7,2,548,7,8,0,546,6,0,1,0,0,14.0,deadlock (waiting),"slip next to the rival, then blocked",5.176,14
+20,952097439,draw,step limit reached,872.0,353.0,600,40,18,473,40,27,1,468,12,4,1,0,0,18.0,deadlock (waiting),"slip next to the rival, then blocked",9.268,40
+20,952097440,draw,step limit reached,853.0,353.0,600,27,13,470,27,22,2,470,6,6,1,0,0,19.0,deadlock (waiting),rival blocks the route,8.247,30
+20,952097441,loss,stranded: no plan can finish from here,749.0,353.0,598,12,6,542,12,1,0,530,8,0,1,0,0,267.0,deadlock (waiting),"slip next to the rival, then blocked",30.921,9
+20,952097442,loss,stranded: no plan can finish from here,345.0,353.0,134,32,6,12,32,20,2,17,4,8,1,0,0,19.0,stranded,fuel stranding after overrides and detours,5.935,26
+20,952097443,loss,stranded: no plan can finish from here,318.0,353.0,127,20,6,18,20,9,2,24,5,3,1,0,0,14.0,stranded,fuel stranding after overrides and detours,5.166,16
+20,952097444,draw,step limit reached,860.0,353.0,600,41,17,449,41,15,1,527,2,3,1,0,0,26.0,deadlock (waiting),"slip next to the rival, then blocked",17.566,18
+20,952097445,draw,step limit reached,862.0,353.0,600,29,14,449,29,24,1,430,20,4,2,0,0,18.0,deadlock (waiting),rival blocks the route,18.987,45
+20,952097446,draw,step limit reached,818.0,353.0,600,24,10,463,24,26,2,459,12,3,1,0,0,16.0,deadlock (waiting),rival blocks the route,20.058,40
+20,952097447,draw,step limit reached,650.0,353.0,600,5,1,561,5,2,0,562,2,1,1,0,0,14.0,deadlock (waiting),"slip next to the rival, then blocked",1.471,4
+20,952097448,draw,step limit reached,702.0,353.0,600,23,9,519,23,14,1,541,3,2,1,0,0,26.0,deadlock (waiting),"slip next to the rival, then blocked",3.902,18
+20,952097449,draw,step limit reached,758.0,353.0,600,28,7,502,28,17,3,499,7,1,2,0,0,64.0,deadlock (waiting),"slip next to the rival, then blocked",6.461,27
+20,952097450,draw,step limit reached,696.0,353.0,600,17,12,534,17,8,2,546,6,3,1,0,0,28.0,deadlock (waiting),rival blocks the route,17.396,16
+20,952097451,draw,step limit reached,954.0,353.0,600,57,15,387,57,33,1,423,13,13,1,0,0,30.0,deadlock (waiting),"slip next to the rival, then blocked",28.324,47
+20,952097452,draw,step limit reached,682.0,353.0,600,19,8,528,19,9,2,523,2,1,2,0,0,23.0,deadlock (waiting),rival blocks the route,2.586,13
+20,952097453,draw,step limit reached,698.0,353.0,600,12,3,534,12,8,1,527,2,1,2,0,0,22.0,deadlock (waiting),rival blocks the route,2.109,11
+20,952097454,loss,stranded: no plan can finish from here,366.0,353.0,151,30,13,27,30,24,1,39,9,3,1,0,0,14.0,stranded,fuel stranding after overrides and detours,6.742,34
+20,952097455,draw,step limit reached,714.0,353.0,600,15,6,534,15,9,0,530,5,2,2,0,0,19.0,deadlock (waiting),"slip next to the rival, then blocked",10.697,14
+20,952097456,draw,step limit reached,684.0,353.0,600,11,3,538,11,4,0,541,3,1,2,0,0,14.0,deadlock (waiting),"slip next to the rival, then blocked",14.943,7
+20,952097457,draw,step limit reached,662.0,353.0,600,12,7,547,12,4,0,557,2,2,1,0,0,18.0,deadlock (waiting),rival blocks the route,3.897,6
+20,952097458,draw,step limit reached,668.0,353.0,600,12,4,550,12,6,1,549,1,1,1,0,0,26.0,deadlock (waiting),"slip next to the rival, then blocked",9.845,8
+20,952097459,draw,step limit reached,759.0,353.0,600,26,9,502,26,16,1,506,3,4,1,0,0,28.0,deadlock (waiting),"slip next to the rival, then blocked",3.833,20
+20,952097460,draw,step limit reached,762.0,353.0,600,22,7,495,22,17,1,493,3,5,2,0,0,18.0,deadlock (waiting),"slip next to the rival, then blocked",2.842,21

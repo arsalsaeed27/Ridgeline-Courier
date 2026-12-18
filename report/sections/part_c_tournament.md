@@ -41,6 +41,6 @@ There was no win in any row, so the replay figure (`results/figures/tournament_r
 The patience rule could not be met on **1 of 5,609 forced rule turns** across the tournament (the walk fix removed the earlier 223 fallbacks). Each one used the normal blocker move, as the pre-registration says.
 
 ## Limitations
-- The unconstrained-blocker table is not part of this section.
+- The secondary table against the unconstrained blocker (`results/tables/tournament_main`, full mode only) is not discussed in this section yet.
 - Results depend on one instance, one rival depth and our evaluation; they are a finding about this setup, not a general claim about blockers.
 - The patience rule is our addition. It is pre-registered and reported, but the unconstrained blocker also never lets us win in the session-3 runs.

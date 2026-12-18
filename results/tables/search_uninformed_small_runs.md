@@ -2,213 +2,213 @@ _Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) |
 
 |   instance |   stops |   d_star | algorithm      | solved   | valid_plan   | reason   | goal_test     |   nodes |   runtime_ms |   max_frontier |   cost |   steps |   cost_over_optimal |
 |-----------:|--------:|---------:|:---------------|:---------|:-------------|:---------|:--------------|--------:|-------------:|---------------:|-------:|--------:|--------------------:|
-|          0 |       1 |        4 | bfs            | True     | True         | solved   | on generation |      10 |       0.0534 |              6 |     10 |       4 |             1       |
-|          0 |       1 |        4 | ucs            | True     | True         | solved   | on pop        |      10 |       0.0779 |              6 |     10 |       4 |             1       |
-|          0 |       1 |        4 | dls(d*)        | True     | True         | solved   | on visit      |       6 |       0.0831 |              5 |     10 |       4 |             1       |
-|          0 |       1 |        4 | dls(d*-1)      | False    |              | cutoff   | on visit      |       9 |       0.049  |              4 |    nan |     nan |           nan       |
-|          0 |       1 |        4 | ids            | True     | True         | solved   | on visit      |      20 |       0.1586 |              5 |     10 |       4 |             1       |
-|          0 |       1 |        4 | greedy(h_zero) | True     | True         | solved   | on pop        |      14 |       0.0946 |              9 |     10 |       4 |             1       |
-|          0 |       1 |        4 | astar(h_zero)  | True     | True         | solved   | on pop        |      10 |       0.0667 |              6 |     10 |       4 |             1       |
-|          1 |       2 |        5 | bfs            | True     | True         | solved   | on generation |      17 |       0.1031 |             12 |     21 |       5 |             1       |
-|          1 |       2 |        5 | ucs            | True     | True         | solved   | on pop        |      49 |       0.2248 |             18 |     21 |       5 |             1       |
-|          1 |       2 |        5 | dls(d*)        | True     | True         | solved   | on visit      |       5 |       0.0325 |              6 |     21 |       5 |             1       |
-|          1 |       2 |        5 | dls(d*-1)      | False    |              | cutoff   | on visit      |      22 |       0.1124 |              5 |    nan |     nan |           nan       |
-|          1 |       2 |        5 | ids            | True     | True         | solved   | on visit      |      41 |       0.218  |              6 |     21 |       5 |             1       |
-|          1 |       2 |        5 | greedy(h_zero) | True     | True         | solved   | on pop        |      29 |       0.1276 |             14 |     21 |       5 |             1       |
-|          1 |       2 |        5 | astar(h_zero)  | True     | True         | solved   | on pop        |      49 |       0.2973 |             18 |     21 |       5 |             1       |
-|          2 |       3 |        9 | bfs            | True     | True         | solved   | on generation |      88 |       0.3375 |             22 |     27 |       9 |             1       |
-|          2 |       3 |        9 | ucs            | True     | True         | solved   | on pop        |     107 |       0.482  |             30 |     27 |       9 |             1       |
-|          2 |       3 |        9 | dls(d*)        | True     | True         | solved   | on visit      |     177 |       0.7543 |             10 |     27 |       9 |             1       |
-|          2 |       3 |        9 | dls(d*-1)      | False    |              | cutoff   | on visit      |     341 |       1.5847 |              9 |    nan |     nan |           nan       |
-|          2 |       3 |        9 | ids            | True     | True         | solved   | on visit      |     904 |       4.3635 |             10 |     27 |       9 |             1       |
-|          2 |       3 |        9 | greedy(h_zero) | True     | True         | solved   | on pop        |     108 |       0.4213 |             22 |     27 |       9 |             1       |
-|          2 |       3 |        9 | astar(h_zero)  | True     | True         | solved   | on pop        |     107 |       0.5286 |             30 |     27 |       9 |             1       |
-|          3 |       3 |       13 | bfs            | True     | True         | solved   | on generation |     152 |       0.5361 |             29 |     57 |      13 |             1.07547 |
-|          3 |       3 |       13 | ucs            | True     | True         | solved   | on pop        |     154 |       0.6314 |             28 |     53 |      15 |             1       |
-|          3 |       3 |       13 | dls(d*)        | True     | True         | solved   | on visit      |     245 |       0.9648 |             14 |     57 |      13 |             1.07547 |
-|          3 |       3 |       13 | dls(d*-1)      | False    |              | cutoff   | on visit      |    3779 |      17.4742 |             13 |    nan |     nan |           nan       |
-|          3 |       3 |       13 | ids            | True     | True         | solved   | on visit      |    9370 |      41.511  |             14 |     57 |      13 |             1.07547 |
-|          3 |       3 |       13 | greedy(h_zero) | True     | True         | solved   | on pop        |     160 |       1.0588 |             29 |     57 |      13 |             1.07547 |
-|          3 |       3 |       13 | astar(h_zero)  | True     | True         | solved   | on pop        |     154 |       1.2902 |             28 |     53 |      15 |             1       |
-|          4 |       3 |       19 | bfs            | True     | True         | solved   | on generation |     165 |       1.121  |             20 |     73 |      19 |             1.19672 |
-|          4 |       3 |       19 | ucs            | True     | True         | solved   | on pop        |     157 |       1.1911 |             24 |     61 |      21 |             1       |
-|          4 |       3 |       19 | dls(d*)        | True     | True         | solved   | on visit      |    2914 |      14.9919 |             20 |     73 |      19 |             1.19672 |
-|          4 |       3 |       19 | dls(d*-1)      | False    |              | cutoff   | on visit      |   81913 |     410.86   |             19 |    nan |     nan |           nan       |
-|          4 |       3 |       19 | ids            | True     | True         | solved   | on visit      |  203267 |    1128      |             20 |     73 |      19 |             1.19672 |
-|          4 |       3 |       19 | greedy(h_zero) | True     | True         | solved   | on pop        |     170 |       0.7887 |             20 |     73 |      19 |             1.19672 |
-|          4 |       3 |       19 | astar(h_zero)  | True     | True         | solved   | on pop        |     157 |       0.717  |             24 |     61 |      21 |             1       |
-|          5 |       2 |       12 | bfs            | True     | True         | solved   | on generation |      72 |       0.2735 |             12 |     44 |      12 |             1.375   |
-|          5 |       2 |       12 | ucs            | True     | True         | solved   | on pop        |      62 |       0.27   |             14 |     32 |      12 |             1       |
-|          5 |       2 |       12 | dls(d*)        | True     | True         | solved   | on visit      |     874 |       3.8123 |             13 |     44 |      12 |             1.375   |
-|          5 |       2 |       12 | dls(d*-1)      | False    |              | cutoff   | on visit      |    1242 |       5.3861 |             12 |    nan |     nan |           nan       |
-|          5 |       2 |       12 | ids            | True     | True         | solved   | on visit      |    3770 |      18.9166 |             13 |     44 |      12 |             1.375   |
-|          5 |       2 |       12 | greedy(h_zero) | True     | True         | solved   | on pop        |      78 |       0.4842 |             12 |     44 |      12 |             1.375   |
-|          5 |       2 |       12 | astar(h_zero)  | True     | True         | solved   | on pop        |      62 |       0.4876 |             14 |     32 |      12 |             1       |
-|          6 |       2 |        3 | bfs            | True     | True         | solved   | on generation |       6 |       0.0442 |              7 |      7 |       3 |             1       |
-|          6 |       2 |        3 | ucs            | True     | True         | solved   | on pop        |       5 |       0.0362 |              6 |      7 |       3 |             1       |
-|          6 |       2 |        3 | dls(d*)        | True     | True         | solved   | on visit      |       4 |       0.0301 |              4 |      7 |       3 |             1       |
-|          6 |       2 |        3 | dls(d*-1)      | False    |              | cutoff   | on visit      |       4 |       0.0235 |              3 |    nan |     nan |           nan       |
-|          6 |       2 |        3 | ids            | True     | True         | solved   | on visit      |       9 |       0.0672 |              4 |      7 |       3 |             1       |
-|          6 |       2 |        3 | greedy(h_zero) | True     | True         | solved   | on pop        |      13 |       0.0836 |             10 |      7 |       3 |             1       |
-|          6 |       2 |        3 | astar(h_zero)  | True     | True         | solved   | on pop        |       5 |       0.0335 |              6 |      7 |       3 |             1       |
-|          7 |       1 |        6 | bfs            | True     | True         | solved   | on generation |      26 |       0.1036 |             10 |     26 |       6 |             1       |
-|          7 |       1 |        6 | ucs            | True     | True         | solved   | on pop        |      31 |       0.1306 |             10 |     26 |       6 |             1       |
-|          7 |       1 |        6 | dls(d*)        | True     | True         | solved   | on visit      |      27 |       0.1168 |              7 |     26 |       6 |             1       |
-|          7 |       1 |        6 | dls(d*-1)      | False    |              | cutoff   | on visit      |      41 |       0.1728 |              6 |    nan |     nan |           nan       |
-|          7 |       1 |        6 | ids            | True     | True         | solved   | on visit      |     102 |       0.4712 |              7 |     26 |       6 |             1       |
-|          7 |       1 |        6 | greedy(h_zero) | True     | True         | solved   | on pop        |      30 |       0.1155 |             10 |     26 |       6 |             1       |
-|          7 |       1 |        6 | astar(h_zero)  | True     | True         | solved   | on pop        |      31 |       0.1424 |             10 |     26 |       6 |             1       |
-|          8 |       3 |       21 | bfs            | True     | True         | solved   | on generation |     207 |       0.721  |             22 |     55 |      21 |             1       |
-|          8 |       3 |       21 | ucs            | True     | True         | solved   | on pop        |     188 |       0.7608 |             20 |     55 |      21 |             1       |
-|          8 |       3 |       21 | dls(d*)        | True     | True         | solved   | on visit      |   62156 |     287.051  |             22 |     55 |      21 |             1       |
-|          8 |       3 |       21 | dls(d*-1)      | False    |              | cutoff   | on visit      |  116025 |     552.164  |             21 |    nan |     nan |           nan       |
-|          8 |       3 |       21 | ids            | True     | True         | solved   | on visit      |  385935 |    1753.11   |             22 |     55 |      21 |             1       |
-|          8 |       3 |       21 | greedy(h_zero) | True     | True         | solved   | on pop        |     214 |       0.8551 |             22 |     55 |      21 |             1       |
-|          8 |       3 |       21 | astar(h_zero)  | True     | True         | solved   | on pop        |     188 |       0.8124 |             20 |     55 |      21 |             1       |
-|          9 |       1 |        3 | bfs            | True     | True         | solved   | on generation |       7 |       0.0668 |              5 |     11 |       3 |             1       |
-|          9 |       1 |        3 | ucs            | True     | True         | solved   | on pop        |      13 |       0.0735 |              7 |     11 |       3 |             1       |
-|          9 |       1 |        3 | dls(d*)        | True     | True         | solved   | on visit      |       8 |       0.05   |              4 |     11 |       3 |             1       |
-|          9 |       1 |        3 | dls(d*-1)      | False    |              | cutoff   | on visit      |       4 |       0.024  |              3 |    nan |     nan |           nan       |
-|          9 |       1 |        3 | ids            | True     | True         | solved   | on visit      |      13 |       0.0848 |              4 |     11 |       3 |             1       |
-|          9 |       1 |        3 | greedy(h_zero) | True     | True         | solved   | on pop        |      11 |       0.0524 |              6 |     11 |       3 |             1       |
-|          9 |       1 |        3 | astar(h_zero)  | True     | True         | solved   | on pop        |      13 |       0.0698 |              7 |     11 |       3 |             1       |
-|         10 |       2 |        5 | bfs            | True     | True         | solved   | on generation |      22 |       0.1538 |             13 |     15 |       5 |             1.15385 |
-|         10 |       2 |        5 | ucs            | True     | True         | solved   | on pop        |      24 |       0.2002 |             17 |     13 |       7 |             1       |
-|         10 |       2 |        5 | dls(d*)        | True     | True         | solved   | on visit      |      32 |       0.2244 |              6 |     15 |       5 |             1.15385 |
-|         10 |       2 |        5 | dls(d*-1)      | False    |              | cutoff   | on visit      |      20 |       0.1062 |              5 |    nan |     nan |           nan       |
-|         10 |       2 |        5 | ids            | True     | True         | solved   | on visit      |      66 |       0.362  |              6 |     15 |       5 |             1.15385 |
-|         10 |       2 |        5 | greedy(h_zero) | True     | True         | solved   | on pop        |      36 |       0.1533 |             15 |     15 |       5 |             1.15385 |
-|         10 |       2 |        5 | astar(h_zero)  | True     | True         | solved   | on pop        |      24 |       0.1281 |             17 |     13 |       7 |             1       |
-|         11 |       2 |       14 | bfs            | True     | True         | solved   | on generation |      75 |       0.2653 |             11 |     48 |      14 |             1.09091 |
-|         11 |       2 |       14 | ucs            | True     | True         | solved   | on pop        |      74 |       0.3026 |             14 |     44 |      14 |             1       |
-|         11 |       2 |       14 | dls(d*)        | True     | True         | solved   | on visit      |     994 |       3.8554 |             15 |     48 |      14 |             1.09091 |
-|         11 |       2 |       14 | dls(d*-1)      | False    |              | cutoff   | on visit      |    2000 |      10.842  |             14 |    nan |     nan |           nan       |
-|         11 |       2 |       14 | ids            | True     | True         | solved   | on visit      |    6903 |      32.5963 |             15 |     48 |      14 |             1.09091 |
-|         11 |       2 |       14 | greedy(h_zero) | True     | True         | solved   | on pop        |      77 |       0.3029 |             11 |     48 |      14 |             1.09091 |
-|         11 |       2 |       14 | astar(h_zero)  | True     | True         | solved   | on pop        |      74 |       0.3149 |             14 |     44 |      14 |             1       |
-|         12 |       1 |        6 | bfs            | True     | True         | solved   | on generation |      23 |       0.0984 |             10 |     26 |       6 |             1.3     |
-|         12 |       1 |        6 | ucs            | True     | True         | solved   | on pop        |      29 |       0.1233 |             10 |     20 |       6 |             1       |
-|         12 |       1 |        6 | dls(d*)        | True     | True         | solved   | on visit      |       7 |       0.0336 |              7 |     26 |       6 |             1.3     |
-|         12 |       1 |        6 | dls(d*-1)      | False    |              | cutoff   | on visit      |      41 |       0.1776 |              6 |    nan |     nan |           nan       |
-|         12 |       1 |        6 | ids            | True     | True         | solved   | on visit      |      82 |       0.3753 |              7 |     26 |       6 |             1.3     |
-|         12 |       1 |        6 | greedy(h_zero) | True     | True         | solved   | on pop        |      29 |       0.1331 |             10 |     26 |       6 |             1.3     |
-|         12 |       1 |        6 | astar(h_zero)  | True     | True         | solved   | on pop        |      29 |       0.1275 |             10 |     20 |       6 |             1       |
-|         13 |       3 |       20 | bfs            | True     | True         | solved   | on generation |     150 |       0.5825 |             17 |     78 |      20 |             1.05405 |
-|         13 |       3 |       20 | ucs            | True     | True         | solved   | on pop        |     168 |       0.6642 |             14 |     74 |      20 |             1       |
-|         13 |       3 |       20 | dls(d*)        | True     | True         | solved   | on visit      |     192 |       0.7209 |             21 |     78 |      20 |             1.05405 |
-|         13 |       3 |       20 | dls(d*-1)      | False    |              | cutoff   | on visit      |    7062 |      28.3343 |             20 |    nan |     nan |           nan       |
-|         13 |       3 |       20 | ids            | True     | True         | solved   | on visit      |   27044 |     115.17   |             21 |     78 |      20 |             1.05405 |
-|         13 |       3 |       20 | greedy(h_zero) | True     | True         | solved   | on pop        |     165 |       0.6597 |             17 |     78 |      20 |             1.05405 |
-|         13 |       3 |       20 | astar(h_zero)  | True     | True         | solved   | on pop        |     168 |       0.7164 |             14 |     74 |      20 |             1       |
-|         14 |       2 |        7 | bfs            | True     | True         | solved   | on generation |      47 |       0.1851 |             16 |     29 |       7 |             1.16    |
-|         14 |       2 |        7 | ucs            | True     | True         | solved   | on pop        |      57 |       0.2464 |             17 |     25 |       9 |             1       |
-|         14 |       2 |        7 | dls(d*)        | True     | True         | solved   | on visit      |      75 |       0.501  |              8 |     29 |       7 |             1.16    |
-|         14 |       2 |        7 | dls(d*-1)      | False    |              | cutoff   | on visit      |      91 |       0.5192 |              7 |    nan |     nan |           nan       |
-|         14 |       2 |        7 | ids            | True     | True         | solved   | on visit      |     246 |       1.0854 |              8 |     29 |       7 |             1.16    |
-|         14 |       2 |        7 | greedy(h_zero) | True     | True         | solved   | on pop        |      57 |       0.2169 |             16 |     29 |       7 |             1.16    |
-|         14 |       2 |        7 | astar(h_zero)  | True     | True         | solved   | on pop        |      57 |       0.2486 |             17 |     25 |       9 |             1       |
-|         15 |       3 |       14 | bfs            | True     | True         | solved   | on generation |     128 |       0.4485 |             15 |     62 |      14 |             1.06897 |
-|         15 |       3 |       14 | ucs            | True     | True         | solved   | on pop        |     165 |       0.7355 |             20 |     58 |      18 |             1       |
-|         15 |       3 |       14 | dls(d*)        | True     | True         | solved   | on visit      |    6896 |      29.1529 |             15 |     62 |      14 |             1.06897 |
-|         15 |       3 |       14 | dls(d*-1)      | False    |              | cutoff   | on visit      |    5429 |      22.7906 |             14 |    nan |     nan |           nan       |
-|         15 |       3 |       14 | ids            | True     | True         | solved   | on visit      |   20114 |     107.151  |             15 |     62 |      14 |             1.06897 |
-|         15 |       3 |       14 | greedy(h_zero) | True     | True         | solved   | on pop        |     137 |       0.5995 |             15 |     62 |      14 |             1.06897 |
-|         15 |       3 |       14 | astar(h_zero)  | True     | True         | solved   | on pop        |     165 |       0.7515 |             20 |     58 |      18 |             1       |
-|         16 |       3 |       12 | bfs            | True     | True         | solved   | on generation |     131 |       1.17   |             24 |     26 |      12 |             1       |
-|         16 |       3 |       12 | ucs            | True     | True         | solved   | on pop        |     105 |       0.5379 |             24 |     26 |      12 |             1       |
-|         16 |       3 |       12 | dls(d*)        | True     | True         | solved   | on visit      |      72 |       0.3658 |             13 |     26 |      12 |             1       |
-|         16 |       3 |       12 | dls(d*-1)      | False    |              | cutoff   | on visit      |    1916 |       8.1198 |             12 |    nan |     nan |           nan       |
-|         16 |       3 |       12 | ids            | True     | True         | solved   | on visit      |    4385 |      20.3764 |             13 |     26 |      12 |             1       |
-|         16 |       3 |       12 | greedy(h_zero) | True     | True         | solved   | on pop        |     154 |       0.6265 |             24 |     26 |      12 |             1       |
-|         16 |       3 |       12 | astar(h_zero)  | True     | True         | solved   | on pop        |     105 |       0.6877 |             24 |     26 |      12 |             1       |
-|         17 |       2 |       14 | bfs            | True     | True         | solved   | on generation |      77 |       0.2741 |             12 |     50 |      14 |             1       |
-|         17 |       2 |       14 | ucs            | True     | True         | solved   | on pop        |      76 |       0.2987 |             14 |     50 |      14 |             1       |
-|         17 |       2 |       14 | dls(d*)        | True     | True         | solved   | on visit      |    2543 |      10.9101 |             15 |     50 |      14 |             1       |
-|         17 |       2 |       14 | dls(d*-1)      | False    |              | cutoff   | on visit      |    3690 |      15.8463 |             14 |    nan |     nan |           nan       |
-|         17 |       2 |       14 | ids            | True     | True         | solved   | on visit      |   11158 |      68.82   |             15 |     50 |      14 |             1       |
-|         17 |       2 |       14 | greedy(h_zero) | True     | True         | solved   | on pop        |      80 |       0.7016 |             12 |     50 |      14 |             1       |
-|         17 |       2 |       14 | astar(h_zero)  | True     | True         | solved   | on pop        |      76 |       0.6004 |             14 |     50 |      14 |             1       |
-|         18 |       2 |       14 | bfs            | True     | True         | solved   | on generation |      80 |       0.5698 |             10 |     50 |      14 |             1.38889 |
-|         18 |       2 |       14 | ucs            | True     | True         | solved   | on pop        |      74 |       0.5917 |             13 |     36 |      14 |             1       |
-|         18 |       2 |       14 | dls(d*)        | True     | True         | solved   | on visit      |    1881 |      17.2349 |             15 |     50 |      14 |             1.38889 |
-|         18 |       2 |       14 | dls(d*-1)      | False    |              | cutoff   | on visit      |    2696 |      13.9412 |             14 |    nan |     nan |           nan       |
-|         18 |       2 |       14 | ids            | True     | True         | solved   | on visit      |    8564 |      38.4601 |             15 |     50 |      14 |             1.38889 |
-|         18 |       2 |       14 | greedy(h_zero) | True     | True         | solved   | on pop        |      86 |       0.382  |             10 |     50 |      14 |             1.38889 |
-|         18 |       2 |       14 | astar(h_zero)  | True     | True         | solved   | on pop        |      74 |       0.3623 |             13 |     36 |      14 |             1       |
-|         19 |       1 |        3 | bfs            | True     | True         | solved   | on generation |       7 |       0.0432 |              5 |     11 |       3 |             1       |
-|         19 |       1 |        3 | ucs            | True     | True         | solved   | on pop        |      13 |       0.0652 |              7 |     11 |       3 |             1       |
-|         19 |       1 |        3 | dls(d*)        | True     | True         | solved   | on visit      |       8 |       0.0474 |              4 |     11 |       3 |             1       |
-|         19 |       1 |        3 | dls(d*-1)      | False    |              | cutoff   | on visit      |       4 |       0.022  |              3 |    nan |     nan |           nan       |
-|         19 |       1 |        3 | ids            | True     | True         | solved   | on visit      |      13 |       0.2927 |              4 |     11 |       3 |             1       |
-|         19 |       1 |        3 | greedy(h_zero) | True     | True         | solved   | on pop        |      11 |       0.0821 |              6 |     11 |       3 |             1       |
-|         19 |       1 |        3 | astar(h_zero)  | True     | True         | solved   | on pop        |      13 |       0.0972 |              7 |     11 |       3 |             1       |
-|         20 |       3 |       15 | bfs            | True     | True         | solved   | on generation |     156 |       0.5644 |             19 |     53 |      15 |             1.08163 |
-|         20 |       3 |       15 | ucs            | True     | True         | solved   | on pop        |     145 |       0.5861 |             23 |     49 |      15 |             1       |
-|         20 |       3 |       15 | dls(d*)        | True     | True         | solved   | on visit      |    2618 |      10.294  |             16 |     53 |      15 |             1.08163 |
-|         20 |       3 |       15 | dls(d*-1)      | False    |              | cutoff   | on visit      |    5655 |      25.385  |             15 |    nan |     nan |           nan       |
-|         20 |       3 |       15 | ids            | True     | True         | solved   | on visit      |   18547 |      79.4874 |             16 |     53 |      15 |             1.08163 |
-|         20 |       3 |       15 | greedy(h_zero) | True     | True         | solved   | on pop        |     160 |       0.6295 |             19 |     53 |      15 |             1.08163 |
-|         20 |       3 |       15 | astar(h_zero)  | True     | True         | solved   | on pop        |     145 |       0.6179 |             23 |     49 |      15 |             1       |
-|         21 |       2 |        6 | bfs            | True     | True         | solved   | on generation |      30 |       0.1209 |             14 |     16 |       6 |             1       |
-|         21 |       2 |        6 | ucs            | True     | True         | solved   | on pop        |      33 |       0.1526 |             16 |     16 |       8 |             1       |
-|         21 |       2 |        6 | dls(d*)        | True     | True         | solved   | on visit      |      48 |       0.2017 |              7 |     16 |       6 |             1       |
-|         21 |       2 |        6 | dls(d*-1)      | False    |              | cutoff   | on visit      |      41 |       0.1876 |              6 |    nan |     nan |           nan       |
-|         21 |       2 |        6 | ids            | True     | True         | solved   | on visit      |     123 |       0.579  |              7 |     16 |       6 |             1       |
-|         21 |       2 |        6 | greedy(h_zero) | True     | True         | solved   | on pop        |      40 |       0.1646 |             14 |     16 |       6 |             1       |
-|         21 |       2 |        6 | astar(h_zero)  | True     | True         | solved   | on pop        |      33 |       0.1587 |             16 |     16 |       8 |             1       |
-|         22 |       2 |       18 | bfs            | True     | True         | solved   | on generation |      84 |       0.2917 |             10 |     70 |      18 |             1.02941 |
-|         22 |       2 |       18 | ucs            | True     | True         | solved   | on pop        |      82 |       0.3257 |             10 |     68 |      18 |             1       |
-|         22 |       2 |       18 | dls(d*)        | True     | True         | solved   | on visit      |   15015 |      68.0566 |             19 |     70 |      18 |             1.02941 |
-|         22 |       2 |       18 | dls(d*-1)      | False    |              | cutoff   | on visit      |   20543 |      88.6499 |             18 |    nan |     nan |           nan       |
-|         22 |       2 |       18 | ids            | True     | True         | solved   | on visit      |   65877 |     318.96   |             19 |     70 |      18 |             1.02941 |
-|         22 |       2 |       18 | greedy(h_zero) | True     | True         | solved   | on pop        |      88 |       0.363  |             10 |     70 |      18 |             1.02941 |
-|         22 |       2 |       18 | astar(h_zero)  | True     | True         | solved   | on pop        |      82 |       0.3611 |             10 |     68 |      18 |             1       |
-|         23 |       2 |        5 | bfs            | True     | True         | solved   | on generation |      19 |       0.0892 |             12 |     15 |       5 |             1       |
-|         23 |       2 |        5 | ucs            | True     | True         | solved   | on pop        |      31 |       0.1465 |             15 |     15 |       5 |             1       |
-|         23 |       2 |        5 | dls(d*)        | True     | True         | solved   | on visit      |      28 |       0.1365 |              6 |     15 |       5 |             1       |
-|         23 |       2 |        5 | dls(d*-1)      | False    |              | cutoff   | on visit      |      20 |       0.0947 |              5 |    nan |     nan |           nan       |
-|         23 |       2 |        5 | ids            | True     | True         | solved   | on visit      |      62 |       0.2938 |              6 |     15 |       5 |             1       |
-|         23 |       2 |        5 | greedy(h_zero) | True     | True         | solved   | on pop        |      30 |       0.1241 |             13 |     15 |       5 |             1       |
-|         23 |       2 |        5 | astar(h_zero)  | True     | True         | solved   | on pop        |      31 |       0.1508 |             15 |     15 |       5 |             1       |
-|         24 |       3 |       13 | bfs            | True     | True         | solved   | on generation |     131 |       0.4893 |             21 |     43 |      13 |             1.10256 |
-|         24 |       3 |       13 | ucs            | True     | True         | solved   | on pop        |     154 |       0.7578 |             22 |     39 |      15 |             1       |
-|         24 |       3 |       13 | dls(d*)        | True     | True         | solved   | on visit      |    1795 |       8.1598 |             14 |     43 |      13 |             1.10256 |
-|         24 |       3 |       13 | dls(d*-1)      | False    |              | cutoff   | on visit      |    3040 |      15.8947 |             13 |    nan |     nan |           nan       |
-|         24 |       3 |       13 | ids            | True     | True         | solved   | on visit      |    8542 |      39.0444 |             14 |     43 |      13 |             1.10256 |
-|         24 |       3 |       13 | greedy(h_zero) | True     | True         | solved   | on pop        |     147 |       0.6357 |             21 |     43 |      13 |             1.10256 |
-|         24 |       3 |       13 | astar(h_zero)  | True     | True         | solved   | on pop        |     154 |       0.8123 |             22 |     39 |      15 |             1       |
-|         25 |       1 |        2 | bfs            | True     | True         | solved   | on generation |       3 |       0.0593 |              3 |      8 |       2 |             1       |
-|         25 |       1 |        2 | ucs            | True     | True         | solved   | on pop        |       5 |       0.043  |              5 |      8 |       2 |             1       |
-|         25 |       1 |        2 | dls(d*)        | True     | True         | solved   | on visit      |       3 |       0.0222 |              3 |      8 |       2 |             1       |
-|         25 |       1 |        2 | dls(d*-1)      | False    |              | cutoff   | on visit      |       1 |       0.0106 |              2 |    nan |     nan |           nan       |
-|         25 |       1 |        2 | ids            | True     | True         | solved   | on visit      |       4 |       0.036  |              3 |      8 |       2 |             1       |
-|         25 |       1 |        2 | greedy(h_zero) | True     | True         | solved   | on pop        |       5 |       0.0282 |              5 |      8 |       2 |             1       |
-|         25 |       1 |        2 | astar(h_zero)  | True     | True         | solved   | on pop        |       5 |       0.032  |              5 |      8 |       2 |             1       |
-|         26 |       3 |       21 | bfs            | True     | True         | solved   | on generation |     134 |       0.4804 |             17 |     83 |      21 |             1.13699 |
-|         26 |       3 |       21 | ucs            | True     | True         | solved   | on pop        |     113 |       0.4483 |             10 |     73 |      23 |             1       |
-|         26 |       3 |       21 | dls(d*)        | True     | True         | solved   | on visit      |   62771 |     310.964  |             22 |     83 |      21 |             1.13699 |
-|         26 |       3 |       21 | dls(d*-1)      | False    |              | cutoff   | on visit      |   79474 |     339.303  |             21 |    nan |     nan |           nan       |
-|         26 |       3 |       21 | ids            | True     | True         | solved   | on visit      |  299836 |    1537.58   |             22 |     83 |      21 |             1.13699 |
-|         26 |       3 |       21 | greedy(h_zero) | True     | True         | solved   | on pop        |     150 |       0.6186 |             18 |     83 |      21 |             1.13699 |
-|         26 |       3 |       21 | astar(h_zero)  | True     | True         | solved   | on pop        |     113 |       0.4813 |             10 |     73 |      23 |             1       |
-|         27 |       1 |        4 | bfs            | True     | True         | solved   | on generation |      12 |       0.0796 |              6 |     14 |       4 |             1       |
-|         27 |       1 |        4 | ucs            | True     | True         | solved   | on pop        |      21 |       0.105  |             10 |     14 |       4 |             1       |
-|         27 |       1 |        4 | dls(d*)        | True     | True         | solved   | on visit      |      16 |       0.0799 |              5 |     14 |       4 |             1       |
-|         27 |       1 |        4 | dls(d*-1)      | False    |              | cutoff   | on visit      |       9 |       0.046  |              4 |    nan |     nan |           nan       |
-|         27 |       1 |        4 | ids            | True     | True         | solved   | on visit      |      30 |       0.161  |              5 |     14 |       4 |             1       |
-|         27 |       1 |        4 | greedy(h_zero) | True     | True         | solved   | on pop        |      18 |       0.0822 |             10 |     14 |       4 |             1       |
-|         27 |       1 |        4 | astar(h_zero)  | True     | True         | solved   | on pop        |      21 |       0.1096 |             10 |     14 |       4 |             1       |
-|         28 |       1 |        3 | bfs            | True     | True         | solved   | on generation |       6 |       0.0442 |              5 |      9 |       3 |             1       |
-|         28 |       1 |        3 | ucs            | True     | True         | solved   | on pop        |       9 |       0.054  |              5 |      9 |       3 |             1       |
-|         28 |       1 |        3 | dls(d*)        | True     | True         | solved   | on visit      |       5 |       0.0331 |              4 |      9 |       3 |             1       |
-|         28 |       1 |        3 | dls(d*-1)      | False    |              | cutoff   | on visit      |       4 |       0.024  |              3 |    nan |     nan |           nan       |
-|         28 |       1 |        3 | ids            | True     | True         | solved   | on visit      |      10 |       0.0665 |              4 |      9 |       3 |             1       |
-|         28 |       1 |        3 | greedy(h_zero) | True     | True         | solved   | on pop        |      10 |       0.0482 |              6 |      9 |       3 |             1       |
-|         28 |       1 |        3 | astar(h_zero)  | True     | True         | solved   | on pop        |       9 |       0.0523 |              5 |      9 |       3 |             1       |
-|         29 |       2 |        7 | bfs            | True     | True         | solved   | on generation |      41 |       0.1639 |             16 |     21 |       7 |             1.23529 |
-|         29 |       2 |        7 | ucs            | True     | True         | solved   | on pop        |      48 |       0.2133 |             19 |     17 |       9 |             1       |
-|         29 |       2 |        7 | dls(d*)        | True     | True         | solved   | on visit      |      11 |       0.05   |              8 |     21 |       7 |             1.23529 |
-|         29 |       2 |        7 | dls(d*-1)      | False    |              | cutoff   | on visit      |      87 |       0.378  |              7 |    nan |     nan |           nan       |
-|         29 |       2 |        7 | ids            | True     | True         | solved   | on visit      |     176 |       0.79   |              8 |     21 |       7 |             1.23529 |
-|         29 |       2 |        7 | greedy(h_zero) | True     | True         | solved   | on pop        |      54 |       0.2113 |             16 |     21 |       7 |             1.23529 |
-|         29 |       2 |        7 | astar(h_zero)  | True     | True         | solved   | on pop        |      48 |       0.2289 |             19 |     17 |       9 |             1       |
+|          0 |       1 |        4 | bfs            | True     | True         | solved   | on generation |      10 |    0.1455    |              6 |     10 |       4 |             1       |
+|          0 |       1 |        4 | ucs            | True     | True         | solved   | on pop        |      10 |    0.4765    |              6 |     10 |       4 |             1       |
+|          0 |       1 |        4 | dls(d*)        | True     | True         | solved   | on visit      |       6 |    0.1628    |              5 |     10 |       4 |             1       |
+|          0 |       1 |        4 | dls(d*-1)      | False    |              | cutoff   | on visit      |       9 |    0.1156    |              4 |    nan |     nan |           nan       |
+|          0 |       1 |        4 | ids            | True     | True         | solved   | on visit      |      20 |    0.3725    |              5 |     10 |       4 |             1       |
+|          0 |       1 |        4 | greedy(h_zero) | True     | True         | solved   | on pop        |      14 |    0.5394    |              9 |     10 |       4 |             1       |
+|          0 |       1 |        4 | astar(h_zero)  | True     | True         | solved   | on pop        |      10 |    0.2219    |              6 |     10 |       4 |             1       |
+|          1 |       2 |        5 | bfs            | True     | True         | solved   | on generation |      17 |    0.1965    |             12 |     21 |       5 |             1       |
+|          1 |       2 |        5 | ucs            | True     | True         | solved   | on pop        |      46 |    0.5179    |             17 |     21 |       5 |             1       |
+|          1 |       2 |        5 | dls(d*)        | True     | True         | solved   | on visit      |       5 |    0.072     |              6 |     21 |       5 |             1       |
+|          1 |       2 |        5 | dls(d*-1)      | False    |              | cutoff   | on visit      |      22 |    0.2464    |              5 |    nan |     nan |           nan       |
+|          1 |       2 |        5 | ids            | True     | True         | solved   | on visit      |      41 |    0.495     |              6 |     21 |       5 |             1       |
+|          1 |       2 |        5 | greedy(h_zero) | True     | True         | solved   | on pop        |      29 |    0.2887    |             14 |     21 |       5 |             1       |
+|          1 |       2 |        5 | astar(h_zero)  | True     | True         | solved   | on pop        |      46 |    0.5111    |             17 |     21 |       5 |             1       |
+|          2 |       3 |        9 | bfs            | True     | True         | solved   | on generation |      88 |    0.8247    |             22 |     27 |       9 |             1       |
+|          2 |       3 |        9 | ucs            | True     | True         | solved   | on pop        |      95 |    0.9998    |             29 |     27 |       9 |             1       |
+|          2 |       3 |        9 | dls(d*)        | True     | True         | solved   | on visit      |     177 |    1.8024    |             10 |     27 |       9 |             1       |
+|          2 |       3 |        9 | dls(d*-1)      | False    |              | cutoff   | on visit      |     341 |    3.3649    |              9 |    nan |     nan |           nan       |
+|          2 |       3 |        9 | ids            | True     | True         | solved   | on visit      |     904 |    9.9763    |             10 |     27 |       9 |             1       |
+|          2 |       3 |        9 | greedy(h_zero) | True     | True         | solved   | on pop        |     108 |    1.0043    |             22 |     27 |       9 |             1       |
+|          2 |       3 |        9 | astar(h_zero)  | True     | True         | solved   | on pop        |      95 |    1.1595    |             29 |     27 |       9 |             1       |
+|          3 |       3 |       13 | bfs            | True     | True         | solved   | on generation |     152 |    1.1949    |             29 |     59 |      13 |             1.07273 |
+|          3 |       3 |       13 | ucs            | True     | True         | solved   | on pop        |     154 |    1.476     |             31 |     55 |      15 |             1       |
+|          3 |       3 |       13 | dls(d*)        | True     | True         | solved   | on visit      |     245 |    2.2645    |             14 |     59 |      13 |             1.07273 |
+|          3 |       3 |       13 | dls(d*-1)      | False    |              | cutoff   | on visit      |    3779 |   38.3694    |             13 |    nan |     nan |           nan       |
+|          3 |       3 |       13 | ids            | True     | True         | solved   | on visit      |    9370 |  101.055     |             14 |     59 |      13 |             1.07273 |
+|          3 |       3 |       13 | greedy(h_zero) | True     | True         | solved   | on pop        |     160 |    1.391     |             29 |     59 |      13 |             1.07273 |
+|          3 |       3 |       13 | astar(h_zero)  | True     | True         | solved   | on pop        |     154 |    1.4374    |             31 |     55 |      15 |             1       |
+|          4 |       3 |       19 | bfs            | True     | True         | solved   | on generation |     165 |    1.3758    |             20 |     77 |      19 |             1.18462 |
+|          4 |       3 |       19 | ucs            | True     | True         | solved   | on pop        |     158 |    1.4894    |             22 |     65 |      21 |             1       |
+|          4 |       3 |       19 | dls(d*)        | True     | True         | solved   | on visit      |    2914 |   29.5704    |             20 |     77 |      19 |             1.18462 |
+|          4 |       3 |       19 | dls(d*-1)      | False    |              | cutoff   | on visit      |   81913 | 1007.92      |             19 |    nan |     nan |           nan       |
+|          4 |       3 |       19 | ids            | True     | True         | solved   | on visit      |  203267 | 2362.08      |             20 |     77 |      19 |             1.18462 |
+|          4 |       3 |       19 | greedy(h_zero) | True     | True         | solved   | on pop        |     170 |    2.2122    |             20 |     77 |      19 |             1.18462 |
+|          4 |       3 |       19 | astar(h_zero)  | True     | True         | solved   | on pop        |     158 |    1.5331    |             22 |     65 |      21 |             1       |
+|          5 |       2 |       12 | bfs            | True     | True         | solved   | on generation |      72 |    0.5966    |             12 |     46 |      12 |             1.35294 |
+|          5 |       2 |       12 | ucs            | True     | True         | solved   | on pop        |      65 |    0.5598    |             12 |     34 |      12 |             1       |
+|          5 |       2 |       12 | dls(d*)        | True     | True         | solved   | on visit      |     874 |   10.2297    |             13 |     46 |      12 |             1.35294 |
+|          5 |       2 |       12 | dls(d*-1)      | False    |              | cutoff   | on visit      |    1242 |   12.5219    |             12 |    nan |     nan |           nan       |
+|          5 |       2 |       12 | ids            | True     | True         | solved   | on visit      |    3770 |   33.4626    |             13 |     46 |      12 |             1.35294 |
+|          5 |       2 |       12 | greedy(h_zero) | True     | True         | solved   | on pop        |      78 |    0.5576    |             12 |     46 |      12 |             1.35294 |
+|          5 |       2 |       12 | astar(h_zero)  | True     | True         | solved   | on pop        |      65 |    0.7272    |             12 |     34 |      12 |             1       |
+|          6 |       2 |        3 | bfs            | True     | True         | solved   | on generation |       6 |    0.0696    |              7 |      7 |       3 |             1       |
+|          6 |       2 |        3 | ucs            | True     | True         | solved   | on pop        |       4 |    0.0497    |              6 |      7 |       3 |             1       |
+|          6 |       2 |        3 | dls(d*)        | True     | True         | solved   | on visit      |       4 |    0.0491    |              4 |      7 |       3 |             1       |
+|          6 |       2 |        3 | dls(d*-1)      | False    |              | cutoff   | on visit      |       4 |    0.0382    |              3 |    nan |     nan |           nan       |
+|          6 |       2 |        3 | ids            | True     | True         | solved   | on visit      |       9 |    0.1065    |              4 |      7 |       3 |             1       |
+|          6 |       2 |        3 | greedy(h_zero) | True     | True         | solved   | on pop        |      13 |    0.1084    |             10 |      7 |       3 |             1       |
+|          6 |       2 |        3 | astar(h_zero)  | True     | True         | solved   | on pop        |       4 |    0.0465999 |              6 |      7 |       3 |             1       |
+|          7 |       1 |        6 | bfs            | True     | True         | solved   | on generation |      26 |    0.164     |             10 |     26 |       6 |             1       |
+|          7 |       1 |        6 | ucs            | True     | True         | solved   | on pop        |      31 |    0.257     |             10 |     26 |       6 |             1       |
+|          7 |       1 |        6 | dls(d*)        | True     | True         | solved   | on visit      |      27 |    0.219     |              7 |     26 |       6 |             1       |
+|          7 |       1 |        6 | dls(d*-1)      | False    |              | cutoff   | on visit      |      41 |    0.3342    |              6 |    nan |     nan |           nan       |
+|          7 |       1 |        6 | ids            | True     | True         | solved   | on visit      |     102 |    0.8709    |              7 |     26 |       6 |             1       |
+|          7 |       1 |        6 | greedy(h_zero) | True     | True         | solved   | on pop        |      30 |    0.2136    |             10 |     26 |       6 |             1       |
+|          7 |       1 |        6 | astar(h_zero)  | True     | True         | solved   | on pop        |      31 |    0.2667    |             10 |     26 |       6 |             1       |
+|          8 |       3 |       21 | bfs            | True     | True         | solved   | on generation |     207 |    1.7522    |             22 |     59 |      21 |             1       |
+|          8 |       3 |       21 | ucs            | True     | True         | solved   | on pop        |     203 |    1.436     |             20 |     59 |      21 |             1       |
+|          8 |       3 |       21 | dls(d*)        | True     | True         | solved   | on visit      |   62156 |  644.551     |             22 |     59 |      21 |             1       |
+|          8 |       3 |       21 | dls(d*-1)      | False    |              | cutoff   | on visit      |  116025 | 1339.99      |             21 |    nan |     nan |           nan       |
+|          8 |       3 |       21 | ids            | True     | True         | solved   | on visit      |  385935 | 4106.87      |             22 |     59 |      21 |             1       |
+|          8 |       3 |       21 | greedy(h_zero) | True     | True         | solved   | on pop        |     214 |    2.7324    |             22 |     59 |      21 |             1       |
+|          8 |       3 |       21 | astar(h_zero)  | True     | True         | solved   | on pop        |     203 |    3.3946    |             20 |     59 |      21 |             1       |
+|          9 |       1 |        3 | bfs            | True     | True         | solved   | on generation |       7 |    0.0851    |              5 |     11 |       3 |             1       |
+|          9 |       1 |        3 | ucs            | True     | True         | solved   | on pop        |      12 |    0.104     |              6 |     11 |       3 |             1       |
+|          9 |       1 |        3 | dls(d*)        | True     | True         | solved   | on visit      |       8 |    0.0754    |              4 |     11 |       3 |             1       |
+|          9 |       1 |        3 | dls(d*-1)      | False    |              | cutoff   | on visit      |       4 |    0.0356    |              3 |    nan |     nan |           nan       |
+|          9 |       1 |        3 | ids            | True     | True         | solved   | on visit      |      13 |    0.1267    |              4 |     11 |       3 |             1       |
+|          9 |       1 |        3 | greedy(h_zero) | True     | True         | solved   | on pop        |      11 |    0.0828    |              6 |     11 |       3 |             1       |
+|          9 |       1 |        3 | astar(h_zero)  | True     | True         | solved   | on pop        |      12 |    0.102     |              6 |     11 |       3 |             1       |
+|         10 |       2 |        5 | bfs            | True     | True         | solved   | on generation |      22 |    0.2047    |             13 |     15 |       5 |             1       |
+|         10 |       2 |        5 | ucs            | True     | True         | solved   | on pop        |      31 |    0.2856    |             18 |     15 |       7 |             1       |
+|         10 |       2 |        5 | dls(d*)        | True     | True         | solved   | on visit      |      32 |    0.72      |              6 |     15 |       5 |             1       |
+|         10 |       2 |        5 | dls(d*-1)      | False    |              | cutoff   | on visit      |      20 |    0.339     |              5 |    nan |     nan |           nan       |
+|         10 |       2 |        5 | ids            | True     | True         | solved   | on visit      |      66 |    1.5829    |              6 |     15 |       5 |             1       |
+|         10 |       2 |        5 | greedy(h_zero) | True     | True         | solved   | on pop        |      36 |    0.8392    |             15 |     15 |       5 |             1       |
+|         10 |       2 |        5 | astar(h_zero)  | True     | True         | solved   | on pop        |      31 |    0.8705    |             18 |     15 |       7 |             1       |
+|         11 |       2 |       14 | bfs            | True     | True         | solved   | on generation |      75 |    1.1802    |             11 |     50 |      14 |             1.08696 |
+|         11 |       2 |       14 | ucs            | True     | True         | solved   | on pop        |      74 |    1.1726    |             14 |     46 |      14 |             1       |
+|         11 |       2 |       14 | dls(d*)        | True     | True         | solved   | on visit      |     994 |   13.0126    |             15 |     50 |      14 |             1.08696 |
+|         11 |       2 |       14 | dls(d*-1)      | False    |              | cutoff   | on visit      |    2000 |   30.3559    |             14 |    nan |     nan |           nan       |
+|         11 |       2 |       14 | ids            | True     | True         | solved   | on visit      |    6903 |  108.644     |             15 |     50 |      14 |             1.08696 |
+|         11 |       2 |       14 | greedy(h_zero) | True     | True         | solved   | on pop        |      77 |    1.2797    |             11 |     50 |      14 |             1.08696 |
+|         11 |       2 |       14 | astar(h_zero)  | True     | True         | solved   | on pop        |      74 |    1.4919    |             14 |     46 |      14 |             1       |
+|         12 |       1 |        6 | bfs            | True     | True         | solved   | on generation |      23 |    0.4264    |             10 |     26 |       6 |             1.3     |
+|         12 |       1 |        6 | ucs            | True     | True         | solved   | on pop        |      28 |    0.311     |             10 |     20 |       6 |             1       |
+|         12 |       1 |        6 | dls(d*)        | True     | True         | solved   | on visit      |       7 |    0.0814    |              7 |     26 |       6 |             1.3     |
+|         12 |       1 |        6 | dls(d*-1)      | False    |              | cutoff   | on visit      |      41 |    0.3933    |              6 |    nan |     nan |           nan       |
+|         12 |       1 |        6 | ids            | True     | True         | solved   | on visit      |      82 |    0.9519    |              7 |     26 |       6 |             1.3     |
+|         12 |       1 |        6 | greedy(h_zero) | True     | True         | solved   | on pop        |      29 |    0.4866    |             10 |     26 |       6 |             1.3     |
+|         12 |       1 |        6 | astar(h_zero)  | True     | True         | solved   | on pop        |      28 |    0.5274    |             10 |     20 |       6 |             1       |
+|         13 |       3 |       20 | bfs            | True     | True         | solved   | on generation |     150 |    2.0919    |             17 |     80 |      20 |             1.05263 |
+|         13 |       3 |       20 | ucs            | True     | True         | solved   | on pop        |     168 |    1.8733    |             14 |     76 |      20 |             1       |
+|         13 |       3 |       20 | dls(d*)        | True     | True         | solved   | on visit      |     192 |    3.5001    |             21 |     80 |      20 |             1.05263 |
+|         13 |       3 |       20 | dls(d*-1)      | False    |              | cutoff   | on visit      |    7062 |   97.4279    |             20 |    nan |     nan |           nan       |
+|         13 |       3 |       20 | ids            | True     | True         | solved   | on visit      |   27044 |  371.005     |             21 |     80 |      20 |             1.05263 |
+|         13 |       3 |       20 | greedy(h_zero) | True     | True         | solved   | on pop        |     165 |    3.0041    |             17 |     80 |      20 |             1.05263 |
+|         13 |       3 |       20 | astar(h_zero)  | True     | True         | solved   | on pop        |     168 |    2.2387    |             14 |     76 |      20 |             1       |
+|         14 |       2 |        7 | bfs            | True     | True         | solved   | on generation |      47 |    0.7068    |             16 |     29 |       7 |             1.16    |
+|         14 |       2 |        7 | ucs            | True     | True         | solved   | on pop        |      56 |    0.6047    |             16 |     25 |       9 |             1       |
+|         14 |       2 |        7 | dls(d*)        | True     | True         | solved   | on visit      |      75 |    0.9334    |              8 |     29 |       7 |             1.16    |
+|         14 |       2 |        7 | dls(d*-1)      | False    |              | cutoff   | on visit      |      91 |    1.6561    |              7 |    nan |     nan |           nan       |
+|         14 |       2 |        7 | ids            | True     | True         | solved   | on visit      |     246 |    3.6089    |              8 |     29 |       7 |             1.16    |
+|         14 |       2 |        7 | greedy(h_zero) | True     | True         | solved   | on pop        |      57 |    0.533     |             16 |     29 |       7 |             1.16    |
+|         14 |       2 |        7 | astar(h_zero)  | True     | True         | solved   | on pop        |      56 |    0.4857    |             16 |     25 |       9 |             1       |
+|         15 |       3 |       14 | bfs            | True     | True         | solved   | on generation |     128 |    1.9966    |             15 |     62 |      14 |             1       |
+|         15 |       3 |       14 | ucs            | True     | True         | solved   | on pop        |     166 |    2.6623    |             19 |     62 |      18 |             1       |
+|         15 |       3 |       14 | dls(d*)        | True     | True         | solved   | on visit      |    6896 |   95.8607    |             15 |     62 |      14 |             1       |
+|         15 |       3 |       14 | dls(d*-1)      | False    |              | cutoff   | on visit      |    5429 |   80.5867    |             14 |    nan |     nan |           nan       |
+|         15 |       3 |       14 | ids            | True     | True         | solved   | on visit      |   20114 |  252.192     |             15 |     62 |      14 |             1       |
+|         15 |       3 |       14 | greedy(h_zero) | True     | True         | solved   | on pop        |     137 |    1.351     |             15 |     62 |      14 |             1       |
+|         15 |       3 |       14 | astar(h_zero)  | True     | True         | solved   | on pop        |     166 |    1.9527    |             19 |     62 |      18 |             1       |
+|         16 |       3 |       12 | bfs            | True     | True         | solved   | on generation |     131 |    0.8569    |             24 |     28 |      12 |             1       |
+|         16 |       3 |       12 | ucs            | True     | True         | solved   | on pop        |     106 |    1.0843    |             26 |     28 |      12 |             1       |
+|         16 |       3 |       12 | dls(d*)        | True     | True         | solved   | on visit      |      72 |    0.8235    |             13 |     28 |      12 |             1       |
+|         16 |       3 |       12 | dls(d*-1)      | False    |              | cutoff   | on visit      |    1916 |   19.0187    |             12 |    nan |     nan |           nan       |
+|         16 |       3 |       12 | ids            | True     | True         | solved   | on visit      |    4385 |   48.8444    |             13 |     28 |      12 |             1       |
+|         16 |       3 |       12 | greedy(h_zero) | True     | True         | solved   | on pop        |     154 |    1.6592    |             24 |     28 |      12 |             1       |
+|         16 |       3 |       12 | astar(h_zero)  | True     | True         | solved   | on pop        |     106 |    1.197     |             26 |     28 |      12 |             1       |
+|         17 |       2 |       14 | bfs            | True     | True         | solved   | on generation |      77 |    0.6312    |             12 |     52 |      14 |             1       |
+|         17 |       2 |       14 | ucs            | True     | True         | solved   | on pop        |      76 |    0.7556    |             12 |     52 |      14 |             1       |
+|         17 |       2 |       14 | dls(d*)        | True     | True         | solved   | on visit      |    2543 |   29.5056    |             15 |     52 |      14 |             1       |
+|         17 |       2 |       14 | dls(d*-1)      | False    |              | cutoff   | on visit      |    3690 |   37.7076    |             14 |    nan |     nan |           nan       |
+|         17 |       2 |       14 | ids            | True     | True         | solved   | on visit      |   11158 |  125.452     |             15 |     52 |      14 |             1       |
+|         17 |       2 |       14 | greedy(h_zero) | True     | True         | solved   | on pop        |      80 |    0.8826    |             12 |     52 |      14 |             1       |
+|         17 |       2 |       14 | astar(h_zero)  | True     | True         | solved   | on pop        |      76 |    0.724     |             12 |     52 |      14 |             1       |
+|         18 |       2 |       14 | bfs            | True     | True         | solved   | on generation |      80 |    0.8246    |             10 |     52 |      14 |             1.36842 |
+|         18 |       2 |       14 | ucs            | True     | True         | solved   | on pop        |      73 |    0.7541    |             12 |     38 |      14 |             1       |
+|         18 |       2 |       14 | dls(d*)        | True     | True         | solved   | on visit      |    1881 |   20.9528    |             15 |     52 |      14 |             1.36842 |
+|         18 |       2 |       14 | dls(d*-1)      | False    |              | cutoff   | on visit      |    2696 |   28.1999    |             14 |    nan |     nan |           nan       |
+|         18 |       2 |       14 | ids            | True     | True         | solved   | on visit      |    8564 |   99.6052    |             15 |     52 |      14 |             1.36842 |
+|         18 |       2 |       14 | greedy(h_zero) | True     | True         | solved   | on pop        |      86 |    0.8589    |             10 |     52 |      14 |             1.36842 |
+|         18 |       2 |       14 | astar(h_zero)  | True     | True         | solved   | on pop        |      73 |    0.8574    |             12 |     38 |      14 |             1       |
+|         19 |       1 |        3 | bfs            | True     | True         | solved   | on generation |       7 |    0.1055    |              5 |     11 |       3 |             1       |
+|         19 |       1 |        3 | ucs            | True     | True         | solved   | on pop        |      12 |    0.1427    |              6 |     11 |       3 |             1       |
+|         19 |       1 |        3 | dls(d*)        | True     | True         | solved   | on visit      |       8 |    0.1081    |              4 |     11 |       3 |             1       |
+|         19 |       1 |        3 | dls(d*-1)      | False    |              | cutoff   | on visit      |       4 |    0.0499    |              3 |    nan |     nan |           nan       |
+|         19 |       1 |        3 | ids            | True     | True         | solved   | on visit      |      13 |    0.2183    |              4 |     11 |       3 |             1       |
+|         19 |       1 |        3 | greedy(h_zero) | True     | True         | solved   | on pop        |      11 |    0.1199    |              6 |     11 |       3 |             1       |
+|         19 |       1 |        3 | astar(h_zero)  | True     | True         | solved   | on pop        |      12 |    0.1422    |              6 |     11 |       3 |             1       |
+|         20 |       3 |       15 | bfs            | True     | True         | solved   | on generation |     156 |    1.2561    |             19 |     55 |      15 |             1.07843 |
+|         20 |       3 |       15 | ucs            | True     | True         | solved   | on pop        |     145 |    1.9449    |             24 |     51 |      15 |             1       |
+|         20 |       3 |       15 | dls(d*)        | True     | True         | solved   | on visit      |    2618 |   29.3973    |             16 |     55 |      15 |             1.07843 |
+|         20 |       3 |       15 | dls(d*-1)      | False    |              | cutoff   | on visit      |    5655 |   60.8463    |             15 |    nan |     nan |           nan       |
+|         20 |       3 |       15 | ids            | True     | True         | solved   | on visit      |   18547 |  186.565     |             16 |     55 |      15 |             1.07843 |
+|         20 |       3 |       15 | greedy(h_zero) | True     | True         | solved   | on pop        |     160 |    1.1204    |             19 |     55 |      15 |             1.07843 |
+|         20 |       3 |       15 | astar(h_zero)  | True     | True         | solved   | on pop        |     145 |    1.1831    |             24 |     51 |      15 |             1       |
+|         21 |       2 |        6 | bfs            | True     | True         | solved   | on generation |      30 |    0.2231    |             14 |     16 |       6 |             1       |
+|         21 |       2 |        6 | ucs            | True     | True         | solved   | on pop        |      31 |    0.266     |             17 |     16 |       6 |             1       |
+|         21 |       2 |        6 | dls(d*)        | True     | True         | solved   | on visit      |      48 |    0.3472    |              7 |     16 |       6 |             1       |
+|         21 |       2 |        6 | dls(d*-1)      | False    |              | cutoff   | on visit      |      41 |    0.2896    |              6 |    nan |     nan |           nan       |
+|         21 |       2 |        6 | ids            | True     | True         | solved   | on visit      |     123 |    2.4811    |              7 |     16 |       6 |             1       |
+|         21 |       2 |        6 | greedy(h_zero) | True     | True         | solved   | on pop        |      40 |    0.4347    |             14 |     16 |       6 |             1       |
+|         21 |       2 |        6 | astar(h_zero)  | True     | True         | solved   | on pop        |      31 |    0.2637    |             17 |     16 |       6 |             1       |
+|         22 |       2 |       18 | bfs            | True     | True         | solved   | on generation |      84 |    0.5197    |             10 |     72 |      18 |             1.02857 |
+|         22 |       2 |       18 | ucs            | True     | True         | solved   | on pop        |      82 |    0.5571    |             10 |     70 |      18 |             1       |
+|         22 |       2 |       18 | dls(d*)        | True     | True         | solved   | on visit      |   15015 |  158.863     |             19 |     72 |      18 |             1.02857 |
+|         22 |       2 |       18 | dls(d*-1)      | False    |              | cutoff   | on visit      |   20543 |  214.74      |             18 |    nan |     nan |           nan       |
+|         22 |       2 |       18 | ids            | True     | True         | solved   | on visit      |   65877 |  727.75      |             19 |     72 |      18 |             1.02857 |
+|         22 |       2 |       18 | greedy(h_zero) | True     | True         | solved   | on pop        |      88 |    0.8367    |             10 |     72 |      18 |             1.02857 |
+|         22 |       2 |       18 | astar(h_zero)  | True     | True         | solved   | on pop        |      82 |    0.8512    |             10 |     70 |      18 |             1       |
+|         23 |       2 |        5 | bfs            | True     | True         | solved   | on generation |      19 |    0.2523    |             12 |     17 |       5 |             1       |
+|         23 |       2 |        5 | ucs            | True     | True         | solved   | on pop        |      31 |    0.3444    |             14 |     17 |       5 |             1       |
+|         23 |       2 |        5 | dls(d*)        | True     | True         | solved   | on visit      |      28 |    0.2965    |              6 |     17 |       5 |             1       |
+|         23 |       2 |        5 | dls(d*-1)      | False    |              | cutoff   | on visit      |      20 |    0.2148    |              5 |    nan |     nan |           nan       |
+|         23 |       2 |        5 | ids            | True     | True         | solved   | on visit      |      62 |    5.1334    |              6 |     17 |       5 |             1       |
+|         23 |       2 |        5 | greedy(h_zero) | True     | True         | solved   | on pop        |      30 |    0.5612    |             13 |     17 |       5 |             1       |
+|         23 |       2 |        5 | astar(h_zero)  | True     | True         | solved   | on pop        |      31 |    0.5763    |             14 |     17 |       5 |             1       |
+|         24 |       3 |       13 | bfs            | True     | True         | solved   | on generation |     131 |    1.2022    |             21 |     45 |      13 |             1.07143 |
+|         24 |       3 |       13 | ucs            | True     | True         | solved   | on pop        |     154 |    1.5523    |             23 |     42 |      14 |             1       |
+|         24 |       3 |       13 | dls(d*)        | True     | True         | solved   | on visit      |    1795 |   17.9       |             14 |     45 |      13 |             1.07143 |
+|         24 |       3 |       13 | dls(d*-1)      | False    |              | cutoff   | on visit      |    3040 |   33.384     |             13 |    nan |     nan |           nan       |
+|         24 |       3 |       13 | ids            | True     | True         | solved   | on visit      |    8542 |   97.3081    |             14 |     45 |      13 |             1.07143 |
+|         24 |       3 |       13 | greedy(h_zero) | True     | True         | solved   | on pop        |     147 |    1.4144    |             21 |     45 |      13 |             1.07143 |
+|         24 |       3 |       13 | astar(h_zero)  | True     | True         | solved   | on pop        |     154 |    1.7298    |             23 |     42 |      14 |             1       |
+|         25 |       1 |        2 | bfs            | True     | True         | solved   | on generation |       3 |    0.0629    |              3 |      8 |       2 |             1       |
+|         25 |       1 |        2 | ucs            | True     | True         | solved   | on pop        |       5 |    0.079     |              5 |      8 |       2 |             1       |
+|         25 |       1 |        2 | dls(d*)        | True     | True         | solved   | on visit      |       3 |    0.0492    |              3 |      8 |       2 |             1       |
+|         25 |       1 |        2 | dls(d*-1)      | False    |              | cutoff   | on visit      |       1 |    0.0232    |              2 |    nan |     nan |           nan       |
+|         25 |       1 |        2 | ids            | True     | True         | solved   | on visit      |       4 |    0.0794    |              3 |      8 |       2 |             1       |
+|         25 |       1 |        2 | greedy(h_zero) | True     | True         | solved   | on pop        |       5 |    0.0636    |              5 |      8 |       2 |             1       |
+|         25 |       1 |        2 | astar(h_zero)  | True     | True         | solved   | on pop        |       5 |    0.0723    |              5 |      8 |       2 |             1       |
+|         26 |       3 |       21 | bfs            | True     | True         | solved   | on generation |     134 |    1.142     |             17 |     85 |      21 |             1.13333 |
+|         26 |       3 |       21 | ucs            | True     | True         | solved   | on pop        |     113 |    1.0206    |             10 |     75 |      21 |             1       |
+|         26 |       3 |       21 | dls(d*)        | True     | True         | solved   | on visit      |   62771 |  907.809     |             22 |     85 |      21 |             1.13333 |
+|         26 |       3 |       21 | dls(d*-1)      | False    |              | cutoff   | on visit      |   79474 | 1062.77      |             21 |    nan |     nan |           nan       |
+|         26 |       3 |       21 | ids            | True     | True         | solved   | on visit      |  299836 | 3842.24      |             22 |     85 |      21 |             1.13333 |
+|         26 |       3 |       21 | greedy(h_zero) | True     | True         | solved   | on pop        |     150 |    1.4659    |             18 |     85 |      21 |             1.13333 |
+|         26 |       3 |       21 | astar(h_zero)  | True     | True         | solved   | on pop        |     113 |    1.1197    |             10 |     75 |      21 |             1       |
+|         27 |       1 |        4 | bfs            | True     | True         | solved   | on generation |      12 |    0.1503    |              6 |     14 |       4 |             1       |
+|         27 |       1 |        4 | ucs            | True     | True         | solved   | on pop        |      20 |    0.2594    |             10 |     14 |       4 |             1       |
+|         27 |       1 |        4 | dls(d*)        | True     | True         | solved   | on visit      |      16 |    0.1863    |              5 |     14 |       4 |             1       |
+|         27 |       1 |        4 | dls(d*-1)      | False    |              | cutoff   | on visit      |       9 |    0.1036    |              4 |    nan |     nan |           nan       |
+|         27 |       1 |        4 | ids            | True     | True         | solved   | on visit      |      30 |    0.3525    |              5 |     14 |       4 |             1       |
+|         27 |       1 |        4 | greedy(h_zero) | True     | True         | solved   | on pop        |      18 |    0.185     |             10 |     14 |       4 |             1       |
+|         27 |       1 |        4 | astar(h_zero)  | True     | True         | solved   | on pop        |      20 |    0.2716    |             10 |     14 |       4 |             1       |
+|         28 |       1 |        3 | bfs            | True     | True         | solved   | on generation |       6 |    0.1162    |              5 |      9 |       3 |             1       |
+|         28 |       1 |        3 | ucs            | True     | True         | solved   | on pop        |       8 |    0.1051    |              5 |      9 |       3 |             1       |
+|         28 |       1 |        3 | dls(d*)        | True     | True         | solved   | on visit      |       5 |    0.0691    |              4 |      9 |       3 |             1       |
+|         28 |       1 |        3 | dls(d*-1)      | False    |              | cutoff   | on visit      |       4 |    0.0499    |              3 |    nan |     nan |           nan       |
+|         28 |       1 |        3 | ids            | True     | True         | solved   | on visit      |      10 |    0.1421    |              4 |      9 |       3 |             1       |
+|         28 |       1 |        3 | greedy(h_zero) | True     | True         | solved   | on pop        |      10 |    0.1054    |              6 |      9 |       3 |             1       |
+|         28 |       1 |        3 | astar(h_zero)  | True     | True         | solved   | on pop        |       8 |    0.1007    |              5 |      9 |       3 |             1       |
+|         29 |       2 |        7 | bfs            | True     | True         | solved   | on generation |      41 |    0.4046    |             16 |     23 |       7 |             1.21053 |
+|         29 |       2 |        7 | ucs            | True     | True         | solved   | on pop        |      47 |    0.536     |             18 |     19 |       9 |             1       |
+|         29 |       2 |        7 | dls(d*)        | True     | True         | solved   | on visit      |      11 |    0.1216    |              8 |     23 |       7 |             1.21053 |
+|         29 |       2 |        7 | dls(d*-1)      | False    |              | cutoff   | on visit      |      87 |    1.2973    |              7 |    nan |     nan |           nan       |
+|         29 |       2 |        7 | ids            | True     | True         | solved   | on visit      |     176 |    1.9761    |              8 |     23 |       7 |             1.21053 |
+|         29 |       2 |        7 | greedy(h_zero) | True     | True         | solved   | on pop        |      54 |    0.5077    |             16 |     23 |       7 |             1.21053 |
+|         29 |       2 |        7 | astar(h_zero)  | True     | True         | solved   | on pop        |      47 |    0.5192    |             18 |     19 |       9 |             1       |

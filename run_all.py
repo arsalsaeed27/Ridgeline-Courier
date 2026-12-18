@@ -11,7 +11,8 @@ from collections import defaultdict
 from oel.config import RESULTS_DIR, parse_cli
 from oel.experiments import (cost_gap, depcache, eval_along_route, framework, fuel_reserve, heuristic_eval,
                             heuristic_scenarios, llm_eval, memory_limit, minimax_nodes, search_small,
-                            slip_analysis, standin_demo, validator_fault_injection, weighted_astar, part_a)
+                            slip_analysis, standin_demo, validator_fault_injection, weighted_astar, part_a,
+                            tournament, tuning_sensitivity)
 from oel.stamp import get_logger, stamp
 from oel.world.plots import plot_elevation_map, plot_instance_map
 
@@ -50,12 +51,24 @@ EXPERIMENTS = [
     _experiment(weighted_astar, PLAN, RUNNER, full_only=True),
     _experiment(memory_limit, MAP + ("fuel_reserve",), RUNNER, full_only=True),
     # (the 30 scenarios re-draw the stops, so a moved stop does not change them)
-    _experiment(heuristic_scenarios, MAP + ("fuel_reserve",), RUNNER, "30 scenarios, fast variants", False),
+    # full mode only in quick (decision 2026-12-18): ~60-80 s after a live change; reused when unchanged
+    _experiment(heuristic_scenarios, MAP + ("fuel_reserve",), RUNNER, None, False, full_only=True),
     # placeholder rival + plain replanner: minutes per game at high slip, so full mode only
     _experiment(eval_along_route, PLAN + SIM, GAMES, full_only=True),
     _experiment(minimax_nodes, PLAN + ("rival_depth",), GAMES, "10 positions, depths 2-4"),
+    # Part C tuning: one-at-a-time sensitivity of the agent's eight weights (quick: 8 games per setting;
+    # full: 20 and writes the tuned weights that the tournament uses)
+    # full mode only in quick (decision 2026-12-18): 200-300 s after a live change; reused when unchanged
+    _experiment(tuning_sensitivity, PLAN + SIM + GAME, GAMES, None, full_only=True),
+    # Part C tournament: three agents; quick = 8 games per row, patient rival only; full = 100 games per
+    # row, both opponents. Depends on the tuned weights file, so a retune reruns it.
+    depcache.Experiment("tournament", tournament.run, PLAN + SIM + GAME,
+                        GAMES + ("oel/experiments/tuning_sensitivity.py", "oel/experiments/tournament.py",
+                                 "results/tables/tuned_weights.json"), "8 games per row"),
     # (the sweep sets its own slip values, so --slip reuses it)
-    _experiment(slip_analysis, PLAN + ("seed", "max_steps", "rejoin_radius", "failed_move_cost") + GAME, GAMES, "4"),
+    # slip is declared: the full run's rival comparison plays games at the live slip (the sweep sets its own)
+    _experiment(slip_analysis, PLAN + ("slip", "seed", "max_steps", "rejoin_radius", "failed_move_cost") + GAME,
+                GAMES, "4"),
     _experiment(cost_gap, PLAN + SIM + GAME, GAMES, "8"),
     depcache.Experiment("part_a", part_a.run, MAP, ("oel/world/grid.py", "oel/experiments/part_a.py",
                                                      "oel/config.py"), None),
@@ -107,7 +120,6 @@ def main(argv=None):
     # ------------------------------------------------------------ Part A (Turn 4: M. Rayyan)
     # cost-map benchmark (NumPy vs loop, 3 sizes), PEAS, environment classification, agent type
     # (~5 s; the table of PEAS / environment / agent type is cached like the others)
-    # TODO (Turn 3): weight tuning with oel/game/tuning.py, 100-game tournament (Wilson CIs).
 
     # ------------------------------------------------------------ Part D (Turn 1: M. Arsal Saeed)
     # LLM dispatcher: 20 requests x (direct, LLM, LLM + validation). Replays the committed LLM

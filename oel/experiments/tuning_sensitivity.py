@@ -78,15 +78,21 @@ def summarise_group(rows: list) -> dict:
             "mean_deliveries": sum(r["deliveries"] for r in rows) / n}
 
 
-def run(cfg, log) -> dict:
+REDUCED_SEEDS = 8
+
+
+def run(cfg, log, reduced: bool = False) -> pd.DataFrame:
+    """Full: 20 games per setting, writes tuned_weights.json. Reduced (quick): 8 games per setting,
+    writes only the _quick table; it never overwrites the full tuned weights used by the tournament."""
     check_disjoint(TUNING_SEEDS, TOURNAMENT_SEEDS)
+    seeds = TUNING_SEEDS[:REDUCED_SEEDS] if reduced else TUNING_SEEDS
     t0 = time.perf_counter()
     base = AgentSettings.from_config(cfg)
     grid = settings_list()
     jobs = [(cfg, seed, RIVAL, agent_for(s, base))
-            for _p, _f, s in grid for seed in TUNING_SEEDS]
+            for _p, _f, s in grid for seed in seeds]
     rows = play_games(jobs, log)
-    per_setting = [summarise_group(rows[i * len(TUNING_SEEDS):(i + 1) * len(TUNING_SEEDS)])
+    per_setting = [summarise_group(rows[i * len(seeds):(i + 1) * len(seeds)])
                    for i in range(len(grid))]
     baseline = per_setting[0]
     table = []
@@ -97,6 +103,10 @@ def run(cfg, log) -> dict:
                       "deliveries_change_vs_baseline": round(stats["mean_deliveries"] - baseline["mean_deliveries"], 3)})
     table = pd.DataFrame(table)
     save_table(table, "tuning_sensitivity")
+    if reduced:
+        log.info("tuning sensitivity, QUICK (%.0f s); the full tuned weights are not recomputed:\n%s",
+                 time.perf_counter() - t0, table.to_string(index=False))
+        return table
 
     tuned = dict(base_setting())
     choice = {}

@@ -77,7 +77,7 @@ In words: a scenario is hard when the **true route is long and expensive in ways
 Figure: `scenarios_hardest_route.png`.
 
 ### 2. Where reopenings happen
-h_ours is not consistent (session 2: 15.5% of edges), so A\* reopens states in **29 of 30 scenarios** (median 1,887, max 19,023 in scenario 18). Reopenings are highest in the hard scenarios: the same long, fuel-constrained routes where h jumps when a stop is delivered and the MST shrinks. Fuel pruning removes almost all of them (mean 37 instead of 3,708), because most reopened states are fuel variants of one cell. The cost stays optimal in every scenario.
+h_ours is not consistent (session 2: 15.5% of edges), so A\* reopens states in **29 of 30 scenarios** (reserve 0: median 1,886.5 reopenings, max 19,023 in scenario 18). Reopenings are highest in the hard scenarios: the same long, fuel-constrained routes where h jumps when a stop is delivered and the MST shrinks. Fuel pruning removes almost all of them (mean 37 instead of 3,708), because most reopened states are fuel variants of one cell. The cost stays optimal in every scenario.
 
 ### 3. Where greedy goes badly wrong
 Greedy + h_ours is never optimal. It is 14% to 131% worse (median 52%), and it doesn't even save much work: 18.8k nodes against 3.6k for pruned A\*.

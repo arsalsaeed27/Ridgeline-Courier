@@ -26,6 +26,7 @@ import dataclasses
 import os
 import time
 from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
 
 import numpy as np
 
@@ -136,13 +137,23 @@ def play_games(jobs, log=None, workers: int = WORKERS) -> list:
     todo = {k: job for k, job in zip(keys, jobs) if cache.get(k) is None}
     if todo:
         t0 = time.perf_counter()
-        with ProcessPoolExecutor(min(workers, len(todo), os.cpu_count() or 1)) as pool:
-            for n, (key, row) in enumerate(zip(todo, pool.map(_job, todo.values())), 1):
-                cache.put(key, row)
-                if n % 20 == 0:
-                    cache.save()
-                    if log:
-                        log.info("games: %d/%d (%.0f s)", n, len(todo), time.perf_counter() - t0)
+        done = 0
+        try:
+            with ProcessPoolExecutor(min(workers, len(todo), os.cpu_count() or 1)) as pool:
+                for n, (key, row) in enumerate(zip(todo, pool.map(_job, todo.values())), 1):
+                    cache.put(key, row)
+                    done = n
+                    if n % 20 == 0:
+                        cache.save()
+                        if log:
+                            log.info("games: %d/%d (%.0f s)", n, len(todo), time.perf_counter() - t0)
+        except BrokenProcessPool:
+            # a worker died (on this laptop: memory pressure, WinError 6). The games are deterministic,
+            # so the rest are played here, one at a time: same results, slower.
+            if log:
+                log.warning("worker pool broke after %d games; playing the rest serially", done)
+            for key in list(todo)[done:]:
+                cache.put(key, _job(todo[key]))
         cache.save()
         if log:
             log.info("games: played %d in %.0f s, %d from the cache", len(todo),

@@ -14,10 +14,4 @@ Model-based and goal-based (A* plans a route that delivers every stop), with a u
 ## Cost map: NumPy lookup vs Python loop (`results/tables/partA_cost_map_benchmark`, `results/figures/partA_cost_map_benchmark`)
 The cost map gives the path cost of entering each cell. The vectorised version looks up each cell's value with one NumPy indexing operation; the loop version visits every cell in Python. Both give exactly the same array at every size. Times are best of several repeats on this laptop.
 
-| Grid | Cells | NumPy (ms) | Loop (ms) | Speed-up |
-|---|---|---|---|---|
-| 20 x 20 (our map, corner) | 400 | 0.002 | 0.07 | 35× |
-| 40 x 40 (our full map) | 1,600 | 0.003 | 0.28 | 85× |
-| 160 x 160 (our map tiled 4 × 4) | 25,600 | 0.025 | 4.61 | 187× |
-
-The 160 × 160 map is a synthetic city made by repeating our terrain pattern; it only tests speed. The absolute times depend on the machine; the ratio is the point.
+In every run we made, the NumPy version was faster at all three sizes, and the speed-up grew with the grid: it was lowest on the 20 × 20 corner and highest on the 160 × 160 map. The exact times change from run to run with machine load, so they are not quoted here; they are in `results/tables/partA_cost_map_benchmark` and the figure `results/figures/partA_cost_map_benchmark`. The 160 × 160 map is a synthetic city made by repeating our terrain pattern; it only tests speed. The ratio, not the absolute time, is the point.

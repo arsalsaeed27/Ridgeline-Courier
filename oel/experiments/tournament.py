@@ -41,24 +41,38 @@ def _ci(k: int, n: int) -> str:
     return f"{k}/{n} ({100*k/n:.0f}%) [{100*lo:.0f}, {100*hi:.0f}]"
 
 
+OPPONENTS_FULL = [("patient rival (main table)", "alphabeta_blocker_patient"),
+                  ("unconstrained blocker (secondary table)", "alphabeta_blocker")]
+OPPONENTS_QUICK = [OPPONENTS_FULL[0]]        # quick: the patient rival only, 8 games per row
+
+
 def run(cfg, log, reduced: bool = False):
+    """Full: 100 games per row, both opponents. Reduced (quick): 8 games per row, patient only.
+    The unconstrained-blocker table is full mode only (decision of 2026-12-17)."""
     n = N_REDUCED if reduced else N_FULL
+    opponents = OPPONENTS_QUICK if reduced else OPPONENTS_FULL
     seeds = TOURNAMENT_SEEDS[:n]
     check_disjoint(TUNING_SEEDS, seeds)
     t0 = time.perf_counter()
     with quick_label(f"QUICK, n={n}" if reduced else None):
         named = agents(cfg)
-        jobs = [(cfg, seed, RIVAL, settings) for _name, settings in named for seed in seeds]
+        jobs, labels = [], []
+        for opp_label, rival in opponents:
+            for name, settings in named:
+                for seed in seeds:
+                    jobs.append((cfg, seed, rival, settings))
+                    labels.append((opp_label, name))
         rows = pd.DataFrame(play_games(jobs, log))
-        rows.insert(0, "agent", [name for name, _s in named for _ in seeds])
-        rows.insert(1, "slip", cfg.slip)            # the replay figures need the slip of each game
+        rows.insert(0, "agent", [a for _o, a in labels])
+        rows.insert(0, "opponent", [o for o, _a in labels])
+        rows.insert(2, "slip", cfg.slip)            # the replay figures need the slip of each game
         main, nonwins = [], []
-        for name, g in rows.groupby("agent", sort=False):
+        for (opp, name), g in rows.groupby(["opponent", "agent"], sort=False):
             wins = int((g.outcome == "win").sum())
             draws = int((g.outcome == "draw").sum())
             losses = len(g) - wins - draws
             won = g[g.outcome == "win"]
-            main.append({"agent": name, "games": len(g), "win": _ci(wins, len(g)),
+            main.append({"opponent": opp, "agent": name, "games": len(g), "win": _ci(wins, len(g)),
                          "draw": _ci(draws, len(g)), "loss": _ci(losses, len(g)),
                          "mean_cost_of_wins": round(won.cost.mean(), 1) if len(won) else None,
                          "mean_deliveries": round(g.deliveries.mean(), 2),
@@ -66,24 +80,26 @@ def run(cfg, log, reduced: bool = False):
                          "mean_slips": round(g.slips.mean(), 1)})
             bad = g[g.outcome != "win"]
             for (cat, cause), c in bad.groupby(["category", "cause"]):
-                nonwins.append({"agent": name, "category": cat, "cause": cause, "games": len(c),
-                                "of_all_games_%": round(100 * len(c) / len(g), 1)})
+                nonwins.append({"opponent": opp, "agent": name, "category": cat, "cause": cause,
+                                "games": len(c), "of_all_games_%": round(100 * len(c) / len(g), 1)})
         main_t = pd.DataFrame(main)
-        nonwin_t = pd.DataFrame(nonwins, columns=["agent", "category", "cause", "games", "of_all_games_%"])
+        nonwin_t = pd.DataFrame(nonwins, columns=["opponent", "agent", "category", "cause", "games",
+                                                  "of_all_games_%"])
         save_table(main_t, "tournament_main")
         save_table(nonwin_t, "tournament_nonwins")
         save_table(rows.drop(columns=["runtime_s"]), "tournament_runs")
 
-        default = rows[rows.agent == named[1][0]].reset_index(drop=True)
+        # replay figures: the main (patient) table, default agent
+        patient = rows[(rows.opponent == OPPONENTS_FULL[0][0]) & (rows.agent == named[1][0])].reset_index(drop=True)
         patient_cfg = dataclasses.replace(cfg, rival_policy=RIVAL)
-        if (default.outcome == "win").any():
-            win = default[default.outcome == "win"].iloc[0]
-            plot_replay(patient_cfg, default, win, "tournament_replay_win")
+        if (patient.outcome == "win").any():
+            win = patient[patient.outcome == "win"].iloc[0]
+            plot_replay(patient_cfg, patient, win, "tournament_replay_win")
             win_note = f"a win (seed {int(win.seed)})"
         else:
             win_note = "NO win in this row: the closest game (most deliveries) instead"
-        nonwin = default[default.outcome != "win"].sort_values("deliveries", ascending=False).iloc[0]
-        plot_replay(patient_cfg, default, nonwin, "tournament_replay_nonwin")
+        nonwin = patient[patient.outcome != "win"].sort_values("deliveries", ascending=False).iloc[0]
+        plot_replay(patient_cfg, patient, nonwin, "tournament_replay_nonwin")
     log.info("tournament (%.0f s; replay figure: %s):\n%s", time.perf_counter() - t0, win_note,
              main_t.to_string(index=False))
     log.info("non-wins:\n%s", nonwin_t.to_string(index=False))

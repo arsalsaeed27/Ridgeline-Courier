@@ -1,0 +1,6 @@
+# Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97
+PEAS,description,note
+Performance,parcels delivered (5 of 5 wins); path cost and fuel paid; no stranding; finish within 600 steps,a win is worth most; a draw (step limit) and a stranding (no legal move) are both failures
+Environment,"a 40x40 city: terrain (road, grass, mud, ford), blocked cells, 4 charging stations, the depot (recharges), 3 teleport tunnels, hills (heights 0-9), 5 stops, and a rival blocker robot",the real instance 38bfda97; a moved stop or a switched twist is a live change
+Actuators,"move N / S / E / W, jump through a tunnel, wait one step","each move costs terrain + climb, burns fuel (regen on descent); a slip turns a move 90 degrees with probability 0.25"
+Sensors,"own cell, fuel, delivered flags (from the map and the simulator); the rival's cell (it is in view of the game window)",the map and the terrain costs are known in advance; the slip is not seen until after the move

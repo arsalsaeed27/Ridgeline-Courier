@@ -15,6 +15,7 @@ recomputes and stores.
 """
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
 import shutil
@@ -77,7 +78,31 @@ def _restore(folder: Path) -> None:
     stamps.MANIFEST.write_text(json.dumps(manifest, indent=2, sort_keys=True))
 
 
-def _store(folder: Path, paths) -> None:
+STALE_LABEL = "STALE: from committed full run, not recomputed for this configuration"
+
+
+def _last_full_record(cache_root: Path, name: str):
+    """The configuration of the last FULL run of this experiment (what results/ still holds), or None."""
+    path = cache_root / "outputs" / name / "last_full.json"
+    return json.loads(path.read_text()) if path.exists() else None
+
+
+def config_hash(cfg) -> str:
+    """A hash of EVERY configuration value (arrays by content), so two configurations can be compared."""
+    blob = {f.name: _value(getattr(cfg, f.name)) for f in dataclasses.fields(cfg)
+            if f.name not in ("quick", "overrides", "overrides_text")}
+    return hashlib.sha256(json.dumps(blob, sort_keys=True, default=str).encode()).hexdigest()[:16]
+
+
+def _write_last_full(cache_root: Path, name: str, cfg) -> None:
+    """Written by the FULL run itself: which options it had, and a hash of the whole configuration."""
+    folder = cache_root / "outputs" / name
+    folder.mkdir(parents=True, exist_ok=True)
+    record = {"computed_for": list(cfg.overrides), "config_hash": config_hash(cfg)}
+    (folder / "last_full.json").write_text(json.dumps(record, indent=1))
+
+
+def _store(folder: Path, paths, overrides=()) -> None:
     results = stamps.MANIFEST.parent
     manifest = json.loads(stamps.MANIFEST.read_text())
     if folder.exists():
@@ -88,7 +113,7 @@ def _store(folder: Path, paths) -> None:
         (folder / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, folder / rel)
         files[rel] = manifest[rel]
-    (folder / "meta.json").write_text(json.dumps({"files": files}, indent=1))
+    (folder / "meta.json").write_text(json.dumps({"files": files, "computed_for": list(overrides)}, indent=1))
 
 
 def run_experiment(exp: Experiment, cfg, log, cache_root: Path = CACHE_ROOT) -> str:
@@ -104,7 +129,14 @@ def run_experiment(exp: Experiment, cfg, log, cache_root: Path = CACHE_ROOT) -> 
                 reduced = " (reduced QUICK files)" if folder.name == "quick" and exp.reduced_n else ""
                 return f"reused{reduced}"
         if exp.full_only:
-            return "SKIPPED (full mode only: results/ still describes the previous config)"
+            # not recomputed in quick mode: say so, and say which configuration the output is from
+            record = _last_full_record(cache_root, exp.name)
+            computed = " ".join(record["computed_for"]) if record and record["computed_for"] else (
+                "default configuration" if record else "no full run recorded")
+            label = f"{STALE_LABEL}. Computed for: {computed}. This run: {' '.join(cfg.overrides) or 'default configuration'}"
+            if log is not None:
+                log.warning("%s: %s", exp.name, label)
+            return label
     reduced = cfg.quick and exp.reduced_n is not None
     start = len(stamps.RECORDED)
     with stamps.quick_label(f"QUICK, n={exp.reduced_n}" if reduced else None):
@@ -117,6 +149,8 @@ def run_experiment(exp: Experiment, cfg, log, cache_root: Path = CACHE_ROOT) -> 
         for old in home.parent.iterdir():
             if old.name != key:
                 shutil.rmtree(old)
-    _store(home / ("quick" if cfg.quick else "full"), stamps.RECORDED[start:])
+    _store(home / ("quick" if cfg.quick else "full"), stamps.RECORDED[start:], cfg.overrides)
+    if not cfg.quick:
+        _write_last_full(cache_root, exp.name, cfg)
     what = f"recomputed (REDUCED: QUICK, n={exp.reduced_n})" if reduced else "recomputed"
     return f"{what} in {time.perf_counter() - t0:.0f} s"

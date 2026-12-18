@@ -279,8 +279,25 @@ def plot(table: pd.DataFrame):
     return path
 
 
+def handmade_table(cfg) -> pd.DataFrame:
+    """Root values of the hand-made positions at depth 3, without and with the delivery fix."""
+    from oel.game.positions import hand_made_positions
+    rows = []
+    for name, state, correct, _why in hand_made_positions(cfg):
+        for label, kw in (("without fix", dict(delivery_bonus=0.0, delay_penalty=0.0)), ("with fix", {})):
+            game = Game(state, **kw)
+            move, value, st = minimax(game, state, 3)
+            values = dict(st["root_values"])
+            rows.append({"position": name, "setting": label, "chosen": move, "correct": "/".join(sorted(correct)),
+                         "value_S": round(values.get("S", float("nan")), 4),
+                         "value_E": round(values.get("E", float("nan")), 4),
+                         "value_WAIT": round(values.get("WAIT", float("nan")), 4)})
+    return pd.DataFrame(rows)
+
+
 def analyses(positions, runs, depths, log) -> None:
     """The two analyses that only the full-size run does."""
+    save_table(handmade_table(load_config()), "minimax_handmade")
     summary, changes = delivery_fix_changes(positions, depths)
     if len(changes) == 0:
         changes = pd.DataFrame(columns=["depth", "position", "move_before", "move_after", "reason"])
