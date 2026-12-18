@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\caption{Plain replanner (a), game search with default weights (b) and game search with tuned weights (c), each against the patient blocker and the unconstrained blocker, 100 games per row, slip 0.25. Intervals are 95\% Wilson, in percent. Stamped with the group names and the instance.}
+\label{tab:rival}
+\centering
+\footnotesize
+\begin{tabular}{llllll}
+\hline
+Opponent & Agent & Win & Draw & Loss\\
+\hline
+patient & (a) plain replanner & 0 / 100 [0, 4] & 48 [38, 58] & 52 [42, 62]\\
+patient & (b) game search & 0 / 100 [0, 4] & 48 [38, 58] & 52 [42, 62]\\
+patient & (c) tuned & 0 / 100 [0, 4] & 62 [52, 71] & 38 [29, 48]\\
+unconstrained & (a) plain replanner & 0 / 100 [0, 4] & 99 [95, 100] & 1 [0, 5]\\
+unconstrained & (b) game search & 0 / 100 [0, 4] & 80 [71, 87] & 20 [13, 29]\\
+unconstrained & (c) tuned & 0 / 100 [0, 4] & 88 [80, 93] & 12 [7, 20]\\
+\hline
+\end{tabular}
+\end{table*}

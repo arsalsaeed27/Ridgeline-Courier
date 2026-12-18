@@ -1,0 +1,355 @@
+% Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{url}
+\begin{document}
+
+\title{Ridgeline Courier: a stochastic, adversarial delivery agent on a fuel-limited grid city with tunnels and hills}
+
+\author{\IEEEauthorblockN{SE 30B}
+\IEEEauthorblockA{Submitted to: LE Shehla Farooq}
+\IEEEauthorblockN{Laiba Rehman (505099), M. Arsal Saeed (506676), Ali Salman Mustafa (534732), M. Rayyan (534733)}
+\IEEEauthorblockA{Artificial Intelligence, Open-Ended Lab. Instance 38bfda97.}}
+
+\maketitle
+
+\begin{abstract}
+We build an agent that must deliver five parcels on a 40$\times$40 grid city with terrain costs, blocked cells, fuel limits with charging stations, teleport tunnels, hills with regenerative braking, slips (a move turns through a right angle with probability 0.25), and a rival blocker that searches six plies. Our planner is A* with a heuristic that we prove admissible; with fuel pruning it expands 645$\times$ fewer states than uniform-cost search on our map. Against the rival, the agent does not win: no tested agent won a single game. We report this as the main finding. A rule that forces the rival to move after five stays was fixed in advance; it did not change the outcome. Tuned weights were chosen by a pre-written rule on games with no wins, and their advantage is suggestive only. A validator catches all 180 corrupted tool calls in our fault-injection test. Every number in this report is checked against its saved output by a script.
+\end{abstract}
+
+\section{Introduction}
+The task is to plan and execute a delivery route in a city where the agent can run out of fuel, where its moves slip, and where a rival tries to block the route. The brief asks for search planners (Part B), adversarial search against the rival (Part C), an LLM dispatcher that calls our planners (Part D), and a user interface with reproducible experiments (Part E). Part A describes the world model and its vectorised cost map. This report covers the whole pipeline and concentrates on Parts B and C, where the research questions are. We ask three questions. First, can our planners find cheap and safe routes? Second, can our agent beat the rival? Third, can a reader check every number, and do the results survive a change to the instance?
+
+\section{World model and method}
+The world is a 40$\times$40 grid (Fig.~\ref{fig:map}). The depot is at (5, 4). Each cell has a terrain cost (road 1, grass 3, mud 5, ford 9) and a height from 0 to 9. Entering a cell costs its terrain cost plus two for each unit of height climbed. Climbing burns three units of fuel per unit of height, and descending regains one. Because regeneration is smaller than the climbing cost, an up-and-down loop always loses fuel, so fuel cannot be created by looping. The planner keeps a fuel reserve of 20 units as a safety margin, while the simulated world uses the real limit of zero. A move slips with probability 0.25 into a perpendicular direction. The rival moves once per step and never enters our cell.
+
+Planning uses A* with $h_{\mathrm{ours}}$, the maximum of a minimum-spanning-tree bound over the remaining stops and the distance to the farthest stop. Both are computed on relaxed distances (no fuel), and the distances are computed backwards over reversed edges because hills make moves direction-dependent. The heuristic is admissible: relaxed distances are lower bounds, and the stops, in the order they are delivered, form a spanning tree whose weight is at least the MST.
+
+Adversarial play uses a 9$\times$9 window around the agent, searched with Alpha-Beta. The evaluation has six features (progress, delivered parcels, interference with our path, race to the next stop, mobility, fuel safety). It adds a delivery bonus of 5 for a game that ends by delivering the target, reduced by 0.5 for each extra move. The agent re-decides before every step: it follows its plan when the rival is far, uses Alpha-Beta when the rival is within two cells, rejoins its plan after a slip, and replans in full when the plan is impossible.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/instance_map.png}
+\caption{The instance 38bfda97: terrain, blocked cells, the depot (5, 4), the five stops, the charging stations and the three teleport tunnels. Stamped with the group names and the instance.}
+\label{fig:map}
+\end{figure}
+
+\section{Part A: the cost map}
+The cost map gives the path cost of entering each cell. We build it two ways: a NumPy lookup, which indexes a small table with the whole grid at once, and a plain Python loop over every cell. The two produce exactly the same array at every size we tested, so the loop serves as an independent check. The NumPy version is faster at every size, and its advantage grows with the grid. On the 400-cell corner of our map it is 35$\times$ faster, on the full 1,600-cell map 88$\times$, and on a synthetic 25,600-cell city made by tiling our terrain 4 by 4 it is 189$\times$ faster. The synthetic map only tests speed. The absolute times change with machine load and are not quoted as verified numbers; the ratios are the point. Fig.~\ref{fig:bench} shows the two methods at the three sizes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partA_cost_map_benchmark.png}
+\caption{Cost-map construction time, NumPy lookup against a Python loop, at 400, 1,600 and 25,600 cells (best of repeats). Stamped with the group names and the instance.}
+\label{fig:bench}
+\end{figure}
+
+\subsection{PEAS, environment and agent type}
+The task environment is described by its PEAS properties (Table~\ref{tab:peas}), classified along the usual dimensions (Table~\ref{tab:env}), and the agent type follows from that classification (Table~\ref{tab:agent}). Each table is generated from the stamped Part A output.
+
+%%TABLE:peas%%
+\begin{table*}[t]
+\caption{PEAS description of the delivery agent: performance measure, environment, actuators and sensors. Stamped with the group names and the instance.}
+\label{tab:peas}
+\centering
+\footnotesize
+\begin{tabular}{lp{4.6cm}p{3.6cm}}
+\hline
+PEAS & description & note\\
+\hline
+Performance & parcels delivered (5 of 5 wins); path cost and fuel paid; no stranding; finish within 600 steps & a win is worth most; a draw (step limit) and a stranding (no legal move) are both failures\\
+Environment & a 40x40 city: terrain (road, grass, mud, ford), blocked cells, 4 charging stations, the depot (recharges), 3 teleport tunnels, hills (heights 0-9), 5 stops, and a rival blocker robot & the real instance 38bfda97; a moved stop or a switched twist is a live change\\
+Actuators & move N / S / E / W, jump through a tunnel, wait one step & each move costs terrain + climb, burns fuel (regen on descent); a slip turns a move 90 degrees with probability 0.25\\
+Sensors & own cell, fuel, delivered flags (from the map and the simulator); the rival's cell (it is in view of the game window) & the map and the terrain costs are known in advance; the slip is not seen until after the move\\
+\hline
+\end{tabular}
+\end{table*}
+%%END%%
+
+%%TABLE:environment%%
+\begin{table*}[t]
+\caption{Environment classification of the delivery task. Stamped with the group names and the instance.}
+\label{tab:env}
+\centering
+\footnotesize
+\begin{tabular}{lll}
+\hline
+dimension & classification & why\\
+\hline
+observable & fully observable & our state (cell, fuel, delivered) and the rival's cell are known at every step\\
+deterministic / stochastic & stochastic & a move slips with probability 0.25; the rival is deterministic given the state\\
+episodic / sequential & sequential & each move changes the fuel, the position and the future route\\
+static / dynamic & dynamic & the rival moves after every step of ours; the planner's map is static, so it replans\\
+discrete / continuous & discrete & 40x40 cells, a finite set of moves, integer fuel and height\\
+single / multi-agent & multi-agent, competitive & the rival wants to stop us (zero-sum on our evaluation)\\
+known / unknown & known & the map, the costs, the fuel rules, the slip probability and the rival's policy are known\\
+\hline
+\end{tabular}
+\end{table*}
+%%END%%
+
+%%TABLE:agent%%
+\begin{table*}[t]
+\caption{Agent type: model-based, goal-based and utility-based components, and what each part of our agent is. Stamped with the group names and the instance.}
+\label{tab:agent}
+\centering
+\footnotesize
+\begin{tabular}{lll}
+\hline
+agent type & used & what it is in our agent\\
+\hline
+model-based & yes & a model of the map, fuel, hills and tunnels (DeliveryProblem) and of the slip\\
+goal-based & yes & A* plans a route that delivers every stop; the goal is the delivered mask\\
+utility-based & yes, for the game & the window game scores positions with a weighted evaluation (utility); Alpha-Beta chooses the move with the best worst case\\
+learning & no & no parameter is learned from experience; the evaluation weights are tuned offline on seeds\\
+reflex & only as a fallback & when the plan is blocked, the agent waits or replans from the state it sees\\
+\hline
+\end{tabular}
+\end{table*}
+%%END%%
+
+\section{Results}
+\subsection{Planning (Part B)}
+Uniform-cost search (UCS) finds the optimal cost of 329 on the full map after 1,775,457 expanded states. A* with $h_{\mathrm{ours}}$ expands 29,542 states for the same cost, and with fuel-dominance pruning 2,752 states. The pruned search expands 645$\times$ fewer states than UCS. The heuristic's value at the start is 277 against a true optimal cost of 329 (84\% tight). Weighted A* with weight 1.2 expands 34,454 states for a route of cost 361, which is 2.3\% above optimal. Over 30 re-drawn scenarios the median speed-up of A* over UCS is 73$\times$, the mean is 34$\times$, and the smallest is 10$\times$.
+
+Memory limits expose a trade-off. On medium instances A* solves 10\% with 25 states, 47\% with 100, 80\% with 1,000. UCS needs about seven times more stored states than A* (3,999 vs 550 on medium), so the same caps hurt it much earlier. With a cap of 1,000 states UCS solves 17\% of the medium instances and A* 80\%. On medium instances IDA* solves 80\% instead of 27\% for IDS.
+
+The heuristic's admissibility was tested on 545 sampled states for each heuristic. The tunnel-aware heuristic $h_{\mathrm{ours}}$ had no violations on any of them. The raw Manhattan bound, which ignores tunnels, breaks consistency on 0.107\% of the edges of the full map. Consistency is weaker: $h_{\mathrm{ours}}$ is not consistent, and on the full map it violates the triangle inequality on 15.5\% of the 92,171 edges that A* generates. Its largest violation is 19. A* stays optimal in spite of this, because it reopens any state it finds more cheaply. Admissibility is what the optimality proof needs; consistency only makes the search cheaper, and our measurements show that the cost is paid in reopenings.
+
+\subsection{Adversarial search (Part C)}
+Alpha-Beta with move ordering searches the rival's game to six plies. At depth six it visits 3,255.9 nodes on average. Our best ordering without a transposition table visits 407.4, and the theoretical best is about 200. Move ordering matters most when the rival is on or next to our route: static ordering removes 49\% of the nodes there at depth six, compared with no ordering (\texttt{results/tables/alphabeta\_by\_position.csv}, depth six). Table~\ref{tab:order} gives the depth-six figures for each ordering.
+
+\begin{table}[h]
+\caption{Move ordering at depth six, mean over 50 positions. Savings are against Minimax; the first-move cutoff rate is the share of cutoffs caused by the first move tried. Stamped with the group names and the instance.}
+\label{tab:order}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\hline
+Ordering & Nodes & Saved (\%) & First-move cutoffs (\%)\\
+\hline
+Minimax (none) & 3,255.9 & 0.0 & --\\
+Fixed order & 800.3 & 75.4 & 47.4\\
+Static & 447.0 & 86.3 & 91.6\\
+Static + killer & 407.4 & 87.5 & 89.0\\
+Ours (with iterative deepening) & 484.6 & 85.1 & 96.4\\
+Ours + table & 395.0 & 87.9 & 94.7\\
+Theoretical best & 200.1 & 93.9 & --\\
+\hline
+\end{tabular}
+\end{table}
+
+The delivery bonus changes the move in the hand-made position ``deliver now'' from E to S. Without the bonus, the search values (E, 1.63) above (S, 1.39), so it walks round the stop instead of delivering it.
+
+\subsection{Slips, rivals and the cost gap}
+The slip sweep plays the default agent against the Alpha-Beta blocker at five slip levels, with 30 games each. Without slips the agent wins 13\% of its games and loses none. At slip 0.1 the agent wins 7\% and loses 7\%. From slip 0.25 onward it wins no game. At 0.25 it loses 20\% of its games, and at 0.5 it loses 40\%. The number of slips per game rises from 22.7 at slip 0.25 to 53.5 at slip 0.5.
+
+The rival comparison tests four ways of acting against two rivals, with 30 games each at slip 0.25. Against the greedy placeholder rival, a plain replanner wins 30\% of its games, and the game-search loop without the deadlock rule wins only 7\%, because it waits where the plain replanner moves on. Against the Alpha-Beta blocker, no variant wins: the draw rate is 100\% for the plain replanner and for the loop without the rule, 80\% for the loop with the rule, and 77\% for the plain replanner with the rule. The deadlock rule turns some of these draws into losses, because detours cost fuel.
+
+The cost gap separates the sources of extra cost, with 30 seeds per case. Without slips and without the rival all 30 games win. Slips alone leave 18 wins and 12 losses. The rival alone leaves 4 wins and 26 draws. Both together leave no win, 24 draws and 6 losses. A slip can free the agent from a standoff, which is why the combined case is not simply the sum of the other two. Table~\ref{tab:costgap} gives the four cases.
+
+%%TABLE:cost_gap%%
+\begin{table}[t]
+\caption{The cost gap by case: 30 seeded games each, slip 0.25 and the patient rival, where a case is on or off. Cost is averaged over the seeds for which the first parcel is delivered. Stamped with the group names and the instance.}
+\label{tab:costgap}
+\centering
+\footnotesize
+\begin{tabular}{lrrrr}
+\hline
+Case & Wins & Draws & Losses & Cost to first delivery\\
+\hline
+(a) no slip, no rival & 30 & 0 & 0 & 14.0\\
+(b) slip only & 18 & 0 & 12 & 23.8\\
+(c) rival only & 4 & 26 & 0 & 57.2\\
+(d) slip and rival & 0 & 24 & 6 & 35.0\\
+\hline
+\end{tabular}
+\end{table}
+%%END%%
+
+Table~\ref{tab:rival} gives the full tournament results for the three agents against both blockers.
+
+%%TABLE:rival%%
+\begin{table*}[t]
+\caption{Plain replanner (a), game search with default weights (b) and game search with tuned weights (c), each against the patient blocker and the unconstrained blocker, 100 games per row, slip 0.25. Intervals are 95\% Wilson, in percent. Stamped with the group names and the instance.}
+\label{tab:rival}
+\centering
+\footnotesize
+\begin{tabular}{llllll}
+\hline
+Opponent & Agent & Win & Draw & Loss\\
+\hline
+patient & (a) plain replanner & 0 / 100 [0, 4] & 48 [38, 58] & 52 [42, 62]\\
+patient & (b) game search & 0 / 100 [0, 4] & 48 [38, 58] & 52 [42, 62]\\
+patient & (c) tuned & 0 / 100 [0, 4] & 62 [52, 71] & 38 [29, 48]\\
+unconstrained & (a) plain replanner & 0 / 100 [0, 4] & 99 [95, 100] & 1 [0, 5]\\
+unconstrained & (b) game search & 0 / 100 [0, 4] & 80 [71, 87] & 20 [13, 29]\\
+unconstrained & (c) tuned & 0 / 100 [0, 4] & 88 [80, 93] & 12 [7, 20]\\
+\hline
+\end{tabular}
+\end{table*}
+%%END%%
+
+\subsection{The patient blocker}
+Without a rule about the rival, the blocker parks on our next cell and the agent deadlocks until the step limit. To test whether a rule about the rival changes the outcome, we fixed a patience rule in advance: after five stay turns in a row the rival must move, and it may not enter our next cell. The rule and the threshold of five were written before any game was played, and we did not choose the threshold from results. A stop rule was also fixed: if the patient rival won at most one of 30 games, the work would stop there.
+
+The first stop-check ran 30 games with the rule and returned 223 fallbacks, meaning turns on which the rule could not be met, across 407 forced rule turns in 22 games. The fallbacks were not spread across the games: all 223 fell in four games, and all of them were of one kind. Outside the window, a rival standing on one of our later planned cells received no step, because our walk treated that cell as already reached. This is a walk-to-route bug, not a fault of the rule. We fixed the walk so that the rival steps to another planned cell, or to any open neighbour that is not our next cell. The second stop-check used the same seeds: it made 158 forced rule turns in the same 22 games, with no fallbacks, and still no win. The stop rule therefore applied, and we did not continue to the tuning-based claims that depended on a rival that could be beaten. The first run is kept as a record, labelled as having the walk bug.
+
+%%TABLE:patience%%
+\begin{table}[t]
+\caption{Patient-rival stop-check, 30 games with the same seeds, slip 0.25. Run 1 has the walk-to-route bug; run 2 has it fixed. Fallbacks are forced rule turns on which the rule could not be met. Stamped with the group names and the instance.}
+\label{tab:patience}
+\centering
+\footnotesize
+\begin{tabular}{lcccccc}
+\hline
+Run & Games & Wins & Draws & Losses & Forced rule turns & Fallbacks\\
+\hline
+run 1 (walk bug present) & 30 & 0 & 17 & 13 & 407 & 223\\
+run 2 (walk fixed) & 30 & 0 & 16 & 14 & 158 & 0\\
+\hline
+\end{tabular}
+\end{table}
+%%END%%
+
+\subsection{Tournament}
+The tournament plays three agents, 100 games each, against the patient blocker at slip 0.25: a plain replanner, our game-search agent with default weights, and the same agent with tuned weights. Table~\ref{tab:tour} gives the outcomes with 95\% Wilson intervals.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/tournament_outcomes.png}
+\caption{Shares of win, draw and loss per agent against the patient blocker, 100 games each, with 95\% Wilson intervals. Stamped with the group names and the instance.}
+\label{fig:tour}
+\end{figure}
+
+\begin{table}[h]
+\caption{Tournament against the patient blocker, 100 games per agent. Intervals are 95\% Wilson, in percent.}
+\label{tab:tour}
+\centering
+\begin{tabular}{lccc}
+\hline
+Agent & Win & Draw & Loss\\
+\hline
+(a) plain replanner & 0 / 100 [0, 4] & 48 [38, 58] & 52 [42, 62]\\
+(b) game search, default & 0 / 100 [0, 4] & 48 [38, 58] & 52 [42, 62]\\
+(c) game search, tuned & 0 / 100 [0, 4] & 62 [52, 71] & 38 [29, 48]\\
+\hline
+\end{tabular}
+\end{table}
+
+No agent won a game (Fig.~\ref{fig:tour}). The mean number of delivery stops reached per game is 1.68 for (a), 1.53 for (b) and 1.68 for (c), out of five stops. The tuned weights were chosen by a rule written before the tuning runs, on 20 games per setting with zero wins in every setting. The tuning sensitivity varied each of the eight parameters on its own, at 0.5$\times$ and 2$\times$ its default, which makes 17 settings in all. The rule changed race ($\times$2) and mobility ($\times$0.5) and kept the default for the rest. The difference between (c) and (b) is suggestive and not significant. Across the tournament, the patience rule could not be met on 1 of 5,609 forced rule turns, and that turn fell back to the normal move.
+
+Fig.~\ref{fig:replay} replays the non-winning game of agent (b) that delivered the most parcels: seed 952102465, which ended in a loss at step 305 with 3 of the 5 parcels delivered, the rival blocking the route.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/tournament_replay_nonwin.png}
+\caption{Replay of the non-winning game in which agent (b) delivered the most parcels. Our path, the slips (crosses) and the rival are shown on the whole map and close up at the end. Stamped with the group names and the instance.}
+\label{fig:replay}
+\end{figure*}
+
+\subsection{Slips and the cost gap}
+Slips are the main source of extra cost. With no slips and no rival, the agent follows its plan exactly, at a cost of 353 with the default reserve. With slips alone, the 18 games that finished cost 721 instead of 353 (+368) on average. The fuel reserve is the price of this robustness: it raises the planned cost from 329 to 353. No slip level won a game against the blocker (Fig.~\ref{fig:slip}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/slip_sweep.png}
+\caption{Outcomes and replan counts at five slip levels, 30 games each, against the Alpha-Beta blocker. Stamped with the group names and the instance.}
+\label{fig:slip}
+\end{figure}
+
+\section{Part D: the LLM dispatcher}
+The dispatcher is a language model that calls our planners through tools; it does not plan itself. Each request is graded by its outcome. We compared three models, each with and without validation of tool arguments. The 120B model succeeded on 20 of 20 graded requests, and the 20B model on 19 of 19. The 20B safeguard model succeeded on 13 of 13, and six of its runs were lost to the provider's rate limit and are reported separately, not as errors of the model. The 120B model made on average 1.60 tool calls per request, and the 20B model 1.95. One request was ambiguous for both 20B models, and the validator never rejected a call from any model.
+
+Validation matters more than the model in our tests. We corrupted each of 18 gold calls in ten ways that a language model could plausibly produce: an unknown stop, an out-of-bounds cell, a blocked cell, an unknown terrain, an unknown algorithm, a negative reserve, an absurd reserve, and others. That gives 180 corrupted calls. Without the validator, 53 crashed, 30 were silently ignored, 15 produced a silently wrong plan, 18 caused a wasted search, 39 gave a misleading ``infeasible'' answer, and 25 gave a correct error. The planning those calls would have triggered took 671.4 seconds. The validator caught all 180 calls, 100\%, before any planner ran. Table~\ref{tab:faults} gives the count per fault type.
+
+%%TABLE:model%%
+\begin{table}[t]
+\caption{Part D model comparison, graded with validation off (validation on gives identical rows). Successes are graded requests that the model answered correctly; the last column counts runs lost to the provider's rate limit, which are not graded. Stamped with the group names and the instance.}
+\label{tab:model}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\hline
+Model & Graded / successes & Tool calls per request & Runs lost to rate limit\\
+\hline
+gpt-oss-120b & 20 / 20 & 1.60 & 0\\
+gpt-oss-20b & 19 / 19 & 1.95 & 0\\
+gpt-oss-safeguard-20b & 13 / 13 & 1.60 & 6\\
+\hline
+\end{tabular}
+\end{table}
+%%END%%
+
+%%TABLE:faults%%
+\begin{table}[t]
+\caption{Validator fault injection: 18 gold calls per fault type, corrupted in ten ways. Each cell is the number of corrupted calls the validator caught, out of the calls tested. Stamped with the group names and the instance.}
+\label{tab:faults}
+\centering
+\footnotesize
+\begin{tabular}{lc}
+\hline
+Fault type & Caught / total\\
+\hline
+nonexistent stop & 18/18\\
+out of bounds cell & 18/18\\
+blocked cell & 18/18\\
+unknown terrain & 18/18\\
+unknown algorithm & 18/18\\
+negative reserve & 18/18\\
+absurd reserve & 18/18\\
+negative max cost & 18/18\\
+duplicate stops & 18/18\\
+stop cell contradiction & 18/18\\
+all types & 180/180\\
+\hline
+\end{tabular}
+\end{table}
+%%END%%
+
+\section{Part E: the user interface and run\_all.py}
+The Streamlit application has seven tabs: the world, the plan, the search visualisation, the simulation, the rival game, the LLM dispatcher and the experiments. The application does no separate computation. Its sidebar builds the same command-line arguments that \texttt{run\_all.py} accepts, and passes them to the same parser, so a change made in the sidebar is the same change as one made on the command line. It shows the equivalent command line beneath the controls. Plans come from the shared plan cache, and simulations come from the same simulator and decision loop.
+
+\texttt{run\_all.py} is the single entry point. It declares fourteen experiments, and each declares which configuration values and which code files it depends on. Every table and figure it writes is stamped with the group names and the instance. A file without the stamp fails the check, and the stamp check runs on every results file and on the report.
+
+A stale label is printed when an experiment is skipped in quick mode. The label reads ``STALE: from committed full run, not recomputed for this configuration'', together with the configuration the committed output was computed for, and the configuration of the current run. The label is printed on screen and written to the run log. A reader therefore always knows whether a table in the output was recomputed for the configuration in use.
+
+\section{Reproducibility}
+Every random draw comes from one master seed, $952097431$, which is derived from our four student numbers. Each experiment derives its own seeds from that master seed, so that the tuning seeds start at BASE\_SEED plus 1000, and the tournament seeds at BASE\_SEED plus 5000. The two ranges are disjoint, and the code asserts that they are.
+
+Each experiment's results are stored under a hash of its configuration and of its code. Changing a stop, the slip or the rival depth changes the hash of only the experiments that depend on it. The cache holds 4,606 games, and a rerun with unchanged inputs reuses them. A live change is tested before the timing runs: the script snapshots \texttt{results/} and the caches, runs the change, restores the snapshot, and compares the hashes of every tracked file before and after. The restore is proved by that comparison, so a live change cannot leave the committed results altered.
+
+Quick mode runs the same experiments with smaller sizes: 8 games per row in the tournament, 8 games per setting in the tuning sensitivity, and 4 seeds in the slip sweep. Full mode runs 100 games per row in the tournament and 20 per setting in the tuning sensitivity, and it regenerates every committed result. Some experiments are marked full-only: a quick run reuses their saved output when the inputs are unchanged and labels it STALE when they have changed.
+
+\section{Discussion}
+The results separate two claims. The planners are strong: the heuristic makes A* exact and fast, and memory limits show when each search method fails. The adversarial result is weaker. Our agent does not beat a six-ply blocker that parks on its route, under the default rules or under a rule about the rival fixed in advance. The evaluation sees the danger. We did not weaken the rival to get wins. A rival with limited patience would be a different experiment, and we report it only as a suggested next step.
+
+\section{Limitations}
+The results are for one instance, one rival depth and one evaluation function, so they do not show that no agent can beat a blocker. The patience rule is our addition: it is fixed in advance and reported, but it does not change the outcome here. The walk-to-route bug that produced the 223 fallbacks was a fault in our code, found by the stop-check and fixed; the first run is kept as a record, and the second run used the fixed walk. A tuned setting is described as chosen by a pre-written rule, not as the best possible. Timings change with machine load, so the report does not quote them as verified numbers. A quick-mode table marked STALE comes from the committed full run, not from the configuration in use. The loose numeric check shows only that a number occurs somewhere in our outputs, and is a weak check; the strict check verifies the numbers quoted in the text against their sources.
+
+\section{Conclusion}
+Our planners find optimal and near-optimal routes efficiently, and the heuristic reduces the work of A* by a large factor on our map. The agent does not beat the six-ply blocker in any tested setting. We report this failure as the main finding and give the reader the means to check every number: the strict check, the stamped tables, the cached runs and the restore check. A natural next step is a rival with limited patience, reported as a separate, labelled experiment.
+
+\section{Ethics}
+\textbf{Scope and data.} All work is a simulation on one synthetic 40$\times$40 city. It uses no personal data and no real customers, addresses or vehicles. The instance is seeded from our four CMS numbers, which appear in the stamp as course identifiers only.
+
+\textbf{The adversary.} The blocker is a simulated rival. We report it as evidence that a single-route plan is fragile. We do not release tuned adversarial settings or code aimed at a real fleet. A real deployment would need operators who can override, pause or re-route robots, and physical safety limits that no simulation can certify.
+
+\textbf{Safety margins.} The planner keeps a fuel reserve (20 units) because the zero-margin optimal plan strands under slips. The margin has a cost (planned cost 329 $\rightarrow$ 353), which we report.
+
+\textbf{The LLM dispatcher.} Requests and replies contain only synthetic map data. The Groq key stays in \texttt{.env} and is never committed. Every reply is cached and committed, so results can be checked without an API key. We grade the model against our own validator and report its failures: six runs lost to the provider's rate limit, and one ambiguous request (H1) read differently by the two 20B models.
+
+\textbf{Honest reporting.} No tested agent wins against the patient blocker (0 of 100 games per agent). The patience rule, its threshold and the tuning seeds were fixed before the runs they govern, and the stop rule was applied when it failed. A tuned setting is described as chosen by a pre-written rule, not as the best possible.
+
+\textbf{Environmental cost.} The experiments take minutes of laptop time per run. The cost is small, but it is not zero, and we have not measured its energy use.
+
+\section*{Declarations}
+The group used AI coding assistants (Claude Code) to help write and debug code, draft text and generate tests. All design decisions, experiments and analysis were reviewed and checked by the authors, who take responsibility for the submitted work.
+
+\begin{thebibliography}{1}
+\bibitem{rn} S.~Russell and P.~Norvig, \emph{Artificial Intelligence: A Modern Approach}. Pearson.
+\end{thebibliography}
+
+\end{document}

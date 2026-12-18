@@ -3,6 +3,7 @@ _Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) |
 | section                 |   numbers |   matched |   unmatched |
 |:------------------------|----------:|----------:|------------:|
 | ethics.md               |         8 |         8 |           0 |
+| ieee.tex                |       115 |       115 |           0 |
 | methods_verification.md |         1 |         1 |           0 |
 | part_a.md               |         7 |         7 |           0 |
 | part_b_failures.md      |       222 |       222 |           0 |
@@ -11,7 +12,7 @@ _Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) |
 | part_b_search.md        |        89 |        89 |           0 |
 | part_b_weighted.md      |       201 |       201 |           0 |
 | part_c_alphabeta.md     |       177 |       177 |           0 |
-| part_c_evaluation.md    |       120 |       119 |           1 |
+| part_c_evaluation.md    |       121 |       121 |           0 |
 | part_c_minimax.md       |        77 |        77 |           0 |
 | part_c_slip.md          |       210 |       210 |           0 |
 | part_c_tournament.md    |        71 |        71 |           0 |

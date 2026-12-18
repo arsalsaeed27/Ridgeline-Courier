@@ -1,0 +1,15 @@
+\begin{table}[t]
+\caption{Part D model comparison, graded with validation off (validation on gives identical rows). Successes are graded requests that the model answered correctly; the last column counts runs lost to the provider's rate limit, which are not graded. Stamped with the group names and the instance.}
+\label{tab:model}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\hline
+Model & Graded / successes & Tool calls per request & Runs lost to rate limit\\
+\hline
+gpt-oss-120b & 20 / 20 & 1.60 & 0\\
+gpt-oss-20b & 19 / 19 & 1.95 & 0\\
+gpt-oss-safeguard-20b & 13 / 13 & 1.60 & 6\\
+\hline
+\end{tabular}
+\end{table}

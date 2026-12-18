@@ -416,3 +416,89 @@ A: Only downhill, when the regen pays for the move. We check the *net* fuel chan
 
 **Q: How much do the hills change the optimum and the route?**
 A: With UP_COST 2, UP_FUEL 3, REGEN 1 the optimum goes from 307 to 329 (+7.2%), but the route stays exactly the same (all 108 cells). The fuel limit and the stations fix the route: the agent has to pass the stations in a particular order, and that corridor happens to be low ground. It climbs only 11 height units in 135 moves, so the cost grows by exactly 2 × 11 = 22. Without the fuel limit (`--no-fuel`) the hills DO change the route: 296 → 320, with 41 different cells. So the hills interact with the fuel twist: on our map, fuel decides the route and the hills decide its price. In the simulator the hills matter more, because a slip uphill costs +3 fuel per level.
+
+## Live changes, STALE labels, confidence intervals, fixed rules and the 0-win result
+
+### Live changes (`run_all.py --quick` with one option)
+
+**Q: What happens with `--slip 0.5`?**
+A: Every experiment that plays games or simulates at the live slip reruns: the standin demo, the fuel-reserve experiment, the tournament, the tuning sensitivity, the cost gap and the slip analysis (its full-mode rival comparison). Experiments that do not use slip keep their saved output. Measured: 134 s at 4 workers.
+
+**Q: What happens with `--stop 2=14,23`?**
+A: Every experiment that uses our stop locations reruns (the planners, the demo, the tournament, the tuning, the cost gap and the minimax positions). The memory study, the scenario study and the small-instance study draw their own stops and are not affected. Measured: 228 s.
+
+**Q: What happens with `--rival-depth 4`?**
+A: Only experiments that run the depth-limited blocker rerun: the demo, the fuel reserve, the minimax node counts, the slip analysis, the cost gap, the tournament and the tuning. The eval-along-route check uses the placeholder rival, so it does not depend on depth.
+
+**Q: What happens with `--no-hills`?**
+A: Everything that depends on the map reruns. Some experiments are full-mode only, so in quick mode they are reused or labelled STALE. Measured: 164 s.
+
+**Q: Why is quick mode not the same as full mode?**
+A: Quick mode uses smaller sizes (8 games per row in the tournament and per setting in the tuning sensitivity, 4 seeds in the slip sweep, 8 in the fuel reserve) so that a live change finishes in a few minutes. The results it writes are marked `_quick` and `QUICK, n=…`. They are not the reported numbers.
+
+### STALE labels
+
+**Q: What does "STALE" mean?**
+A: The output was not recomputed for the configuration in use. It is the saved output of the last full run, and the label says which configuration that run had. It is printed on screen and written to the run log.
+
+**Q: How do we know a STALE label is correct?**
+A: Each full run writes a record of its options and a hash of its whole configuration. We checked the default-configuration records against the default configuration hash; they match.
+
+**Q: Why not just recompute everything?**
+A: Some experiments take 5–10 minutes even at reduced size. Recomputing them in quick mode would break the five-minute limit for a live change.
+
+### Confidence intervals
+
+**Q: What does a 95% Wilson interval on 0 wins out of 100 tell us?**
+A: The true win rate is likely to be between 0% and 4%. We can rule out a win rate of 5% or more, but not a rate of 1–3%.
+
+**Q: Why Wilson and not the normal approximation?**
+A: The normal approximation fails near 0% and 100%, where the intervals can go below 0 or above 100. Wilson stays inside the range.
+
+**Q: Why bootstrap intervals for node counts?**
+A: Node counts are very skewed; a few positions need far more nodes than the rest. A bootstrap interval on the mean does not assume a normal distribution.
+
+**Q: Do overlapping intervals mean no difference?**
+A: No. Overlap means we cannot claim a difference at 95% confidence. The tuned agent against the default agent is an example: the intervals overlap, so we call it suggestive only.
+
+### Fixed rules
+
+**Q: Why was the patience rule fixed before the games?**
+A: If the threshold were chosen after seeing results, the rule could be tuned to produce wins. We fixed K = 5 in the code, with a comment, before any patient-rival game was played. A sensitivity table for K = 3 and K = 10 is reported for transparency only; it does not choose K.
+
+**Q: Why was the stop rule fixed?**
+A: The rule says the work stops if the patient rival wins at most one of 30 games. We applied it when the first stop-check failed, and we did not continue to tuning claims that depended on a beatable rival.
+
+**Q: Why are the tuning seeds separate from the tournament seeds?**
+A: Tuning picks the weights, so its games must not be the games we report the tournament on. Tuning uses seeds BASE_SEED + 1000 onward, and the tournament uses BASE_SEED + 5000 onward. A check in the code asserts that the two ranges never overlap.
+
+**Q: Why is the tuned weight rule written down before the runs?**
+A: The rule (one parameter at a time, best points, ties to the higher mean deliveries) is fixed so that the choice cannot be adjusted after seeing the outcome.
+
+### The 0-win result
+
+**Q: Why do we report 0 wins instead of improving the agent?**
+A: Zero wins in 100 games for every agent is the measured result. Changing the rival to win more would answer a different question. We report the failure, its causes (deadlock, stranding, loops), and the fact that a rule about the rival does not change it.
+
+**Q: Could a bug explain the 0 wins?**
+A: We checked. With no slips and no rival the agent follows the plan and reaches the planned cost of 353. The walk-to-route bug that caused 223 fallbacks was found and fixed; run 2 has none, and still no wins.
+
+**Q: What would a win need?**
+A: A rival that stops holding its position (limited patience), or an agent that can route around a blocker it cannot see. Both are future work, and both would be separately labelled experiments.
+
+### Part-by-part questions
+
+**Q (Part A): Why does the NumPy cost map beat the loop, and do they agree?**
+A: The lookup does the loop in C. They agree exactly on our map and on seeded random grids (`tests/test_grid.py`). The 25,600-cell map is our map tiled 4×4, so it is synthetic and only tests speed.
+
+**Q (Part B): Why is h_ours admissible?**
+A: Relaxed distances are lower bounds, and the stops in delivery order form a spanning tree at least as heavy as the MST. The heuristic has no violations on the 545 sampled states.
+
+**Q (Part C): Why does the agent lose to the blocker?**
+A: The blocker holds the route; the agent waits, and the deadlock rule and the game search do not give it a way past. The evaluation sees the danger, but no move inside the window gets past the blocker.
+
+**Q (Part D): What do the validator and the model comparison show?**
+A: The validator caught all 180 corrupted calls. The three models all graded well, and only the rate limit lost runs. The validator matters more than the choice of model in our tests.
+
+**Q (Part E): What does the UI add?**
+A: It builds the same command-line options as `run_all.py` and passes them to the same parser. It does no separate computation, so a change in the UI is the same change as on the command line.

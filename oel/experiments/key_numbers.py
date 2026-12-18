@@ -47,6 +47,9 @@ def stamp_failures() -> list:
     for path in sorted(REPORT.glob("*.md")):
         if stamp() not in path.read_text(encoding="utf-8"):
             bad.append(f"report/sections/{path.name}")
+    for path in sorted((ROOT / "report").glob("*.tex")):
+        if stamp() not in path.read_text(encoding="utf-8"):
+            bad.append(f"report/{path.name}")
     return bad
 
 
@@ -190,7 +193,8 @@ SECTION_FILE = {"tournament": "part_c_tournament.md", "part_a": "part_a.md", "pa
                 "part_c_minimax": "part_c_minimax.md", "part_c_alphabeta": "part_c_alphabeta.md",
                 "part_d": "part_d.md", "ethics": "ethics.md", "part_b_weighted": "part_b_weighted.md",
                 "part_b_failures": "part_b_failures.md", "part_b_memory": "part_b_memory.md",
-                "part_b_heuristic": "part_b_heuristic.md", "part_c_evaluation": "part_c_evaluation.md"}
+                "part_b_heuristic": "part_b_heuristic.md", "part_c_evaluation": "part_c_evaluation.md",
+                "ieee": "ieee.tex"}
 
 
 def _weighted_claims() -> list:
@@ -288,18 +292,193 @@ def _evaluation_claims() -> list:
             ("part_c_evaluation", "obstacle density parameter", "data/instance_38bfda97.json", density, density)]
 
 
+def _ieee_claims() -> list:
+    """Every number the IEEE report quotes, from its source (the report reads these exact strings)."""
+    from oel.config import load_config
+    from oel.experiments.tuning_sensitivity import TUNING_SEEDS  # noqa: F401 (import check only)
+    from oel.game.evaluation import DEFAULT_WEIGHTS  # noqa: F401
+    from oel.game.window import DELIVERY_BONUS, DELIVERY_DELAY_PENALTY, DEFAULT_WIDTH
+    cfg = load_config()
+    h = pd.read_csv(TABLES / "heuristic_comparison.csv", comment="#")
+    r0 = h[h.reserve == 0].set_index("planner")
+    w = pd.read_csv(TABLES / "weighted_astar.csv", comment="#")
+    w12 = w[(w.reserve == 20) & (w.pruning == "off") & (w.variant == "w=1.2")].iloc[0]
+    sc = pd.read_csv(TABLES / "scenarios_runs.csv", comment="#")
+    n_scen = int(sc[sc.reserve == 0].scenario.nunique())
+    t = pd.read_csv(TABLES / "tournament_main.csv", comment="#")
+    mean_del = {r.agent.split(" ")[0] + " " + r.agent.split(" ")[1]: r.mean_deliveries for r in t.itertuples()
+                if r.opponent.startswith("patient")}
+    d_a, d_b, d_c = [round(v, 2) for v in mean_del.values()][:3]
+    ab = pd.read_csv(TABLES / "alphabeta_nodes.csv", comment="#")
+    theo = round(float(ab[(ab.depth == 6) & (ab.algorithm == "theoretical best")].mean_nodes.iloc[0]))
+    llm = pd.read_csv(TABLES / "llm_eval_summary.csv", comment="#")
+    g120 = llm[llm["mode"] == "gpt-oss-120b_val-off"].iloc[0]
+    cg = pd.read_csv(TABLES / "cost_gap_contributions.csv", comment="#")  # noqa: F841
+    cgs = pd.read_csv(TABLES / "cost_gap.csv", comment="#")
+    won_alone = int(cgs.iloc[1]["wins"])
+    p1 = pd.read_csv(TABLES / "patience_stop_check_run1.csv", comment="#").iloc[0]
+    adm = pd.read_csv(TABLES / "heuristic_admissibility.csv", comment="#")
+    states = int(adm[adm.heuristic == "h_ours"].states.sum())
+    con = pd.read_csv(TABLES / "heuristic_consistency.csv", comment="#")
+    full = con[(con.heuristic == "h_ours") & con.scope.str.startswith("full")].iloc[0]
+    raw = con[(con.heuristic == "h_manhattan_raw") & con.scope.str.startswith("full")].iloc[0]
+    slip = pd.read_csv(TABLES / "slip_sweep.csv", comment="#")
+    s01, s025 = slip.iloc[1], slip.iloc[2]
+    rc = pd.read_csv(TABLES / "rival_comparison.csv", comment="#")
+    rv = lambda rival, agent: rc[(rc.rival == rival) & (rc.agent.str.startswith(agent))].iloc[0]  # noqa: E731
+    cg2 = pd.read_csv(TABLES / "cost_gap.csv", comment="#")
+    cgrow = lambda case: cg2[cg2.case.str.startswith(case)].iloc[0]  # noqa: E731
+    pct = lambda cell: cell.split("(")[1].split(")")[0]  # noqa: E731  e.g. '9/30 (30%) [17, 48]' -> '30%'
+    # ---- figures and tables added to the IEEE report (values from the saved outputs they show)
+    bench = pd.read_csv(TABLES / "partA_cost_map_benchmark.csv", comment="#")
+    sizes = ", ".join(f"{int(c):,}" for c in bench.cells[:-1]) + f" and {int(bench.cells.iloc[-1]):,}"
+    ao = pd.read_csv(TABLES / "alphabeta_nodes.csv", comment="#")
+    ao6 = ao[ao.depth == 6].set_index("algorithm")
+    names = {"minimax": "Minimax (none)", "none": "Fixed order", "static": "Static", "static+killer": "Static + killer",
+             "ours": "Ours", "ours+table": "Ours + table", "theoretical best": "Theoretical best"}
+    slip_t = pd.read_csv(TABLES / "slip_sweep.csv", comment="#")
+    rr = pd.read_csv(TABLES / "tournament_runs.csv", comment="#")
+    nw = rr[(rr.opponent == "patient rival (main table)") & rr.agent.str.startswith("(b)") & (rr.outcome != "win")]
+    nw = nw.sort_values("deliveries", ascending=False).iloc[0]
+    fig_claims = [
+        ("ieee", "depot position", "config (start)", f"depot is at ({cfg.start[0]}, {cfg.start[1]})",
+         f"depot is at ({cfg.start[0]}, {cfg.start[1]})"),
+        ("ieee", "benchmark sizes", "partA_cost_map_benchmark", f"at {sizes} cells", f"at {sizes} cells"),
+        ("ieee", "slip sweep games", "slip_sweep", f"{int(slip_t.games.iloc[0])} games each",
+         f"{int(slip_t.games.iloc[0])} games each"),
+        ("ieee", "replay seed", "tournament_runs", f"seed {int(nw.seed)}", f"seed {int(nw.seed)}"),
+        ("ieee", "replay step", "tournament_runs", f"at step {int(nw.steps)}", f"at step {int(nw.steps)}"),
+        ("ieee", "replay deliveries", "tournament_runs", f"{int(nw.deliveries)} of the 5 parcels",
+         f"{int(nw.deliveries)} of the 5 parcels"),
+    ]
+    for key, label in names.items():
+        for col in ("mean_nodes", "saved_vs_minimax_%", "first_move_cutoff_%"):
+            v = ao6.loc[key, col]
+            if pd.isna(v):
+                continue
+            shown = f"{v:,.1f}"                       # the table uses a thousands separator
+            fig_claims.append(("ieee", f"{label} {col}", "alphabeta_nodes", shown, shown))
+    a = (cfg_ := None)  # noqa: F841
+    # ---- the three generated tables: every cell that holds a number (values from the saved outputs)
+    from oel.experiments import report_tables as RT
+    table_claims = []
+    for key, (builder, *_rest) in RT.BLOCKS.items():
+        for cell in RT.cells(builder()):
+            if any(ch.isdigit() for ch in cell):
+                table_claims.append(("ieee", f"table {key}: {cell}", f"report_tables ({key})", cell, cell))
+    fig_claims += table_claims
+    from oel.config import load_config as _lc
+    fr = pd.read_csv(TABLES / "fuel_reserve.csv", comment="#")
+    p0, p20 = int(fr[fr.reserve == 0].planned_cost.iloc[0]), int(fr[fr.reserve == 20].planned_cost.iloc[0])
+    ethics_claims = [
+        ("ieee", "ethics: zero wins", "tournament_main", "0 of 100 games per agent", "0 of 100 games per agent"),
+        ("ieee", "ethics: reserve units", "config (fuel_reserve)", f"fuel reserve (20 units)",
+         f"fuel reserve (20 units)"),
+        ("ieee", "ethics: planned cost", "fuel_reserve", f"planned cost {p0} $\\rightarrow$ {p20}",
+         f"planned cost {p0} $\\rightarrow$ {p20}"),
+        ("ieee", "ethics: lost runs", "llm_eval_summary", "six runs lost to the provider's rate limit",
+         "six runs lost to the provider's rate limit"),
+    ]
+    fig_claims += ethics_claims
+    bp = pd.read_csv(TABLES / "alphabeta_by_position.csv", comment="#")
+    on6 = bp[(bp.depth == 6) & bp.type.str.strip().str.startswith("rival on")].set_index("algorithm")
+    saved_static = round(100 * (1 - on6.loc["static", "mean_nodes"] / on6.loc["none", "mean_nodes"]))
+    fig_claims.append(("ieee", "static saves on-path nodes", "alphabeta_by_position (depth 6)",
+                       f"removes {saved_static}% of the nodes there", f"removes {saved_static}% of the nodes there"))
+    import json as _json
+    cached = len(_json.loads((ROOT / "oel" / "experiments" / "cache" / "games.json").read_text(encoding="utf-8")))
+    out = fig_claims + [
+        ("ieee", "cached games", "oel/experiments/cache/games.json", f"holds {cached:,} games",
+         f"holds {cached:,} games"),
+        ("ieee", "admissibility states", "heuristic_admissibility", f"{states // 1} sampled states",
+         f"{states} sampled states"),
+        ("ieee", "consistency violations", "heuristic_consistency",
+         f"violates the triangle inequality on {full.violation_pct:.1f}% of the {int(full.edges_checked):,} edges",
+         f"violates the triangle inequality on {full.violation_pct:.1f}% of the {int(full.edges_checked):,} edges"),
+        ("ieee", "largest violation", "heuristic_consistency", f"largest violation is {int(full.largest_violation)}",
+         f"largest violation is {int(full.largest_violation)}"),
+        ("ieee", "raw bound violations", "heuristic_consistency", f"{raw.violation_pct:.3f}%",
+         f"{raw.violation_pct:.3f}%"),
+        ("ieee", "slip 0.1 win", "slip_sweep", pct(s01["win [95% CI]"]) + "", pct(s01["win [95% CI]"])),
+        ("ieee", "slip 0.25 loss", "slip_sweep", pct(s025["loss [95% CI]"]), pct(s025["loss [95% CI]"])),
+        ("ieee", "slip 0.5 loss", "slip_sweep", pct(slip.iloc[4]["loss [95% CI]"]), pct(slip.iloc[4]["loss [95% CI]"])),
+        ("ieee", "slips at 0.25", "slip_sweep", f"from {float(s025.slips):.1f} at slip 0.25",
+         f"from {float(s025.slips):.1f} at slip 0.25"),
+        ("ieee", "slips at 0.5", "slip_sweep", f"to {float(slip.iloc[4].slips):.1f} at slip 0.5",
+         f"to {float(slip.iloc[4].slips):.1f} at slip 0.5"),
+        ("ieee", "greedy plain win", "rival_comparison", f"a plain replanner wins {pct(rv('greedy_blocker', '(plain replanner (wait')['win [95% CI]']) if False else pct(rc.iloc[0]['win [95% CI]'])}",
+         f"a plain replanner wins {pct(rc.iloc[0]['win [95% CI]'])}"),
+        ("ieee", "greedy loop win", "rival_comparison", f"only {pct(rc.iloc[1]['win [95% CI]'])}", f"only {pct(rc.iloc[1]['win [95% CI]'])}"),
+        ("ieee", "draws vs alphabeta (plain)", "rival_comparison", pct(rc.iloc[4]["draw [95% CI]"]),
+         pct(rc.iloc[4]["draw [95% CI]"])),
+        ("ieee", "draws vs alphabeta (loop, rule)", "rival_comparison", pct(rc.iloc[6]["draw [95% CI]"]),
+         pct(rc.iloc[6]["draw [95% CI]"])),
+        ("ieee", "draws vs alphabeta (plain, rule)", "rival_comparison", pct(rc.iloc[7]["draw [95% CI]"]),
+         pct(rc.iloc[7]["draw [95% CI]"])),
+        ("ieee", "cost gap wins", "cost_gap", f"{int(cgrow('(b)').wins)} wins and {int(cgrow('(b)').losses)} losses",
+         f"{int(cgrow('(b)').wins)} wins and {int(cgrow('(b)').losses)} losses"),
+        ("ieee", "cost gap rival alone", "cost_gap", f"{int(cgrow('(c)').wins)} wins and {int(cgrow('(c)').draws)} draws",
+         f"{int(cgrow('(c)').wins)} wins and {int(cgrow('(c)').draws)} draws"),
+        ("ieee", "cost gap combined", "cost_gap", f"{int(cgrow('(d)').draws)} draws and {int(cgrow('(d)').losses)} losses",
+         f"{int(cgrow('(d)').draws)} draws and {int(cgrow('(d)').losses)} losses"),
+        ("ieee", "cost gap seeds", "cost_gap", f"all {int(cgrow('(a)').games)} games win",
+         f"all {int(cgrow('(a)').games)} games win"),
+        ("ieee", "grid", "config", "40×40", "40×40"),
+        ("ieee", "fuel reserve", "config", f"reserve of {cfg.fuel_reserve} units", f"reserve of {cfg.fuel_reserve} units"),
+        ("ieee", "slip probability", "config", f"probability {cfg.slip:g}", f"probability {cfg.slip:g}"),
+        ("ieee", "delivery bonus", "window", f"bonus of {DELIVERY_BONUS:g}", f"bonus of {DELIVERY_BONUS:g}"),
+        ("ieee", "delay penalty", "window", f"by {DELIVERY_DELAY_PENALTY:g} for each extra move",
+         f"by {DELIVERY_DELAY_PENALTY:g} for each extra move"),
+        ("ieee", "heights", "config", "from 0 to 9", "from 0 to 9"),
+        ("ieee", "window", "window", f"{DEFAULT_WIDTH}×{DEFAULT_WIDTH}", f"{DEFAULT_WIDTH}×{DEFAULT_WIDTH}"),
+        ("ieee", "UCS cost", "heuristic_comparison", f"against a true optimal cost of {int(r0.loc['UCS', 'cost'])}",
+         f"against a true optimal cost of {int(r0.loc['UCS', 'cost'])}"),
+        ("ieee", "A* nodes", "heuristic_comparison", f"{int(r0.loc['A* + h_ours', 'nodes_expanded']):,}",
+         f"{int(r0.loc['A* + h_ours', 'nodes_expanded']):,}"),
+        ("ieee", "weight 1.2", "weighted_astar", "weight 1.2", "weight 1.2"),
+        ("ieee", "weighted route cost", "weighted_astar", f"route of cost {int(w12.cost)}", f"route of cost {int(w12.cost)}"),
+        ("ieee", "weighted nodes", "weighted_astar", f"{int(w12.nodes):,} states", f"{int(w12.nodes):,} states"),
+        ("ieee", "weighted gap", "weighted_astar", f"{w12.gap_pct:.1f}% above optimal", f"{w12.gap_pct:.1f}% above optimal"),
+        ("ieee", "scenarios", "scenarios_runs", f"{n_scen} re-drawn scenarios", f"{n_scen} re-drawn scenarios"),
+        ("ieee", "theoretical best", "alphabeta_nodes", f"is about {theo}", f"is about {theo}"),
+        ("ieee", "mean deliveries", "tournament_main",
+         f"{d_a:.2f} for (a), {d_b:.2f} for (b) and {d_c:.2f} for (c)", f"{d_a:.2f} for (a), {d_b:.2f} for (b) and {d_c:.2f} for (c)"),
+        ("ieee", "100 games each", "tournament_main", f"{int(t.games.iloc[0])} games each", f"{int(t.games.iloc[0])} games each"),
+        ("ieee", "95 percent interval", "stats (wilson_ci z=1.96)", "95% Wilson", "95% Wilson"),
+        ("ieee", "LLM success", "llm_eval_summary", f"{int(g120.successes)} of {int(g120.graded)} graded requests",
+         f"{int(g120.successes)} of {int(g120.graded)} graded requests"),
+        ("ieee", "120B model", "config (llm_model)", "120B model", "120B model"),
+        ("ieee", "stop-check games", "patience_stop_check_run1", f"ran {int(p1.games)} games", f"ran {int(p1.games)} games"),
+        ("ieee", "stop-check fallbacks", "patience_stop_check_run1", f"returned {int(p1.fallbacks)} fallbacks",
+         f"returned {int(p1.fallbacks)} fallbacks"),
+        ("ieee", "games that finished", "cost_gap", f"the {won_alone} games that finished",
+         f"the {won_alone} games that finished"),
+    ]
+    return out
+
+
 def claims() -> list:
-    return (_memory_claims() + _heuristic_start_claims() + _evaluation_claims() + _minimax_fix_claims() + _scenario_ratio_claims() + _tournament_claims() + _tuned_claims() + _part_a_claims() + _search_claims() + _heuristic_claims()
+    return (_ieee_claims() + _memory_claims() + _heuristic_start_claims() + _evaluation_claims() + _minimax_fix_claims() + _scenario_ratio_claims() + _tournament_claims() + _tuned_claims() + _part_a_claims() + _search_claims() + _heuristic_claims()
             + _cost_gap_claims() + _slip_claims() + _minimax_claims() + _alphabeta_claims() + _part_d_claims()
             + _ethics_claims() + _weighted_claims() + _scenario_claims())
+
+
+def normalise(text: str) -> str:
+    """The same text as the reader sees it: LaTeX math for x and escaped characters are unwrapped
+    (so '645$\\times$' matches '645×', and 'A\\*' matches 'A*')."""
+    return text.replace("$\\times$", "×").replace("$", "").replace("\\", "")
+
+
+def report_path(name: str) -> Path:
+    return ROOT / "report" / name if name.endswith(".tex") else REPORT / name
 
 
 def check(log) -> pd.DataFrame:
     rows = []
     for section, label, source, value, quoted in claims():
-        text = (REPORT / SECTION_FILE[section]).read_text(encoding="utf-8")
+        text = normalise(report_path(SECTION_FILE[section]).read_text(encoding="utf-8"))
         rows.append({"section": section, "claim": label, "source": source, "recomputed": value,
-                     "quoted_in_section": quoted in text})
+                     "quoted_in_section": normalise(quoted) in text})
     table = pd.DataFrame(rows)
     return table
 

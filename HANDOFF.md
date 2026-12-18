@@ -522,3 +522,41 @@ Sessions 1-2 were built by M. Arsal Saeed on my behalf (see their entries above)
 ### What the next person needs to know
 - Before trusting any number, run `python -m oel.experiments.key_numbers` (fails if a verified number or a stamp is wrong).
 - Do not run a live change and then commit `results/` without restoring it first; the timing script in the session notes does this.
+
+---
+
+## Rayyan, start here (Turn 4)
+**Your part:** Part A (cost map and benchmark, PEAS, environment classification, agent type), the third twist write-up, the ethics section, the IEEE report and the stamp test. Most of the pipeline already exists; read the sections below first.
+
+**What is already done (by Arsal and Ali, do not rebuild):**
+- `oel/world/grid.py`: `build_cost_map` (the vectorised NumPy lookup, used by the planners) and **`build_cost_map_loop`** (added this session for Part A): a plain Python loop that builds the same cost map. It exists only as the benchmark reference and as an independent check; `tests/test_grid.py` checks the two agree exactly on our map and on seeded random grids.
+- `oel/experiments/part_a.py`: the benchmark (NumPy vs loop at 400, 1,600 and 25,600 cells, where the 25,600-cell map is our map tiled 4×4 and is **synthetic**, for speed only), and the PEAS, environment and agent-type tables (`results/tables/partA_*`).
+- `report/sections/part_a.md`, `report/sections/ethics.md`, and the Part A and ethics parts of `report/ieee.tex`.
+
+**The STALE label rule (read before running quick mode):**
+- In quick mode, an experiment marked `full_only` is **not recomputed** if its inputs changed. Its saved output is reused and the output is labelled `STALE: from committed full run, not recomputed for this configuration`, followed by the configuration the output was computed for and the configuration of the current run. The label is printed on screen and written to the run log.
+- Each full run writes `oel/experiments/cache/outputs/<name>/last_full.json` (the options it had and a hash of the whole configuration). A skipped experiment reads this record to say what its output was computed for. The default-configuration records were verified against the default configuration hash.
+- Quick-mode outputs use `_quick` file names and are stamped `QUICK, n=…`, so they cannot be mistaken for the full results.
+
+**How to run:**
+- Venv: `venv\Scripts\python.exe` (Python 3.12.10, packages from `requirements.txt`). Do not use the global Python.
+- Full mode (regenerates every committed result, about 50 minutes on the laptop): `venv\Scripts\python.exe run_all.py`
+- Quick mode (reduced sizes; full-only experiments are reused or labelled STALE): `venv\Scripts\python.exe run_all.py --quick`
+- Live change, e.g. `--quick --slip 0.5`, `--quick --stop 2=14,23`, `--quick --rival-depth 4`, `--quick --no-hills`. Timings at 4 workers are recorded in the session notes: 8 s (nothing changed), 134 s (`--slip 0.5`), 228 s (`--stop`), 164 s (`--no-hills`).
+- Live changes write their results only under `_quick` names and under `oel/experiments/cache/local/`, which is not committed. Restore the committed results after a live run if you want `results/` back to the default (`results/` is written by full runs only).
+
+**The key-numbers check (the report's numbers must pass it):**
+- `venv\Scripts\python.exe -m oel.experiments.key_numbers` runs the stamp check and the **strict** check: every claim recomputes a number from a named saved output and requires the exact text to appear in `report/ieee.tex` (and in the report sections). The loose check (`oel.experiments.quote_check`) only shows that a number occurs somewhere in an output; it is a weak check.
+- Current counts (final source): **199 strict claims, all passing; 382 loose tokens, all matched.** If you change a number in the report, add a claim or the check fails.
+
+**Open items:**
+1. **Length:** the report is **7 pages** on Overleaf, against the 8–10 page brief. Options: add the tuning-sensitivity table (17 settings), the move-ordering by position, or a short fault-injection breakdown. Each needs saved-output claims.
+2. **AI disclosure:** the declarations line is drafted but the group has not yet agreed its wording. CLAUDE.md forbids AI attribution in documents; the group should decide.
+3. **Viva drills:** `docs/viva_notes.md` has Q&A for the live changes, STALE, CIs, the fixed rules and the 0-win result. Each member should practise all of them.
+4. **Stamp:** the stamp check passes for `results/` and the report; re-run it after any regeneration.
+5. **Tournament:** 0 wins in 100 games for every agent against the patient blocker. Reported as a finding; the unconstrained-blocker table is also full-mode only.
+
+**What the next person needs to know:**
+- The 0-wins result is real and stable across the stop-check runs; do not "fix" it by weakening the rival.
+- The walk-to-route bug (223 fallbacks in run 1) is fixed; run 2 has 0 fallbacks. Both runs are kept.
+- The IEEE source is `report/ieee.tex`; `report/overleaf/main.tex` is an identical copy for upload with `report/overleaf/figures/`. Keep them identical.

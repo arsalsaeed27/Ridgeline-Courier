@@ -107,6 +107,6 @@ def test_games_not_won_get_a_category_and_a_cause(cfg):
 
 
 def test_rival_registry(cfg):
-    assert set(RIVALS) == {"none", "greedy_blocker", "alphabeta_blocker"}
+    assert set(RIVALS) == {"none", "greedy_blocker", "alphabeta_blocker", "alphabeta_blocker_patient"}
     assert parse_cli(["--rival", "greedy_blocker"]).rival_policy == "greedy_blocker"
     assert make_simulator(cfg, DeliveryProblem(cfg), np.random.default_rng(0), "none").rival_pos is None

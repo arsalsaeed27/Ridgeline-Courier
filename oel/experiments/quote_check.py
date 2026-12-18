@@ -72,9 +72,14 @@ def source_values() -> list:
 def inventory() -> pd.DataFrame:
     values = source_values()
     rows = []
-    for path in sorted(SECTIONS.glob("*.md")):
+    files = sorted(SECTIONS.glob("*.md")) + [SECTIONS.parent / "ieee.tex"]
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        if path.suffix == ".tex":                  # only the body: the preamble has class options, not results
+            text = text[text.index("\\begin{document}"):text.index("\\end{document}")]
+            text = text.replace("$\\times$", "×").replace("$", "").replace("\\", "")
         in_code = False
-        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        for n, line in enumerate(text.splitlines(), 1):
             if line.strip().startswith("```"):
                 in_code = not in_code
                 continue
