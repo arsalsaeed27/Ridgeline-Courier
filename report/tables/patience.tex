@@ -1,14 +1,15 @@
 \begin{table}[t]
-\caption{Patient-rival stop-check, 30 games with the same seeds, slip 0.25. Run 1 has the walk-to-route bug; run 2 has it fixed. Fallbacks are forced rule turns on which the rule could not be met. Stamped with the group names and the instance.}
+\caption{Patient-rival stop-check, 30 games: run 1 (walk bug) and run 2 (fixed). Stamped with the group names and the instance.}
 \label{tab:patience}
 \centering
 \footnotesize
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccccc}
 \hline
-Run & Games & Wins & Draws & Losses & Forced rule turns & Fallbacks\\
+Run & Games & Wins & Draws & Losses & Forced turns & Fallbacks\\
 \hline
 run 1 (walk bug present) & 30 & 0 & 17 & 13 & 407 & 223\\
 run 2 (walk fixed) & 30 & 0 & 16 & 14 & 158 & 0\\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table}

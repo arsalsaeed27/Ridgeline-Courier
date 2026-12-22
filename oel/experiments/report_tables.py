@@ -24,7 +24,7 @@ def _latex_escape(text: str) -> str:
 
 def cost_gap_rows() -> list:
     c = pd.read_csv(TABLES / "cost_gap.csv", comment="#")
-    head = ["Case", "Wins", "Draws", "Losses", "Cost to first delivery"]
+    head = ["Case", "Wins", "Draws", "Losses", "First-delivery cost"]
     rows = []
     first = [col for col in c.columns if col.startswith("cost to the first delivery")][0]
     for _, r in c.iterrows():
@@ -67,13 +67,14 @@ def fault_rows() -> list:
 
 def latex(rows: list, caption: str, label: str, widths: str, star: bool = False) -> str:
     env = "table*" if star else "table"
+    width = "\\textwidth" if star else "\\columnwidth"      # scale to the column so nothing runs past it
     lines = [f"\\begin{{{env}}}[t]", "\\caption{" + caption + "}", f"\\label{{{label}}}", "\\centering",
-             "\\footnotesize", "\\begin{tabular}{" + widths + "}", "\\hline"]
+             "\\footnotesize", f"\\resizebox{{{width}}}{{!}}{{%", "\\begin{tabular}{" + widths + "}", "\\hline"]
     lines.append(" & ".join(_latex_escape(c) for c in rows[0]) + "\\\\")
     lines.append("\\hline")
     for row in rows[1:]:
         lines.append(" & ".join(_latex_escape(c) for c in row) + "\\\\")
-    lines += ["\\hline", "\\end{tabular}", f"\\end{{{env}}}"]
+    lines += ["\\hline", "\\end{tabular}}", f"\\end{{{env}}}"]
     return "\n".join(lines)
 
 
@@ -98,7 +99,7 @@ def model_rows() -> list:
     v = pd.read_csv(TABLES / "llm_eval_summary.csv", comment="#")
     names = {"gpt-oss-120b_val-off": "gpt-oss-120b", "gpt-oss-20b_val-off": "gpt-oss-20b",
              "gpt-oss-safeguard-20b_val-off": "gpt-oss-safeguard-20b"}
-    head = ["Model", "Graded / successes", "Tool calls per request", "Runs lost to rate limit"]
+    head = ["Model", "Graded / successes", "Tool calls per request", "Lost to rate limit"]
     rows = [head]
     for key, name in names.items():
         r = v[v["mode"] == key].iloc[0]
@@ -108,7 +109,7 @@ def model_rows() -> list:
 
 
 def patience_rows() -> list:
-    head = ["Run", "Games", "Wins", "Draws", "Losses", "Forced rule turns", "Fallbacks"]
+    head = ["Run", "Games", "Wins", "Draws", "Losses", "Forced turns", "Fallbacks"]
     rows = [head]
     for label, name in [("run 1 (walk bug present)", "patience_stop_check_run1"),
                         ("run 2 (walk fixed)", "patience_stop_check_run2")]:
@@ -119,20 +120,29 @@ def patience_rows() -> list:
     return rows
 
 
+def runtime_rows() -> list:
+    """Part B runtime and peak memory at reserve 0, exactly as saved in heuristic_comparison.csv."""
+    h = pd.read_csv(TABLES / "heuristic_comparison.csv", comment="#")
+    keep = ["UCS", "A* + h_manhattan", "A* + h_farthest", "A* + h_mst", "A* + h_ours", "Greedy + h_ours",
+            "A* + h_ours + fuel pruning"]
+    rows = [["Planner", "Runtime (s)", "Peak memory (MB)"]]
+    for name in keep:
+        r = h[(h.reserve == 0) & (h.planner == name)].iloc[0]
+        rows.append([name, str(r.runtime_s), str(r.peak_mem_mb)])
+    return rows
+
+
 BLOCKS = {
-    "model": (model_rows, "Part D model comparison, graded with validation off (validation on gives identical "
-              "rows). Successes are graded requests that the model answered correctly; the last column counts "
-              "runs lost to the provider's rate limit, which are not graded. Stamped with the group names and the instance.",
+    "runtime": (runtime_rows, "Part B runtime and peak memory, reserve 0. Runtimes vary between runs. "
+                "Stamped with the group names and the instance.", "tab:runtime", "lrr", False),
+    "model": (model_rows, "Part D model comparison, validation off. Stamped with the group names and the instance.",
               "tab:model", "lccc", False),
-    "patience": (patience_rows, "Patient-rival stop-check, 30 games with the same seeds, slip 0.25. Run 1 has the "
-                 "walk-to-route bug; run 2 has it fixed. Fallbacks are forced rule turns on which the rule could not be "
-                 "met. Stamped with the group names and the instance.", "tab:patience", "lcccccc", False),
-    "cost_gap": (cost_gap_rows, "The cost gap by case: 30 seeded games each, slip 0.25 and the patient rival, "
-                 "where a case is on or off. Cost is averaged over the seeds for which the first parcel is delivered. "
+    "patience": (patience_rows, "Patient-rival stop-check, 30 games: run 1 (walk bug) and run 2 (fixed). "
+                 "Stamped with the group names and the instance.", "tab:patience", "lcccccc", False),
+    "cost_gap": (cost_gap_rows, "Cost gap by case: 30 seeded games each, slip 0.25, patient rival. "
                  "Stamped with the group names and the instance.", "tab:costgap", "lrrrr", False),
-    "rival": (rival_rows, "Plain replanner (a), game search with default weights (b) and game search with tuned "
-              "weights (c), each against the patient blocker and the unconstrained blocker, 100 games per row, "
-              "slip 0.25. Intervals are 95\\% Wilson, in percent. Stamped with the group names and the instance.",
+    "rival": (rival_rows, "Tournament results against two blockers, 100 games per row, 95\\% Wilson intervals. "
+              "Stamped with the group names and the instance.",
               "tab:rival", "llllll", True),
     "peas": (peas_rows, "PEAS description of the delivery agent: performance measure, environment, actuators and "
              "sensors. Stamped with the group names and the instance.", "tab:peas", "lp{4.6cm}p{3.6cm}", True),
@@ -140,8 +150,7 @@ BLOCKS = {
                     "names and the instance.", "tab:env", "lll", True),
     "agent": (agent_rows, "Agent type: model-based, goal-based and utility-based components, and what each part "
               "of our agent is. Stamped with the group names and the instance.", "tab:agent", "lll", True),
-    "faults": (fault_rows, "Validator fault injection: 18 gold calls per fault type, corrupted in ten ways. "
-               "Each cell is the number of corrupted calls the validator caught, out of the calls tested. "
+    "faults": (fault_rows, "Validator fault injection: caught out of tested calls, per fault type. "
                "Stamped with the group names and the instance.", "tab:faults", "lc", False),
 }
 

@@ -1,8 +1,9 @@
 \begin{table}[t]
-\caption{Validator fault injection: 18 gold calls per fault type, corrupted in ten ways. Each cell is the number of corrupted calls the validator caught, out of the calls tested. Stamped with the group names and the instance.}
+\caption{Validator fault injection: caught out of tested calls, per fault type. Stamped with the group names and the instance.}
 \label{tab:faults}
 \centering
 \footnotesize
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lc}
 \hline
 Fault type & Caught / total\\
@@ -19,5 +20,5 @@ duplicate stops & 18/18\\
 stop cell contradiction & 18/18\\
 all types & 180/180\\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table}

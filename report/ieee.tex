@@ -55,6 +55,7 @@ The task environment is described by its PEAS properties (Table~\ref{tab:peas}),
 \label{tab:peas}
 \centering
 \footnotesize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lp{4.6cm}p{3.6cm}}
 \hline
 PEAS & description & note\\
@@ -64,7 +65,7 @@ Environment & a 40x40 city: terrain (road, grass, mud, ford), blocked cells, 4 c
 Actuators & move N / S / E / W, jump through a tunnel, wait one step & each move costs terrain + climb, burns fuel (regen on descent); a slip turns a move 90 degrees with probability 0.25\\
 Sensors & own cell, fuel, delivered flags (from the map and the simulator); the rival's cell (it is in view of the game window) & the map and the terrain costs are known in advance; the slip is not seen until after the move\\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table*}
 %%END%%
 
@@ -74,6 +75,7 @@ Sensors & own cell, fuel, delivered flags (from the map and the simulator); the 
 \label{tab:env}
 \centering
 \footnotesize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \hline
 dimension & classification & why\\
@@ -86,7 +88,7 @@ discrete / continuous & discrete & 40x40 cells, a finite set of moves, integer f
 single / multi-agent & multi-agent, competitive & the rival wants to stop us (zero-sum on our evaluation)\\
 known / unknown & known & the map, the costs, the fuel rules, the slip probability and the rival's policy are known\\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table*}
 %%END%%
 
@@ -96,6 +98,7 @@ known / unknown & known & the map, the costs, the fuel rules, the slip probabili
 \label{tab:agent}
 \centering
 \footnotesize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \hline
 agent type & used & what it is in our agent\\
@@ -106,7 +109,7 @@ utility-based & yes, for the game & the window game scores positions with a weig
 learning & no & no parameter is learned from experience; the evaluation weights are tuned offline on seeds\\
 reflex & only as a fallback & when the plan is blocked, the agent waits or replans from the state it sees\\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table*}
 %%END%%
 
@@ -118,14 +121,38 @@ Memory limits expose a trade-off. On medium instances A* solves 10\% with 25 sta
 
 The heuristic's admissibility was tested on 545 sampled states for each heuristic. The tunnel-aware heuristic $h_{\mathrm{ours}}$ had no violations on any of them. The raw Manhattan bound, which ignores tunnels, breaks consistency on 0.107\% of the edges of the full map. Consistency is weaker: $h_{\mathrm{ours}}$ is not consistent, and on the full map it violates the triangle inequality on 15.5\% of the 92,171 edges that A* generates. Its largest violation is 19. A* stays optimal in spite of this, because it reopens any state it finds more cheaply. Admissibility is what the optimality proof needs; consistency only makes the search cheaper, and our measurements show that the cost is paid in reopenings.
 
+%%TABLE:runtime%%
+\begin{table}[t]
+\caption{Part B runtime and peak memory, reserve 0. Runtimes vary between runs. Stamped with the group names and the instance.}
+\label{tab:runtime}
+\centering
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrr}
+\hline
+Planner & Runtime (s) & Peak memory (MB)\\
+\hline
+UCS & 101.66 & 441.2\\
+A* + h\_manhattan & 101.89 & 498.8\\
+A* + h\_farthest & 43.74 & 262.4\\
+A* + h\_mst & 2.45 & 14.3\\
+A* + h\_ours & 2.3 & 14.3\\
+Greedy + h\_ours & 0.97 & 6.6\\
+A* + h\_ours + fuel pruning & 0.58 & 1.7\\
+\hline
+\end{tabular}}
+\end{table}
+%%END%%
+
 \subsection{Adversarial search (Part C)}
 Alpha-Beta with move ordering searches the rival's game to six plies. At depth six it visits 3,255.9 nodes on average. Our best ordering without a transposition table visits 407.4, and the theoretical best is about 200. Move ordering matters most when the rival is on or next to our route: static ordering removes 49\% of the nodes there at depth six, compared with no ordering (\texttt{results/tables/alphabeta\_by\_position.csv}, depth six). Table~\ref{tab:order} gives the depth-six figures for each ordering.
 
 \begin{table}[h]
-\caption{Move ordering at depth six, mean over 50 positions. Savings are against Minimax; the first-move cutoff rate is the share of cutoffs caused by the first move tried. Stamped with the group names and the instance.}
+\caption{Move ordering at depth six, mean over 50 positions. Stamped with the group names and the instance.}
 \label{tab:order}
 \centering
 \footnotesize
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lccc}
 \hline
 Ordering & Nodes & Saved (\%) & First-move cutoffs (\%)\\
@@ -138,7 +165,7 @@ Ours (with iterative deepening) & 484.6 & 85.1 & 96.4\\
 Ours + table & 395.0 & 87.9 & 94.7\\
 Theoretical best & 200.1 & 93.9 & --\\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 The delivery bonus changes the move in the hand-made position ``deliver now'' from E to S. Without the bonus, the search values (E, 1.63) above (S, 1.39), so it walks round the stop instead of delivering it.
@@ -152,20 +179,21 @@ The cost gap separates the sources of extra cost, with 30 seeds per case. Withou
 
 %%TABLE:cost_gap%%
 \begin{table}[t]
-\caption{The cost gap by case: 30 seeded games each, slip 0.25 and the patient rival, where a case is on or off. Cost is averaged over the seeds for which the first parcel is delivered. Stamped with the group names and the instance.}
+\caption{Cost gap by case: 30 seeded games each, slip 0.25, patient rival. Stamped with the group names and the instance.}
 \label{tab:costgap}
 \centering
 \footnotesize
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lrrrr}
 \hline
-Case & Wins & Draws & Losses & Cost to first delivery\\
+Case & Wins & Draws & Losses & First-delivery cost\\
 \hline
 (a) no slip, no rival & 30 & 0 & 0 & 14.0\\
 (b) slip only & 18 & 0 & 12 & 23.8\\
 (c) rival only & 4 & 26 & 0 & 57.2\\
 (d) slip and rival & 0 & 24 & 6 & 35.0\\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table}
 %%END%%
 
@@ -173,10 +201,11 @@ Table~\ref{tab:rival} gives the full tournament results for the three agents aga
 
 %%TABLE:rival%%
 \begin{table*}[t]
-\caption{Plain replanner (a), game search with default weights (b) and game search with tuned weights (c), each against the patient blocker and the unconstrained blocker, 100 games per row, slip 0.25. Intervals are 95\% Wilson, in percent. Stamped with the group names and the instance.}
+\caption{Tournament results against two blockers, 100 games per row, 95\% Wilson intervals. Stamped with the group names and the instance.}
 \label{tab:rival}
 \centering
 \footnotesize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llllll}
 \hline
 Opponent & Agent & Win & Draw & Loss\\
@@ -188,7 +217,7 @@ unconstrained & (a) plain replanner & 0 / 100 [0, 4] & 99 [95, 100] & 1 [0, 5]\\
 unconstrained & (b) game search & 0 / 100 [0, 4] & 80 [71, 87] & 20 [13, 29]\\
 unconstrained & (c) tuned & 0 / 100 [0, 4] & 88 [80, 93] & 12 [7, 20]\\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table*}
 %%END%%
 
@@ -199,18 +228,19 @@ The first stop-check ran 30 games with the rule and returned 223 fallbacks, mean
 
 %%TABLE:patience%%
 \begin{table}[t]
-\caption{Patient-rival stop-check, 30 games with the same seeds, slip 0.25. Run 1 has the walk-to-route bug; run 2 has it fixed. Fallbacks are forced rule turns on which the rule could not be met. Stamped with the group names and the instance.}
+\caption{Patient-rival stop-check, 30 games: run 1 (walk bug) and run 2 (fixed). Stamped with the group names and the instance.}
 \label{tab:patience}
 \centering
 \footnotesize
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccccc}
 \hline
-Run & Games & Wins & Draws & Losses & Forced rule turns & Fallbacks\\
+Run & Games & Wins & Draws & Losses & Forced turns & Fallbacks\\
 \hline
 run 1 (walk bug present) & 30 & 0 & 17 & 13 & 407 & 223\\
 run 2 (walk fixed) & 30 & 0 & 16 & 14 & 158 & 0\\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table}
 %%END%%
 
@@ -225,9 +255,10 @@ The tournament plays three agents, 100 games each, against the patient blocker a
 \end{figure}
 
 \begin{table}[h]
-\caption{Tournament against the patient blocker, 100 games per agent. Intervals are 95\% Wilson, in percent.}
+\caption{Tournament against the patient blocker, 100 games per agent. Stamped with the group names and the instance.}
 \label{tab:tour}
 \centering
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lccc}
 \hline
 Agent & Win & Draw & Loss\\
@@ -236,7 +267,7 @@ Agent & Win & Draw & Loss\\
 (b) game search, default & 0 / 100 [0, 4] & 48 [38, 58] & 52 [42, 62]\\
 (c) game search, tuned & 0 / 100 [0, 4] & 62 [52, 71] & 38 [29, 48]\\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 No agent won a game (Fig.~\ref{fig:tour}). The mean number of delivery stops reached per game is 1.68 for (a), 1.53 for (b) and 1.68 for (c), out of five stops. The tuned weights were chosen by a rule written before the tuning runs, on 20 games per setting with zero wins in every setting. The tuning sensitivity varied each of the eight parameters on its own, at 0.5$\times$ and 2$\times$ its default, which makes 17 settings in all. The rule changed race ($\times$2) and mobility ($\times$0.5) and kept the default for the rest. The difference between (c) and (b) is suggestive and not significant. Across the tournament, the patience rule could not be met on 1 of 5,609 forced rule turns, and that turn fell back to the normal move.
@@ -267,28 +298,30 @@ Validation matters more than the model in our tests. We corrupted each of 18 gol
 
 %%TABLE:model%%
 \begin{table}[t]
-\caption{Part D model comparison, graded with validation off (validation on gives identical rows). Successes are graded requests that the model answered correctly; the last column counts runs lost to the provider's rate limit, which are not graded. Stamped with the group names and the instance.}
+\caption{Part D model comparison, validation off. Stamped with the group names and the instance.}
 \label{tab:model}
 \centering
 \footnotesize
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lccc}
 \hline
-Model & Graded / successes & Tool calls per request & Runs lost to rate limit\\
+Model & Graded / successes & Tool calls per request & Lost to rate limit\\
 \hline
 gpt-oss-120b & 20 / 20 & 1.60 & 0\\
 gpt-oss-20b & 19 / 19 & 1.95 & 0\\
 gpt-oss-safeguard-20b & 13 / 13 & 1.60 & 6\\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table}
 %%END%%
 
 %%TABLE:faults%%
 \begin{table}[t]
-\caption{Validator fault injection: 18 gold calls per fault type, corrupted in ten ways. Each cell is the number of corrupted calls the validator caught, out of the calls tested. Stamped with the group names and the instance.}
+\caption{Validator fault injection: caught out of tested calls, per fault type. Stamped with the group names and the instance.}
 \label{tab:faults}
 \centering
 \footnotesize
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lc}
 \hline
 Fault type & Caught / total\\
@@ -305,7 +338,7 @@ duplicate stops & 18/18\\
 stop cell contradiction & 18/18\\
 all types & 180/180\\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table}
 %%END%%
 

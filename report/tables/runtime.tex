@@ -1,0 +1,20 @@
+\begin{table}[t]
+\caption{Part B runtime and peak memory, reserve 0. Runtimes vary between runs. Stamped with the group names and the instance.}
+\label{tab:runtime}
+\centering
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrr}
+\hline
+Planner & Runtime (s) & Peak memory (MB)\\
+\hline
+UCS & 101.66 & 441.2\\
+A* + h\_manhattan & 101.89 & 498.8\\
+A* + h\_farthest & 43.74 & 262.4\\
+A* + h\_mst & 2.45 & 14.3\\
+A* + h\_ours & 2.3 & 14.3\\
+Greedy + h\_ours & 0.97 & 6.6\\
+A* + h\_ours + fuel pruning & 0.58 & 1.7\\
+\hline
+\end{tabular}}
+\end{table}

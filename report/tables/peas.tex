@@ -3,6 +3,7 @@
 \label{tab:peas}
 \centering
 \footnotesize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lp{4.6cm}p{3.6cm}}
 \hline
 PEAS & description & note\\
@@ -12,5 +13,5 @@ Environment & a 40x40 city: terrain (road, grass, mud, ford), blocked cells, 4 c
 Actuators & move N / S / E / W, jump through a tunnel, wait one step & each move costs terrain + climb, burns fuel (regen on descent); a slip turns a move 90 degrees with probability 0.25\\
 Sensors & own cell, fuel, delivered flags (from the map and the simulator); the rival's cell (it is in view of the game window) & the map and the terrain costs are known in advance; the slip is not seen until after the move\\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table*}

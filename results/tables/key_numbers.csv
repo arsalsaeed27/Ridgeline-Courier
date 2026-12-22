@@ -25,6 +25,20 @@ ieee,Ours + table saved_vs_minimax_%,alphabeta_nodes,87.9,True
 ieee,Ours + table first_move_cutoff_%,alphabeta_nodes,94.7,True
 ieee,Theoretical best mean_nodes,alphabeta_nodes,200.1,True
 ieee,Theoretical best saved_vs_minimax_%,alphabeta_nodes,93.9,True
+ieee,table runtime: 101.66,report_tables (runtime),101.66,True
+ieee,table runtime: 441.2,report_tables (runtime),441.2,True
+ieee,table runtime: 101.89,report_tables (runtime),101.89,True
+ieee,table runtime: 498.8,report_tables (runtime),498.8,True
+ieee,table runtime: 43.74,report_tables (runtime),43.74,True
+ieee,table runtime: 262.4,report_tables (runtime),262.4,True
+ieee,table runtime: 2.45,report_tables (runtime),2.45,True
+ieee,table runtime: 14.3,report_tables (runtime),14.3,True
+ieee,table runtime: 2.3,report_tables (runtime),2.3,True
+ieee,table runtime: 14.3,report_tables (runtime),14.3,True
+ieee,table runtime: 0.97,report_tables (runtime),0.97,True
+ieee,table runtime: 6.6,report_tables (runtime),6.6,True
+ieee,table runtime: 0.58,report_tables (runtime),0.58,True
+ieee,table runtime: 1.7,report_tables (runtime),1.7,True
 ieee,table model: gpt-oss-120b,report_tables (model),gpt-oss-120b,True
 ieee,table model: 20 / 20,report_tables (model),20 / 20,True
 ieee,table model: 1.60,report_tables (model),1.60,True

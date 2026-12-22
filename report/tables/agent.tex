@@ -3,6 +3,7 @@
 \label{tab:agent}
 \centering
 \footnotesize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \hline
 agent type & used & what it is in our agent\\
@@ -13,5 +14,5 @@ utility-based & yes, for the game & the window game scores positions with a weig
 learning & no & no parameter is learned from experience; the evaluation weights are tuned offline on seeds\\
 reflex & only as a fallback & when the plan is blocked, the agent waits or replans from the state it sees\\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table*}

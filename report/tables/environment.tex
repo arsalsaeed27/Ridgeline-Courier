@@ -3,6 +3,7 @@
 \label{tab:env}
 \centering
 \footnotesize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \hline
 dimension & classification & why\\
@@ -15,5 +16,5 @@ discrete / continuous & discrete & 40x40 cells, a finite set of moves, integer f
 single / multi-agent & multi-agent, competitive & the rival wants to stop us (zero-sum on our evaluation)\\
 known / unknown & known & the map, the costs, the fuel rules, the slip probability and the rival's policy are known\\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table*}
