@@ -43,3 +43,23 @@ def test_risk_aware_cost_is_never_lower_than_plain_cost():
             for b in pts[3:]:
                 _, route = ucs(plain, a, b)
                 assert path_cost(risky, route) >= path_cost(plain, route) - 1e-9
+
+
+def test_planner_risk_route_is_never_dearer_than_plain_route_under_risk_map():
+    """The OEL planner's risk-aware route is optimal under the risk map, so its risk-map cost is never higher
+    than the plain route's cost under the same risk map. (The reverse inequality would be wrong.)
+    Also: a risk-aware route is never cheaper under the risk map than under the plain map."""
+    from semester import api
+    from semester.risk.riskcost import planner_route, risk_terrain
+    pts = points()
+    depot = pts[0]
+    for slot_factor in (1.0966, 1.2755):             # slot 0 and slot 5 factors from the output
+        terrain = risk_terrain(slot_factor)
+        for stop in pts[1:]:
+            plain_route = planner_route(depot, stop, 1.0)
+            risk_route = planner_route(depot, stop, slot_factor)
+            plain_under_risk = api.route_cost(depot, [stop], plain_route, terrain_cost=terrain)
+            risk_under_risk = api.route_cost(depot, [stop], risk_route, terrain_cost=terrain)
+            assert risk_under_risk <= plain_under_risk + 1e-6, (stop, slot_factor)
+            assert api.route_cost(depot, [stop], risk_route, terrain_cost=terrain) >= \
+                api.route_cost(depot, [stop], risk_route) - 1e-9

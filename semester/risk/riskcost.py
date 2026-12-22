@@ -22,6 +22,7 @@ from pathlib import Path
 import numpy as np
 
 from oel.config import load_config
+from semester import api
 from oel.stamp import stamp
 from oel.world.grid import build_cost_map
 from semester.risk.exact import default_model, exact
@@ -173,5 +174,95 @@ def main():
     return changed
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--planner" not in __import__("sys").argv:
     main()
+
+
+# ---- routes through the OEL planner (semester/api.py) ----
+
+def risk_terrain(factor):
+    """OEL terrain costs with the road entry multiplied by the factor (all road cells share one cost).
+
+    The OEL planner reads its costs from the config's terrain_cost, so a road factor is the same as
+    multiplying every road cell by the factor. Grass, mud and ford keep their OEL costs.
+    """
+    base = dict(load_config().terrain_cost)
+    base["road"] = base["road"] * factor
+    return base
+
+
+def planner_route(a, b, factor):
+    """OEL planner route from a to b under the road factor. Returns the SearchResult."""
+    return api.plan(a, [b], terrain_cost=risk_terrain(factor))
+
+
+def route_cells(result):
+    """The cells of a planner route, in order (the delivered mask and fuel are dropped)."""
+    return [(s[0], s[1]) for s in result.path]
+
+
+def planner_compare(model=None):
+    """Planner routes for every slot and every pair, plain and risk-aware.
+
+    @return (changed rows, rows for slot 0 example, per-slot factors)
+    """
+    model = model or default_model()
+    pts = points()
+    plain_map = None
+    plain = {}
+    for i, a in enumerate(pts):
+        for b in pts[i + 1:]:
+            plain[(a, b)] = planner_route(a, b, 1.0)
+    changed, factors = [], {}
+    for slot in range(HORIZON):
+        p = p_delay_for_slot(model, slot)
+        factor = 1.0 + risk_lambda() * p
+        factors[slot] = (p, factor)
+        risk_terrain_map = risk_terrain(factor)
+        for (a, b), route_plain in plain.items():
+            route_risk = planner_route(a, b, factor)
+            if route_cells(route_plain) == route_cells(route_risk):
+                continue
+            plain_under_risk = api.route_cost(a, [b], route_plain, terrain_cost=risk_terrain_map)
+            risk_cost = api.route_cost(a, [b], route_risk, terrain_cost=risk_terrain_map)
+            if plain_under_risk > risk_cost + 1e-9:       # strict changes only (ties are not changes)
+                changed.append({"slot": slot, "from": a, "to": b, "factor": factor,
+                                "plain_route": route_cells(route_plain),
+                                "plain_cost_plain_map": api.route_cost(a, [b], route_plain),
+                                "risk_route": route_cells(route_risk),
+                                "risk_cost_risk_map": risk_cost,
+                                "risk_route_plain_map": api.route_cost(a, [b], route_risk),
+                                "plain_route_risk_map": plain_under_risk})
+    return changed, factors, plain
+
+
+def planner_main():
+    """Print the slot-0 example through the OEL planner, then the count of changed combinations."""
+    changed, factors, plain = planner_compare()
+    print(stamp())
+    print(f"OEL planner (semester/api.py), lambda = {risk_lambda()}, road factor per slot (OUR slot schedule)")
+    for slot, (p, f) in factors.items():
+        print(f"  slot {slot}: P(delay)={p:.4f}, road factor={f:.4f}")
+    slot0 = [row for row in changed if row["slot"] == 0 and row["to"] == (4, 10)]
+    depot = points()[0]
+    stop = (4, 10)
+    p_plain = plain[(depot, stop)]
+    print(f"\nslot 0, depot {depot} to stop {stop}:")
+    print(f"  plain planner route, {len(route_cells(p_plain))} cells; cost under plain map "
+          f"{api.route_cost(depot, [stop], p_plain):.3f}; cost under risk map (slot 0) "
+          f"{api.route_cost(depot, [stop], p_plain, terrain_cost=risk_terrain(factors[0][1])):.3f}")
+    print("   ", route_cells(p_plain))
+    r0 = planner_route(depot, stop, factors[0][1])
+    print(f"  risk-aware planner route, {len(route_cells(r0))} cells; cost under risk map (slot 0) "
+          f"{api.route_cost(depot, [stop], r0, terrain_cost=risk_terrain(factors[0][1])):.3f}; cost under plain map "
+          f"{api.route_cost(depot, [stop], r0):.3f}")
+    print("   ", route_cells(r0))
+    total_combos = HORIZON * len(points()) * (len(points()) - 1) // 2
+    print(f"\nchanged (slot, pair) combinations with the OEL planner: {len(changed)} of {total_combos} "
+          f"(Dijkstra count: 64 of {total_combos})")
+    print(stamp())
+    return changed
+
+
+if __name__ == "__main__" and "--planner" in __import__("sys").argv:
+    planner_main()
