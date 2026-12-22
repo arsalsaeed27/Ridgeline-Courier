@@ -33,3 +33,10 @@ The Task 2 CSP drive-time check (constraint d) counts only the legs from one par
 2. **Slips.** Slip overhead (extra cost on slipped moves) is counted by the simulator but not by the bound.
 3. **Cost metric.** The reported plain route cost uses the plain OEL terrain map (no hills). Each configuration still plans on its own costs (C2 with the risk factor; C0 and C1 without). The simulated clock uses the planner's step costs, which include hills.
 4. **Fuel.** The planner uses fuel reserve 0. The simulator does not track vehicle fuel.
+
+## Frozen rival (Task 1, freeze before the 30-day run)
+
+- **Rival type:** blocker. **Search depth:** 6. Both are ASSUMED from the OEL instance (cfg.rival_policy and cfg.rival_depth in data/instance_38bfda97.json), because the semester instance file names neither.
+- **Window:** 7x7, centred on the vehicle's current cell (the brief's "7 x 7 window around your vehicle"). Alpha-Beta with the OEL's search, the rival as the minimising player on our evaluation. If the rival is outside that window, it walks one step towards our planned route.
+- **Interception (race rule, semester/rival/race.py):** the rival intercepts a parcel if it can reach a cell on the vehicle's remaining planned route no later than the vehicle reaches that cell. Ties go to the vehicle.
+- **Result of the 30-game run (semester/report/tables/rival_games_v2.md):** the rival won 30 of 30 games (Wilson 95% interval [0.886, 1.000]). The race rule fires as soon as the rival can reach any cell ahead of the vehicle, so the result reflects route geometry as well as the search. The report must say this.

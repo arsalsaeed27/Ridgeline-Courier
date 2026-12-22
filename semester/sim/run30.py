@@ -17,7 +17,7 @@ from semester.sim.day import CONFIGS, Env, day_seed, run_day
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "semester" / "data" / "day30_raw.csv"
-TABLE = ROOT / "semester" / "report" / "tables" / "day30_results.md"
+TABLE = ROOT / "semester" / "report" / "tables" / "day30_results_v2.md"
 DAYS = 30
 WORKERS = 4
 T95 = 2.045          # two-sided 95% t value for 29 degrees of freedom
@@ -95,7 +95,7 @@ def write_results(raw, elapsed):
     lines += ["", "Paired differences (same day):", "", "| difference | metric | mean | 95% CI | excludes zero |",
               "|---|---|---|---|---|"]
     for a, b in (("C0", "C1"), ("C1", "C2")):
-        for metric in ("on_time", "plain_route_cost"):
+        for metric in ("on_time", "plain_route_cost", "interceptions"):
             da = {int(r["day"]): float(r[metric]) for r in raw if r["config"] == a}
             db = {int(r["day"]): float(r[metric]) for r in raw if r["config"] == b}
             diffs = [db[d] - da[d] for d in sorted(da)]

@@ -15,7 +15,8 @@ Definitions (see semester/report/definitions.md):
     fuel reserve 0). The CSP drive-time check still uses plain OEL costs.
 
 Simplifications (stated in definitions.md):
-  * The rival is a seeded random walk (not the OEL blocker yet); it moves one cell per vehicle move.
+  * The rival is the semester blocker (semester/rival/window.py): 7x7 window around the vehicle, Alpha-Beta at
+    the instance rival depth; interception uses the race rule (semester/rival/race.py).
   * Slip: with the instance's slip probability a move goes to a random perpendicular neighbour;
     the vehicle then replans its current leg. Route cost is the plain OEL terrain cost of cells entered
     (no hills, no fuel), so it is comparable across configurations.
@@ -39,6 +40,9 @@ from semester.csp.backtrack import solve as csp_solve
 from semester.csp.daily import build_cost_table
 from semester.csp.model import SLOT_LENGTH, Problem, load_daily
 from semester.csp.parcels import reachable_cells
+from oel.world.problem import MOVES
+from semester.rival.race import race_intercepts
+from semester.rival.window import rival_move
 from semester.risk.exact import default_model
 from semester.risk.riskcost import (p_delay_for_slot, planner_route, risk_lambda, route_cells)
 
@@ -81,6 +85,8 @@ class Env:
         self.factor = {s: 1.0 + lam * p_delay_for_slot(model, s) for s in range(HORIZON)}
         self._plan = {}
         self.step_problem = api._problem(self.depot, [self.depot])   # the planner's own step costs
+        from oel.game.state import GameContext
+        self.ctx = GameContext.for_problem(self.step_problem)         # map context for the rival's search
         self._step = {}
 
     def step_cost(self, a, b):
@@ -216,22 +222,29 @@ def run_day(config, day, env):
         return {v.cell for v in vehicles if not v.done}
 
     def rival_step():
+        """The semester rival (semester/rival/window.py): a 7x7 window around itself, Alpha-Beta at the
+        instance's rival depth, chasing the nearest live vehicle. It never enters a vehicle's cell."""
         nonlocal rival
-        occupied = vehicle_cells()
-        opts = []
-        for dr, dc in DIRS:
-            nb = (rival[0] + dr, rival[1] + dc)
-            if env.passable(nb) and nb not in occupied:
-                opts.append(nb)
-        if opts:
-            rival = opts[int(rng.integers(len(opts)))]
+        live = [v for v in vehicles if not v.done]
+        if not live:
+            return
+        target = min(live, key=lambda v: (abs(v.cell[0] - rival[0]) + abs(v.cell[1] - rival[1]), v.idx))
+        ahead = list(target.path) if target.path else ([target.leg["goal"]] if target.leg is not None else [])
+        move = rival_move(env.ctx, env.cfg, target.cell, ahead, rival, env.cfg.rival_depth)
+        if move is None:
+            return
+        dr, dc = MOVES[move]
+        nb = (rival[0] + dr, rival[1] + dc)
+        if env.passable(nb) and nb not in vehicle_cells():
+            rival = nb
 
     def check_interceptions():
         for v in vehicles:
             if v.done or v.leg is None or not v.path:
                 continue
             pid = v.leg["pid"]
-            if pid not in st["intercepted"] and rival in v.path:
+            # race rule (semester/rival/race.py): the rival can reach a cell ahead no later than we do
+            if pid not in st["intercepted"] and race_intercepts(env.passable, rival, list(v.path)):
                 st["intercepted"].add(pid)
                 st["interceptions"] += 1
 
@@ -476,7 +489,7 @@ def main(day=1):
     env = Env()
     print(stamp())
     print(f"day {day} seed {day_seed(day)} (BASE_SEED + 4000 + day); 43 parcels; slip {env.slip}; "
-          f"rival: seeded random walk (placeholder for the OEL blocker)")
+          f"rival: 7x7 window around itself, Alpha-Beta at the instance rival depth (semester/rival/window.py)")
     print("road factors per slot (C2 only):", {s: round(f, 4) for s, f in env.factor.items()})
     results = {}
     for cfg_name in CONFIGS:
