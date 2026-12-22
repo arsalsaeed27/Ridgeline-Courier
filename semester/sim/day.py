@@ -51,6 +51,8 @@ DISRUPTIONS = [  # from semester/data/semester_38bfda97.json (checked against th
     {"slot": 6, "type": "depot_outage", "target": 1},
 ]
 DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
+RESCHEDULE_MAX_TRIES = 20000   # search budget per CSP solve in a reschedule (the captured case finishes in 7,281)
+ACTIONS = ("N", "S", "E", "W", "TUNNEL")
 
 
 def day_seed(day):
@@ -73,11 +75,26 @@ class Env:
         from semester.csp.model import PARCELS_PATH
         self.parcels = json.loads(PARCELS_PATH.read_text(encoding="utf-8"))["parcel_list"]
         self.reachable = reachable_cells(self.grid.tolist(), self.depot)
-        self.cost_csp, _, _ = build_cost_table(self.parcels, api.cost)
+        self.cost_csp, _, _ = build_cost_table(self.parcels, api.cost, self.depot)
         model = default_model()
         lam = risk_lambda()
         self.factor = {s: 1.0 + lam * p_delay_for_slot(model, s) for s in range(HORIZON)}
         self._plan = {}
+        self.step_problem = api._problem(self.depot, [self.depot])   # the planner's own step costs
+        self._step = {}
+
+    def step_cost(self, a, b):
+        """Planner step cost of moving from cell a to cell b (terrain + hill climb, as in the planner)."""
+        key = (a, b)
+        if key not in self._step:
+            cost = None
+            for act in ACTIONS:
+                tr = self.step_problem.transition(a, act)
+                if tr is not None and tr[0] == b:
+                    cost = float(tr[1])
+                    break
+            self._step[key] = cost
+        return self._step[key]
 
     def passable(self, cell):
         r, c = cell
@@ -147,10 +164,13 @@ def csp_problem(env, parcels, vehicles=None):
 
 
 def c1_assign(env):
-    """CSP schedule for the whole day: pid -> (vehicle, slot). Returns None if the CSP fails."""
-    prob = csp_problem(env, env.parcels)
-    schedule, _ = csp_solve(prob)
-    return schedule
+    """CSP schedule for the day (Task 4 part 1c): the largest subset the CSP can place within the horizon.
+
+    @return (schedule {pid: (vehicle, slot)}, reasons {pid: text} for the parcels the CSP left out)
+    """
+    from semester.csp.daily import largest_subset, standalone_costs
+    standalone = standalone_costs(env.parcels, env.cost_csp, env.depot)
+    return largest_subset(env.parcels, env.daily, env.cost_csp, env.depot, standalone)[:2]
 
 
 def run_day(config, day, env):
@@ -162,6 +182,10 @@ def run_day(config, day, env):
           "outage_waits": 0, "planner_fail": 0, "events_fired": []}
     caps = env.daily["capabilities"]
     vehicles = [Vehicle(v, env.depot) for v in range(len(caps))]
+    st["drive"] = {v.idx: 0.0 for v in vehicles}      # nominal planner step costs (incl. hills)
+    st["wait"] = {v.idx: 0.0 for v in vehicles}       # waiting for a slot start before a pickup
+    st["slipx"] = {v.idx: 0.0 for v in vehicles}      # extra cost paid on slipped moves
+    st["picked"], st["resched_t"], st["fire_clock"] = {}, [], []
 
     # initial assignment and queues
     if config == "C0":
@@ -170,9 +194,10 @@ def run_day(config, day, env):
             pids = [pid for pid, vv in assign.items() if vv == v.idx]
             v.legs = make_legs(pids, env.parcels, lambda ids: sorted(ids), lambda pid: window_of(env.parcels[pid])[0])
     else:
-        schedule = c1_assign(env)
-        if schedule is None:
-            raise RuntimeError("CSP found no schedule for the day")
+        schedule, left_out = c1_assign(env)
+        st["unserved"].update(left_out)      # not placed by the CSP within the horizon
+        st.setdefault("why", {}).update({pid: "not placed by the CSP (largest-subset greedy)" for pid in left_out})
+        st["sched"] = schedule
         for v in vehicles:
             mine = [pid for pid, (vv, s) in schedule.items() if vv == v.idx]
             v.legs = make_legs(mine, env.parcels,
@@ -210,8 +235,9 @@ def run_day(config, day, env):
                 st["intercepted"].add(pid)
                 st["interceptions"] += 1
 
-    def mark_unserved(pid):
+    def mark_unserved(pid, why="other"):
         st["unserved"].add(pid)
+        st.setdefault("why", {}).setdefault(pid, why)
 
     def replan_current(v):
         if v.leg is None:
@@ -220,7 +246,7 @@ def run_day(config, day, env):
         cells = env.plan_leg(v.cell, v.leg["goal"], factor)
         if cells is None:
             st["planner_fail"] += 1
-            mark_unserved(v.leg["pid"])
+            mark_unserved(v.leg["pid"], "failed replan (no planner route)")
             v.leg = None
             v.path = []
             return
@@ -245,12 +271,13 @@ def run_day(config, day, env):
         st["reschedules"] += 1
         active_clocks = [v.clock for v in vehicles if not v.done]
         t = max(event_slot, slot_of(min(active_clocks))) if active_clocks else event_slot
+        st["resched_t"].append(t)
         sub, index = [], {}
         for pid in sorted(pool):
             a, b = window_of(env.parcels[pid])
             a = max(a, t)
             if a > b:
-                mark_unserved(pid)          # its window has already closed
+                mark_unserved(pid, "window closed before the reschedule")
                 continue
             p = dict(env.parcels[pid])
             p["window"] = [a, b]
@@ -258,17 +285,19 @@ def run_day(config, day, env):
             index[len(sub)] = pid
             sub.append(p)
         avail = [v.idx for v in vehicles if not v.broken]
-        sol = None
-        if sub and avail:
-            sol, _ = csp_solve(csp_problem(env, sub, vehicles=avail), max_tries=20000)
-            if sol is None:
-                st["reschedule_fail"] += 1
-                for pid in index.values():
-                    mark_unserved(pid)
-                return
         fresh = {v.idx: [] for v in vehicles}
-        for i, (vv, s_) in (sol or {}).items():
-            fresh[vv].append((s_, index[i]))
+        if sub and avail:
+            # keep the largest feasible subset of the pool, as the day-start solve does
+            from semester.csp.daily import largest_subset, standalone_costs
+            standalone = standalone_costs(sub, env.cost_csp, env.depot)
+            sol, left, _ = largest_subset(sub, env.daily, env.cost_csp, None, standalone, vehicles=avail,
+                                          max_tries=RESCHEDULE_MAX_TRIES)
+            if left:
+                st["reschedule_fail"] += 1
+            for i, why in left.items():
+                mark_unserved(index[i], "reschedule: " + why)
+            for i, (vv, s_) in sol.items():
+                fresh[vv].append((s_, index[i]))
         for v in vehicles:
             legs = []
             for s_, pid in sorted(fresh[v.idx]):
@@ -288,10 +317,10 @@ def run_day(config, day, env):
                 carried.add(target.leg["pid"])
                 target.leg = None
             for pid in carried:
-                mark_unserved(pid)      # picked up, but the vehicle broke down before delivering
+                mark_unserved(pid, "vehicle breakdown (carried parcel)")
             if config == "C0":
                 for pid in queued:
-                    mark_unserved(pid)  # no CSP to reassign them
+                    mark_unserved(pid, "vehicle breakdown (no reassignment)")
                 target.legs = []
             reschedule(event["slot"])   # C1/C2: queued pickups of the broken vehicle go back into the pool
         elif event["type"] == "rival_swarm":
@@ -328,8 +357,10 @@ def run_day(config, day, env):
                     st["outage_waits"] += 1
                     depart = outage_window[1]
                 if depart >= HORIZON * SLOT:
-                    mark_unserved(leg["pid"])     # too late to start this parcel; later legs check the same
+                    mark_unserved(leg["pid"], "horizon end (departure after 800)")
                     return
+                st["wait"][v.idx] += max(0.0, depart - v.clock)
+                st["picked"][leg["pid"]] = (v.idx, slot_of(depart))
                 v.clock = depart
             v.leg = leg
             replan_current(v)
@@ -353,6 +384,7 @@ def run_day(config, day, env):
 
     def move(v):
         nxt = v.path[0]
+        nominal = env.step_cost(v.cell, nxt)
         if rival == nxt:
             v.clock += 1.0
             st["blocked_waits"] += 1
@@ -361,13 +393,18 @@ def run_day(config, day, env):
         if rng.random() < env.slip:
             dr, dc = nxt[0] - v.cell[0], nxt[1] - v.cell[1]
             perp = [(v.cell[0] + dc, v.cell[1] + dr), (v.cell[0] - dc, v.cell[1] - dr)]
-            perp = [c for c in perp if env.passable(c) and c != rival]
+            perp = [c for c in perp if env.passable(c) and c != rival and env.step_cost(v.cell, c) is not None]
             if perp:
                 actual = perp[int(rng.integers(len(perp)))]
                 slipped = True
-        cost = float(env.cost_map[actual])
+        cost = env.step_cost(v.cell, actual)
+        st["drive"][v.idx] += nominal if nominal is not None else cost   # slip extra is counted separately
+        if cost is None:
+            raise RuntimeError(f"no planner step from {v.cell} to {actual}")
         v.clock += cost
-        st["route_cost"] += cost
+        st["route_cost"] += float(env.cost_map[actual])   # reported metric: plain OEL terrain map
+        if slipped and nominal is not None:
+            st["slipx"][v.idx] += cost - nominal
         v.cell = actual
         if slipped:
             st["slips"] += 1
@@ -390,6 +427,7 @@ def run_day(config, day, env):
             continue
         while events and slot_of(v.clock) >= events[0]["slot"]:
             ev = events.pop(0)
+            st["fire_clock"].append((ev["slot"], v.clock))
             fire(ev)
         if all(x.done for x in vehicles):
             break
@@ -400,10 +438,15 @@ def run_day(config, day, env):
         if guard > 200000:
             raise RuntimeError("day loop did not finish")
 
+    # every disruption fires every day (definitions.md): events the day never reached are fired now
+    while events:
+        fire(events.pop(0))
+
     # any parcel never delivered is unserved
     for pid in range(n):
         if pid not in st["delivered"]:
             st["unserved"].add(pid)
+            st.setdefault("why", {}).setdefault(pid, "horizon end (route not finished)")
 
     on_time = late = 0
     for pid, s in st["delivered"].items():
@@ -413,7 +456,14 @@ def run_day(config, day, env):
         elif s > b:
             late += 1
     unserved = n - on_time - late
-    return {"config": config, "day": day, "on_time": on_time, "late": late, "unserved": unserved,
+    end = {v.idx: {"clock": v.clock, "path_left": len(v.path),
+                   "legs_left": len(v.legs) + (1 if v.leg is not None else 0), "broken": v.broken}
+           for v in vehicles}
+    return {"why": st.get("why", {}), "delivered": st["delivered"], "sched": st.get("sched", {}),
+            "drive": st["drive"], "wait": st["wait"], "slipx": st["slipx"], "picked": st["picked"],
+            "resched_t": st["resched_t"], "fire_clock": st["fire_clock"], "end": end,
+            "blocked": st["blocked_waits"], "slips": st["slips"],
+            "config": config, "day": day, "on_time": on_time, "late": late, "unserved": unserved,
             "total": on_time + late + unserved, "route_cost": st["route_cost"],
             "interceptions": st["interceptions"], "slips": st["slips"], "blocked_waits": st["blocked_waits"],
             "reschedules": st["reschedules"], "reschedule_fail": st["reschedule_fail"],

@@ -12,6 +12,7 @@ import json
 import time
 from pathlib import Path
 
+from oel.config import load_config
 from oel.stamp import stamp
 from semester import api
 from semester.csp.checker import all_passed, check_schedule
@@ -27,6 +28,7 @@ SCALEUP_HEADING = "## Labelled scale-up: 64 parcels (our experiment, not part of
 RESTART_TOTAL_STEPS = 200_000     # total step budget across all restarts
 CHUNK_STEPS = 5_000               # steps per restart
 WALL_CAP_S = 120.0                # wall-time cap for the whole run
+DEPOT = tuple(load_config().start)
 BASE_SEED = 2026                  # restart k uses seed BASE_SEED + k
 
 
@@ -35,9 +37,9 @@ def main():
     daily = load_daily()
     parcels = json.loads(SCALEUP_PATH.read_text(encoding="utf-8"))["parcel_list"]
     print(stamp())
-    cost, calls, table_s = build_cost_table(parcels, api.cost)
+    cost, calls, table_s = build_cost_table(parcels, api.cost, DEPOT)
     prob = Problem(parcels, daily["capabilities"], daily["capacity"], daily["bays"],
-                   daily["horizon"], cost, SLOT_LENGTH)
+                   daily["horizon"], cost, SLOT_LENGTH, depot=DEPOT)
     print(f"OEL cost table: {calls} calls in {table_s:.1f} s (not in the search time)")
 
     start = time.perf_counter()
@@ -68,7 +70,7 @@ def main():
     checker_lines = []
     if schedule is not None:
         results = check_schedule(schedule, parcels, daily["capabilities"], daily["capacity"],
-                                 daily["bays"], cost, SLOT_LENGTH)
+                                 daily["bays"], cost, SLOT_LENGTH, depot=DEPOT, horizon=daily["horizon"])
         print("checker:")
         for name, passed, detail in results:
             print(f"  {name:<16} {'PASS' if passed else 'FAIL'}  {detail}")

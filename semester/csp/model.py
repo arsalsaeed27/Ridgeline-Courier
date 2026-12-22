@@ -7,9 +7,12 @@ Each constraint is a function that returns True or False. The six constraints fr
   (a) window_ok    the delivery slot lies inside the parcel's time window
   (b) capable_ok   special parcels only go to vehicles with that capability
   (c) capacity_ok  at most vehicle_capacity parcels per vehicle per slot
-  (d) drive_ok     consecutive parcels of one vehicle have enough drive time between them
+  (d) drive_ok     consecutive parcels of one vehicle have enough drive time between them: the
+                   parcel's own origin -> destination trip plus the leg to the next origin
   (e) depot_ok     at most `bays` vehicles leave the depot in the same slot
   (f) twist_ok     the twist rule (see below)
+  (g) route_ok     each vehicle's total route time (depot -> first origin, every origin -> destination
+                   trip, every destination -> next origin) is at most horizon x slot length (800)
 
 Choices made here (also printed by daily.py):
   * SLOT_LENGTH = 100 OEL cost units of drive time per slot. A leg that starts in one slot and ends
@@ -55,7 +58,8 @@ class Problem:
     planner via semester/api.py; the tests pass a simple stand-in.
     """
 
-    def __init__(self, parcels, capabilities, capacity, bays, horizon, cost, slot_length=SLOT_LENGTH):
+    def __init__(self, parcels, capabilities, capacity, bays, horizon, cost, slot_length=SLOT_LENGTH,
+                 depot=None):
         """Store the instance and the drive-cost function.
 
         @param parcels: list of parcel dicts (id, origin, destination, class, window)
@@ -65,6 +69,7 @@ class Problem:
         @param horizon: number of slots in the day
         @param cost: function cost(a, b) -> drive cost between two cells
         @param slot_length: drive-time budget per slot (constraint d)
+        @param depot: start cell of every route, or None (then the depot leg is not counted in (g))
         """
         self.parcels = parcels
         self.capabilities = capabilities
@@ -73,9 +78,12 @@ class Problem:
         self.horizon = horizon
         self.cost = cost
         self.slot_length = slot_length
+        self.depot = None if depot is None else tuple(depot)
         self.n = len(parcels)
         self.vehicles = range(len(capabilities))
         self._legs = {}
+        self._trips = {}
+        self._depot_legs = {}
 
     def domain(self, i):
         """All (vehicle, slot) values parcel i may take on its own, before any other parcel is placed.
@@ -96,6 +104,37 @@ class Problem:
             self._legs[key] = self.cost(tuple(self.parcels[i]["destination"]),
                                         tuple(self.parcels[j]["origin"]))
         return self._legs[key]
+
+    def trip(self, i):
+        """Drive cost of parcel i's own trip, origin -> destination (memoised)."""
+        if i not in self._trips:
+            self._trips[i] = self.cost(tuple(self.parcels[i]["origin"]), tuple(self.parcels[i]["destination"]))
+        return self._trips[i]
+
+    def depot_leg(self, j):
+        """Drive cost from the depot to parcel j's origin (memoised); 0 if the problem has no depot."""
+        if self.depot is None:
+            return 0.0
+        if j not in self._depot_legs:
+            self._depot_legs[j] = self.cost(self.depot, tuple(self.parcels[j]["origin"]))
+        return self._depot_legs[j]
+
+    def route_time(self, seq):
+        """Total route time of one vehicle that serves the parcels in `seq`, in order:
+        depot -> first origin, each trip, each destination -> next origin."""
+        if not seq:
+            return 0.0
+        t = self.depot_leg(seq[0])
+        for k, i in enumerate(seq):
+            t += self.trip(i)
+            if k + 1 < len(seq):
+                t += self.leg_cost(i, seq[k + 1])
+        return float(t)
+
+    @property
+    def route_limit(self):
+        """Largest route time a vehicle may have: horizon x slot length (800 in our instance)."""
+        return self.horizon * self.slot_length
 
 
 # ---- constraints. Each takes the trial assignment (which includes the candidate) ----
@@ -151,9 +190,22 @@ def drive_ok(prob, trial, v):
     seq = sorted((s, i) for i, (vv, s) in trial.items() if vv == v)
     for (s1, i1), (s2, i2) in zip(seq, seq[1:]):
         budget = prob.slot_length * max(1, s2 - s1)
-        if prob.leg_cost(i1, i2) > budget:
+        # the parcel's own trip (origin -> destination) must fit in the same budget as the leg after it
+        if prob.trip(i1) + prob.leg_cost(i1, i2) > budget:
             return False
     return True
+
+
+def route_ok(prob, trial, v):
+    """(g) Vehicle v's total route time, in (slot, id) order, is at most horizon x slot length.
+
+    @param prob: the Problem
+    @param trial: partial assignment including the candidate
+    @param v: vehicle index
+    @return True if the vehicle's route fits in the horizon
+    """
+    seq = [i for _, i in sorted((s, i) for i, (vv, s) in trial.items() if vv == v)]
+    return prob.route_time(seq) <= prob.route_limit + 1e-9
 
 
 def depot_ok(prob, trial, slot):
@@ -202,5 +254,6 @@ def consistent_with(prob, assign, i, value):
     trial = {**assign, i: value}
     return (capacity_ok(prob, trial, v, slot)
             and drive_ok(prob, trial, v)
+            and route_ok(prob, trial, v)
             and depot_ok(prob, trial, slot)
             and twist_ok(prob, trial, v, slot))

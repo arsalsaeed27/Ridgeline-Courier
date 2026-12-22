@@ -51,17 +51,22 @@ def violations(prob, assign):
             total += excess
             involved.update(i for i, (_, s) in assign.items() if s == slot)
 
-    # (d) drive: each leg of a vehicle's sequence (ordered by slot, then id) must fit its budget
+    # (d) drive: each parcel's trip plus the leg to the next origin must fit the budget (ordered by slot, then id)
+    # (g) route: each vehicle's total route time must fit the horizon; one violation per overlong route
     per_vehicle = {}
     for i, (v, slot) in assign.items():
         per_vehicle.setdefault(v, []).append((slot, i))
-    for seq in per_vehicle.values():
+    for v, seq in per_vehicle.items():
         seq.sort()
         for (s1, i1), (s2, i2) in zip(seq, seq[1:]):
             budget = prob.slot_length * max(1, s2 - s1)
-            if prob.leg_cost(i1, i2) > budget:
+            if prob.trip(i1) + prob.leg_cost(i1, i2) > budget:
                 total += 1
                 involved.update((i1, i2))
+        route = prob.route_time([i for _, i in seq])
+        if route > prob.route_limit + 1e-9:
+            total += 1
+            involved.update(i for _, i in seq)
 
     return total, sorted(involved)
 

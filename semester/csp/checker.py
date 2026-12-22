@@ -7,7 +7,7 @@ a violation. It reports each constraint as PASS or FAIL with the violations foun
 from __future__ import annotations
 
 
-def check_schedule(schedule, parcels, capabilities, capacity, bays, cost, slot_length):
+def check_schedule(schedule, parcels, capabilities, capacity, bays, cost, slot_length, depot=None, horizon=8):
     """Check a complete schedule against all six constraints.
 
     @param schedule: {parcel id: (vehicle, slot)} for every parcel
@@ -17,6 +17,8 @@ def check_schedule(schedule, parcels, capabilities, capacity, bays, cost, slot_l
     @param bays: vehicles allowed to leave the depot per slot
     @param cost: function cost(a, b) -> drive cost (the OEL cost via semester/api.py)
     @param slot_length: drive-time budget per slot
+    @param depot: start cell of every route (for (g)), or None to leave the depot leg out
+    @param horizon: number of slots in the day (route bound = horizon x slot_length)
     @return list of (constraint name, passed, detail) tuples, one per constraint
     """
     results = []
@@ -42,17 +44,40 @@ def check_schedule(schedule, parcels, capabilities, capacity, bays, cost, slot_l
     results.append(("(c) capacity", not over,
                     f"over capacity {capacity}: {over}" if over else f"max load {max(load.values())} per vehicle-slot"))
 
-    # (d) drive time, per vehicle in (slot, id) order
+    # (d) drive time, per vehicle in (slot, id) order: the parcel's own trip plus the leg to the next origin
+    def trip(i):
+        return cost(tuple(parcels[i]["origin"]), tuple(parcels[i]["destination"]))
+
     fails = []
     for v in range(len(capabilities)):
         seq = sorted((s, i) for i, (vv, s) in schedule.items() if vv == v)
         for (s1, i1), (s2, i2) in zip(seq, seq[1:]):
             budget = slot_length * max(1, s2 - s1)
             leg = cost(tuple(parcels[i1]["destination"]), tuple(parcels[i2]["origin"]))
-            if leg > budget:
-                fails.append((v, i1, i2, leg, budget))
+            if trip(i1) + leg > budget:
+                fails.append((v, i1, i2, round(trip(i1) + leg, 1), budget))
     results.append(("(d) drive time", not fails,
-                    f"{len(fails)} legs too long, first: {fails[0]}" if fails else "every leg inside its budget"))
+                    f"{len(fails)} legs too long, first: {fails[0]}" if fails else
+                    "every trip plus leg inside its budget"))
+
+    # (g) route time per vehicle: depot -> first origin, every trip, every destination -> next origin
+    over = []
+    worst = 0.0
+    for v in range(len(capabilities)):
+        seq = [i for _, i in sorted((s, i) for i, (vv, s) in schedule.items() if vv == v)]
+        if not seq:
+            continue
+        t = cost(tuple(depot), tuple(parcels[seq[0]]["origin"])) if depot is not None else 0.0
+        for k, i in enumerate(seq):
+            t += trip(i)
+            if k + 1 < len(seq):
+                t += cost(tuple(parcels[i]["destination"]), tuple(parcels[seq[k + 1]]["origin"]))
+        worst = max(worst, t)
+        if t > horizon * slot_length + 1e-9:
+            over.append((v, round(t, 1)))
+    results.append(("(g) route time", not over,
+                    f"vehicles over {horizon * slot_length}: {over}" if over else
+                    f"largest route {worst:.0f} <= {horizon * slot_length}"))
 
     # (e) depot: distinct vehicles per slot
     used = {}

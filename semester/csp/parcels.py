@@ -37,9 +37,13 @@ STRESS_HASH_SLICE = (48, 64)   # h[48:64]: unused by the OEL instance, the proje
 STRESS_PATH = ROOT / "semester" / "data" / "parcels_stress_38bfda97.json"
 
 
-def seed_from_cms(cms_ids, hash_slice=HASH_SLICE):
-    """Return the hash and the seed taken from the given slice of h (default h[32:48])."""
-    key = "|".join(sorted(r.strip().upper() for r in cms_ids))
+def seed_from_cms(cms_ids, hash_slice=HASH_SLICE, key_suffix=""):
+    """Return the hash and the seed taken from the given slice of h (default h[32:48]).
+
+    key_suffix is empty for the instructor-style derivation. The scale-up instance uses a suffix
+    because every 16-character slice of the 64-character digest is already used.
+    """
+    key = "|".join(sorted(r.strip().upper() for r in cms_ids)) + key_suffix
     h = hashlib.sha256(key.encode()).hexdigest()
     return h, int(h[hash_slice[0]:hash_slice[1]], 16)
 
@@ -59,7 +63,7 @@ def reachable_cells(grid, start):
     return sorted(seen)
 
 
-def generate(cms_ids=CMS_IDS, n_parcels=None, hash_slice=HASH_SLICE):
+def generate(cms_ids=CMS_IDS, n_parcels=None, hash_slice=HASH_SLICE, key_suffix="", header_text=HEADER):
     """Build the parcel list. Returns (header dict, list of parcel dicts).
 
     The defaults give the daily instance (parcels_per_day, slice h[32:48]). The stress instance
@@ -67,7 +71,7 @@ def generate(cms_ids=CMS_IDS, n_parcels=None, hash_slice=HASH_SLICE):
     """
     project = json.loads(PROJECT_PATH.read_text(encoding="utf-8"))["project_extension"]
     grid = np.load(GRID_PATH)
-    h, seed = seed_from_cms(cms_ids, hash_slice)
+    h, seed = seed_from_cms(cms_ids, hash_slice, key_suffix)
     rng = np.random.default_rng(seed)
 
     if n_parcels is None:
@@ -96,7 +100,8 @@ def generate(cms_ids=CMS_IDS, n_parcels=None, hash_slice=HASH_SLICE):
         })
 
     header = {
-        "header": HEADER,
+        "header": header_text,
+        "key_suffix": key_suffix,
         "stamp": stamp(),
         "seed_cms_ids": sorted(r.strip().upper() for r in cms_ids),
         "seed_key_sha256_slice": f"h[{hash_slice[0]}:{hash_slice[1]}]",
