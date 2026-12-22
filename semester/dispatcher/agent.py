@@ -139,16 +139,18 @@ def load_requests():
     """The 10 requests from requests.md: rows '| id | request | expected tool calls |'."""
     rows = []
     for line in REQUESTS.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"^\|\s*(R\d+)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$", line)
+        m = re.match(r"^\|\s*(R\d+[a-z]?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$", line)
         if m:
             rows.append({"id": m.group(1), "request": m.group(2), "expected": [t.strip() for t in m.group(3).split(",")]})
     return rows
 
 
-def main():
+def main(only=None):
     cl, groq = client()
     results = []
     for req in load_requests():
+        if only and req["id"] not in only:
+            continue
         r = run_request(req["request"], req["id"], cl, groq)
         r["expected"] = req["expected"]
         r["passed"] = r["status"] == "ok" and r["tools"] == req["expected"]
@@ -168,4 +170,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(only=set(sys.argv[1:]) or None)
