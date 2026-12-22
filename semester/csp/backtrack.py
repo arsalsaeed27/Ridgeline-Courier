@@ -34,13 +34,20 @@ def forward_check(prob, assign, domains):
     return new
 
 
-def solve(prob):
+class BudgetExceeded(Exception):
+    """Raised when the search has tried more values than the caller allowed."""
+
+
+def solve(prob, max_tries=None):
     """Find a schedule for every parcel, or report that none exists.
 
     @param prob: the Problem
-    @return (schedule or None, stats dict with assignments_tried, backtracks, runtime_s)
+    @param max_tries: optional limit on assignments tried; None means no limit (the daily run).
+        A limit is needed for an infeasible instance, where the search could otherwise run for ever.
+    @return (schedule or None, stats dict with assignments_tried, backtracks, runtime_s,
+        budget_exceeded)
     """
-    stats = {"assignments_tried": 0, "backtracks": 0, "runtime_s": 0.0}
+    stats = {"assignments_tried": 0, "backtracks": 0, "runtime_s": 0.0, "budget_exceeded": False}
     assign = {}
     start = time.perf_counter()
 
@@ -51,6 +58,8 @@ def solve(prob):
         # MRV: the unplaced parcel with the fewest remaining values (ties -> lower id)
         i = min((j for j in domains if j not in assign), key=lambda j: (len(domains[j]), j))
         for value in domains[i]:
+            if max_tries is not None and stats["assignments_tried"] >= max_tries:
+                raise BudgetExceeded()
             stats["assignments_tried"] += 1
             if not consistent_with(prob, assign, i, value):
                 continue
@@ -63,6 +72,10 @@ def solve(prob):
         return False
 
     initial = {i: prob.domain(i) for i in range(prob.n)}
-    solved = search(initial)
+    try:
+        solved = search(initial)
+    except BudgetExceeded:
+        solved = False
+        stats["budget_exceeded"] = True
     stats["runtime_s"] = time.perf_counter() - start
     return (dict(assign) if solved else None), stats
