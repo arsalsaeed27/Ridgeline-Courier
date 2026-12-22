@@ -1,0 +1,421 @@
+% Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97
+% Every number in this file comes from a generated table (tables/tex/*.tex, built by md2tex.py from stamped results).
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{float}
+\usepackage{algorithmic}
+\begin{document}
+
+\title{Smart City Delivery Control Tower: fleet scheduling, delivery risk and an LLM dispatcher on the OEL city}
+
+\author{\IEEEauthorblockN{SE 30B}
+\IEEEauthorblockA{Submitted to: LE Shehla Farooq}
+\IEEEauthorblockN{Laiba Rehman (505099), M. Arsal Saeed (506676), Ali Salman Mustafa (534732), M. Rayyan (534733)}
+\IEEEauthorblockA{Artificial Intelligence, Semester Project. Instance 38bfda97.}}
+
+\maketitle
+
+\section{Introduction}
+The semester project extends the Open-Ended Lab (OEL) delivery agent into a control tower for a fleet. The tower
+schedules parcels to vehicles with a constraint solver, routes vehicles with the OEL planner using risk-aware road
+costs, meets a blocking rival in a seven-by-seven window, and answers plain-language requests through a tool-calling
+dispatcher. Fleet time windows, special-parcel rules and a depot limit make the schedule hard, while the rival tries to
+block the vehicle and the road conditions change over the day. Each part reuses the OEL code as its core, and each
+section below reports its negative results where they occur.
+
+\subsection{Design Choices}
+Where the brief left a gap we made the following choices, which also appear in the stamped outputs.
+\begin{enumerate}
+\item C0 reads ``fixed order'' as parcels in id order, assigned round-robin to the capable vehicles, with no scheduling solver.
+\item In C0 a breakdown leaves the broken vehicle's queued parcels unserved, since C0 has no solver to reassign them; in C1 and C2 they go back into the reschedule.
+\item C1 and C2 reschedule every parcel not yet picked up, with windows clipped to start no earlier than the current slot, and keep the largest feasible subset.
+\item The rival is a blocker with a seven-by-seven window centred on the vehicle and depth six (assumed from the OEL instance); the race rule defines interception.
+\item A slip sends a move to a random perpendicular neighbour with the instance's slip probability, and the vehicle plans again from its new cell.
+\item Route cost is the sum of the plain OEL terrain costs of the cells entered (no hills, no fuel), so all configurations are priced the same way.
+\item A parcel is not picked up before its window opens (C0) or its scheduled slot (C1, C2).
+\item A depot outage blocks departures from the depot in its slot; our routes leave the depot only at the start of the day, so it has no effect unless a departure falls in that slot.
+\item The day does not track vehicle fuel, and the planner's fuel rules apply to each leg.
+\end{enumerate}
+
+\section{Background}
+The semester project reuses the Open-Ended Lab (OEL) delivery agent and its instance, 38bfda97, so the same city, depot
+and stops are used throughout. The city is a 40$\times$40 grid with the depot at (5, 4). Each cell has a terrain cost
+(road 1, grass 3, mud 5 or ford 9) and a height from 0 to 9. Entering a cell costs its terrain cost plus two for each unit
+of height climbed. Climbing burns three units of fuel per unit of height, and descending regains one, so an up-and-down loop
+always loses fuel. The planner keeps a fuel reserve as a safety margin, while the simulated world uses the real limit of
+zero; the semester reference costs use reserve zero, as stated in the Design Choices. The planner is A* with the heuristic
+$h_{\mathrm{ours}}$, which takes the maximum of a minimum-spanning-tree bound and the distance to the farthest stop, both on
+relaxed distances computed backwards over reversed edges. A move slips with probability 0.25 into a perpendicular direction.
+The OEL report describes each of these rules and their admissibility~\cite{oelreport}. The semester code calls the OEL planner
+and cost map through a thin API and does not copy them.
+
+\section{Assumptions}
+The brief or the instance leaves the values below open. Each is our assumption, stated in the code or in
+\texttt{definitions.md}, and each affects the results named in the last column.
+\begin{table}[t]
+\centering
+\caption{Assumptions where the brief or the instance does not specify a value.}
+\label{tab:assumptions}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{p{0.28\columnwidth}p{0.30\columnwidth}p{0.30\columnwidth}}
+\hline
+assumption and value & source & what it affects \\ \hline
+Rival type blocker, search depth six & OEL instance (rival policy and depth), not in the semester file & all rival games and the day rival \\
+Race rule for interception; ties to the vehicle & our rule, \texttt{race.py}, following the Task 4 wording & interception counts and the game outcomes \\
+Rain in slots 3--5; rush hour in slots 1--2 and 5--6 & our schedule, \texttt{riskcost.py}; the instance has none & road factors in C2 and the risk queries \\
+Lambda = 0.7 & instance file, \texttt{risk\_lambda} & size of the road factor in C2 \\
+Depot limit = charging bays (two) & instance value \texttt{charging\_bays}; the brief's depot limit is not given & constraint (e) and CSP feasibility \\
+Rule (f) as our definition: over capacity with fuel below reserve, unless at a bay & our definition, \texttt{model.py}; no fuel state in the CSP & none: the rule is vacuous here \\
+Fuel reserve 0 in the semester planner (OEL default 20) & \texttt{api.py} sets reserve 0 for reference costs & route costs against OEL results \\
+Slot length 100 cost units; route bound horizon $\times$ slot length & our choice, \texttt{model.py} & drive budget (d) and route bound (g) \\
+C0 assigns parcels round-robin in id order & our reading of ``fixed order'', \texttt{definitions.md} & C0 results \\
+Plain terrain map for reported route cost & \texttt{definitions.md} & all route-cost comparisons \\
+Thirty days; day $d$ uses seed $\mathrm{BASE}+4000+d$; the same seed for C0, C1 and C2 & \texttt{definitions.md} and \texttt{day.py} & the intervals and paired differences \\
+\hline
+\end{tabular}}
+\end{table}
+
+\section{Task 1: Rival}
+The rival is a blocker with a seven-by-seven window centred on the vehicle, which follows the brief's example of a
+window around the vehicle. Inside that window the rival runs the OEL Alpha-Beta search, with the rival as the minimising
+player on our evaluation (a zero-sum game). If the rival is outside the window it cannot see the vehicle, so it walks
+one step towards the vehicle's planned route. The rival type and search depth are taken from the OEL instance, because
+the semester instance file names neither; this is stated as an assumption.
+
+Interception uses a race rule. The rival intercepts a parcel only if it can reach a cell on the vehicle's remaining
+route no later than the vehicle reaches that cell, with ties going to the vehicle. Under this rule a rival near the
+route reaches a cell ahead of the vehicle at once.
+
+The rival was checked in thirty-game sets against one vehicle on its planned route. Each game ends with a rival win,
+a vehicle win or a draw at a step limit, and the rival's win rate has a Wilson 95\% interval. Table~\ref{tab:rival_games_v2-1}
+reports the outcomes, steps and replans. The rival won every game, so the result reflects route geometry as well as
+search, and the test does not show that the search is strong. The evaluation function with at least four features and
+the weight tuning were not implemented, so the rival uses the OEL evaluation unchanged.
+
+\noindent\textbf{Algorithm 1} (rival move and race rule; from \texttt{semester/rival/window.py} and \texttt{race.py}).
+\begin{algorithmic}[1]
+\STATE \textbf{rival move}(vehicle cell $v$, route $R$, rival cell $r$, depth $d$):
+\IF{$v$ is outside the 7$\times$7 window around $r$ or $r$ is outside the window around $v$}
+  \STATE \textbf{return} the first step of a shortest path from $r$ to a cell of $R$
+\ENDIF
+\STATE \textbf{return} ALPHABETA(game with window centred on $v$, root $r$, depth $d$, rival as MIN)
+\STATE
+\STATE \textbf{race}(rival $r$, route $R = (R_0, R_1, \ldots)$):
+\STATE $D \leftarrow$ BFS distances from $r$ over passable cells, up to $|R|$ moves
+\FOR{$k = 0$ \textbf{to} $|R|-1$}
+  \IF{$D[R_k]$ exists and $D[R_k] \leq k$}
+    \STATE \textbf{return} intercepted \COMMENT{the rival reaches $R_k$ no later than the vehicle}
+  \ENDIF
+\ENDFOR
+\STATE \textbf{return} not intercepted \COMMENT{ties ($D = k+1$) go to the vehicle}
+\end{algorithmic}
+
+\input{tables/tex/rival_games_v2.tex}
+
+\paragraph*{Discussion}
+The adapted rival supports one claim: under the race rule, a blocker with a seven-by-seven window centred on the vehicle
+can intercept planned routes. It won every game in the thirty-game set, and the Wilson interval for its win rate in
+Table~\ref{tab:rival_games_v2-1} has a lower bound of 0.886. The result does not show that the Alpha-Beta search is strong.
+The race rule fires as soon as the rival can reach any route cell ahead of the vehicle, so a rival that starts near the
+route wins with little search, and the short game lengths in the same table say little about planning. The evaluation
+function with at least four features and the weight tuning were not built, so no claim about tuned weights is made. The
+game set uses one seeded group of starting cells, so the interval describes that set rather than every possible start.
+
+\section{Task 2: Fleet CSP}
+Each parcel is given one vehicle and one slot. Six rules apply. (a) The slot lies inside the parcel's time window.
+(b) Special parcels go only to vehicles with the matching capability. (c) A vehicle carries at most its capacity in one
+slot. (d) Consecutive parcels of one vehicle have enough drive time between them, where the drive from a parcel's
+destination to the next origin, and that parcel's own origin-to-destination trip, must fit a budget of one slot per
+slot elapsed. (e) At most the depot limit of vehicles leave the depot in the same slot; we take the depot limit to be
+the instance's charging-bay value. (f) The twist rule: a vehicle may not carry more than its capacity while its fuel is
+below the reserve, unless it is at a charging bay. Rule (f) is vacuous on this instance, because rule (c) already caps
+the load at capacity and the model has no fuel state, so it can never fail. A horizon rule (g) bounds each vehicle's
+route time, from the depot through every trip and leg, at the horizon length.
+
+Costs come from the OEL cost function through the semester API, so the drive times are the planner's own. The
+backtracking search places one parcel at a time. It picks the parcel with the fewest remaining values (minimum
+remaining values) and, after each placement, removes values that would break a constraint from the other parcels'
+domains (forward checking). Min-conflicts starts from a random complete assignment and repeatedly moves a conflicted
+parcel to the value that leaves the fewest violations. Restarts with new seeds are used when the walk stalls. A
+separate checker reads the finished schedule and tests every rule directly, so the search cannot hide a violation.
+
+Table~\ref{tab:csp_timing-1} reports the timing and outcome of both methods on the daily instance, the stress instance
+and the scale-up. Neither method finds a schedule for the full daily instance within its budget, and the stress
+instance is infeasible by its counting bound. Table~\ref{tab:horizon_bound-1} gives the travel bound: even the best split
+of the parcels across the vehicles needs more travel than the vehicles have in the horizon. The largest feasible
+subset of the daily parcels is found greedily, and parcels left out are listed with the reason.
+
+\input{tables/tex/csp_timing.tex}
+\input{tables/tex/horizon_bound.tex}
+
+\noindent\textbf{Algorithm 2} (backtracking with MRV and forward checking; from \texttt{semester/csp/backtrack.py}).
+\begin{algorithmic}[1]
+\STATE \textbf{search}(domains):
+\IF{every parcel is placed}
+  \STATE \textbf{return} success
+\ENDIF
+\STATE $i \leftarrow$ the unplaced parcel with the fewest remaining values (ties: lower id) \COMMENT{MRV}
+\FOR{each value $v$ in domains$[i]$}
+  \STATE tries $\leftarrow$ tries $+ 1$
+  \IF{CONSISTENT($i$, $v$)}
+    \STATE assign $i \leftarrow v$
+    \STATE pruned $\leftarrow$ FORWARD\_CHECK(domains)
+    \IF{pruned is not a dead end \textbf{and} search(pruned)}
+      \STATE \textbf{return} success
+    \ENDIF
+    \STATE unassign $i$
+  \ENDIF
+\ENDFOR
+\STATE backtracks $\leftarrow$ backtracks $+ 1$; \textbf{return} failure
+\STATE
+\STATE \textbf{forward\_check}(domains): for each unplaced $j$, keep the values $v$ with CONSISTENT($j$, $v$); \textbf{return} a dead end if any $j$ keeps none.
+\end{algorithmic}
+
+\begin{table}[t]
+\centering
+\caption{The fleet CSP rules, as implemented in \texttt{semester/csp/model.py}.}
+\label{tab:csp_rules}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{ll}
+\hline
+rule & meaning \\ \hline
+(a) window & the slot lies inside the parcel's time window \\
+(b) capability & special-class parcels only go to capable vehicles \\
+(c) capacity & at most the vehicle capacity in one slot \\
+(d) drive time & a parcel's own trip plus the leg to the next origin fits the slot budget \\
+(e) depot limit & at most the depot limit of vehicles leave the depot in one slot \\
+(f) twist & over capacity with fuel below the reserve only at a charging bay (vacuous here) \\
+(g) horizon & each vehicle's route time is at most the horizon length \\
+\hline
+\end{tabular}}
+\end{table}
+
+\paragraph*{Discussion}
+The fleet results support one claim: the rules can be encoded and checked independently of the search. The checker
+passes every rule on the subset that the solver schedules, and Table~\ref{tab:csp_rules} lists the rules it checks. They do
+not show that the full daily instance can be scheduled. Neither method solves it within budget
+(Table~\ref{tab:csp_timing-1}), and the travel bound in Table~\ref{tab:horizon_bound-1} gives a total of 6718.0 units against a
+capacity of 4000 units, a ratio of 1.679, so no split across the vehicles fits the horizon. The twist rule (f) is vacuous
+on this instance, so the twist is not tested. The 130-parcel stress instance is infeasible by its counting bound, and
+the 64-parcel scale-up has no schedule within its budget, which we report without claiming it is infeasible.
+
+\section{Task 3: Risk Network}
+The Bayesian network has six binary nodes: weather, rush hour, congestion, vehicle condition, driver fatigue and delay.
+Congestion depends on weather and rush hour, and delay depends on congestion, vehicle condition and driver fatigue. The
+two extra causes come from the instance file. The network's tables are counted from seeded samples of a stated
+generative model, which is our assumption, and each count is smoothed with a pseudo-count of one (Laplace smoothing) so
+that every row is defined and sums to one. Table~\ref{tab:bn_tables-1} lists the counted tables.
+
+Exact inference uses pgmpy's variable elimination on the counted network. It answers the delay query for a rainy
+rush-hour day, the congestion query with and without the explaining-away evidence, and a delay query for a delivery in
+a non-congested slot with a worn vehicle. The rejection sampler is our own code, with no pgmpy inference. It draws
+samples from the counted tables in parent-first order, keeps those that match the evidence, and estimates the query from
+them. It is run at 1,000 and 100,000 samples. Table~\ref{tab:bn_inference-1} gives each exact value beside its
+estimate and absolute error.
+
+The network is used in planning. A road cell's cost c is multiplied by $1 + \lambda P(\text{delay})$, where
+$P(\text{delay})$ is the exact marginal for the slot's conditions and $\lambda$ is the instance's risk value, $\lambda = 0.7$, which comes from the instance file. The
+slot conditions are our assumption, since the instance file gives no schedule. Only road cells are multiplied, so the
+risk factor changes the trade-off between road and non-road terrain.
+
+\noindent\textbf{Algorithm 3} (rejection sampling and the risk-aware cost; from \texttt{semester/risk/rejection.py} and \texttt{riskcost.py}).
+\begin{algorithmic}[1]
+\STATE \textbf{sample}($n$): draw weather, rush hour, vehicle condition and driver fatigue with their counted $P(\text{yes})$;
+\STATE \quad draw congestion with probability $P[2 w + r]$; draw delay with probability $P[4c + 2v + f]$ \COMMENT{parents first}
+\STATE \textbf{estimate}(target, evidence, $n$): keep the samples that match the evidence; \textbf{return} the mean of the target among them
+\STATE
+\STATE \textbf{risk\_cost}($c$, slot):
+\STATE \quad $P \leftarrow$ exact P(delay $\mid$ weather and rush hour of the slot) \COMMENT{pgmpy, variable elimination}
+\STATE \quad \textbf{if} the cell is a road cell \textbf{then} $c \leftarrow c \cdot (1 + \lambda P)$ \COMMENT{$\lambda$ from the instance}
+\end{algorithmic}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/bn_graph.png}
+\caption{The six-node delivery risk network: weather, rush hour, vehicle condition and driver fatigue as causes, congestion and delay as effects.}
+\label{fig:bn_graph}
+\end{figure}
+
+\input{tables/tex/bn_tables.tex}
+\input{tables/tex/bn_inference.tex}
+
+\paragraph*{Discussion}
+The network supports the claim that explaining away is visible in the model. Figure~\ref{fig:bn_graph} shows the structure,
+and Table~\ref{tab:bn_inference-1} shows that observing vehicle condition lowers the probability of congestion given a
+delay from 0.7005 to 0.5899. Rejection sampling at 100,000 samples agrees with the exact values, and every absolute error
+in Table~\ref{tab:bn_inference-1} at that size is below 0.01. The rejection sampler is our own code, and its errors shrink
+with the sample size, as Table~\ref{tab:bn_inference-1} shows at 1,000 samples. The tables describe our stated generative
+model, not measured traffic in a real city, so the probabilities are model estimates. The risk-aware costs are used in
+planning, but the day results in Table~\ref{tab:day30_results_v2-2} show no detectable effect on route cost or on-time
+delivery, so the network's value in planning is not demonstrated by the simulation.
+
+\section{Task 4: Integrated Day and Dispatcher}
+A simulated day uses the fixed parcel set and the three disruption events of the instance: a vehicle breakdown, a rival
+swarm and a depot outage. Each configuration runs the same day with the same seed, so the comparison is paired. C0 is
+the OEL planner alone: parcels are assigned in a fixed order, with no scheduling solver, and disruptions trigger
+replanning of the remaining route. C1 is C0 with CSP scheduling: the solver assigns parcels to vehicles and slots, the
+planner routes each vehicle, and each disruption triggers a reschedule that keeps the largest feasible subset of the
+parcels not yet picked up. C2 is C1 with risk-aware costs in the routing.
+
+The simulator moves each vehicle one cell at a time. Each move can slip to a perpendicular cell with the instance's slip
+probability, after which the vehicle plans again from its new cell. The rival moves after each vehicle move. Route cost is
+reported on the plain terrain map, while the clock uses the planner's costs. A parcel is on time if it is delivered inside
+its window, late if it is delivered after the window, and unserved otherwise, so the three counts add to the parcel total
+on every day.
+
+The thirty-day run repeats the day for each configuration with the same seeds, and Table~\ref{tab:day30_results_v2-1}
+gives the mean, sample standard deviation and 95\% t-interval for each metric. Table~\ref{tab:day30_results_v2-2} gives the
+paired differences. A checker confirms that each day's three counts add to the parcel total, and that a rerun of one day
+matches its saved row.
+
+The dispatcher has four tools: plan route, simulate, reschedule and query risk. Each returns a stamped summary, and the
+dispatcher is a ReAct loop on Groq's tool calling, with a fixed limit on tool calls per request. Table~\ref{tab:requests-1}
+lists the requests with their expected tool calls under the original and the revised expectations, and the result of
+each run.
+
+\noindent\textbf{Algorithm 4} (daily loop for C0, C1 and C2; from \texttt{semester/sim/day.py}).
+\begin{algorithmic}[1]
+\STATE assign parcels: C0 in id order, round-robin over capable vehicles; C1 and C2 the largest subset the CSP can schedule
+\STATE queue each vehicle's pickup and delivery legs (pickups wait for their window or scheduled slot)
+\WHILE{some vehicle is active and its clock is inside the horizon}
+  \STATE $v \leftarrow$ the active vehicle with the smallest clock
+  \STATE fire each disruption (breakdown, rival swarm, depot outage) whose slot has been reached
+  \STATE advance $v$: start the next leg; or replan the leg; or make one move, which slips to a perpendicular cell with the slip probability and then replans
+  \STATE the rival moves once (Algorithm 1)
+  \FOR{each vehicle with a leg in progress}
+    \IF{race(rival, remaining route) and the parcel is not yet intercepted}
+      \STATE count one interception for that parcel
+    \ENDIF
+  \ENDFOR
+\ENDWHILE
+\STATE a delivery is on time if its slot lies in the window, late if after it, and every other parcel is unserved
+\end{algorithmic}
+
+\input{tables/tex/day30_results_v2.tex}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/day30_intervals.png}
+\caption{Thirty-day means with 95\% t-intervals for on-time deliveries and plain route cost, for C0, C1 and C2, from the paired raw data. Stamped with the group names and the instance.}
+\label{fig:day30}
+\end{figure}
+
+
+\input{tables/tex/c1_reasons.tex}
+\input{tables/tex/day1_results.tex}
+\input{tables/tex/requests.tex}
+
+\begin{table}[t]
+\centering
+\caption{The three configurations, as defined in \texttt{semester/report/definitions.md}.}
+\label{tab:configs}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{ll}
+\hline
+config & definition \\ \hline
+C0 & the OEL planner routes each parcel in a fixed order, with no CSP; disruptions trigger replanning of the remaining route \\
+C1 & CSP assigns parcels to vehicles and slots, the OEL planner routes each vehicle; disruptions trigger a CSP reschedule \\
+C2 & C1 with the risk-aware cost in routing (lambda from the instance, fuel reserve zero) \\
+\hline
+\end{tabular}}
+\end{table}
+
+\paragraph*{Discussion}
+The daily results support one claim and rule out another. C1 raises plain route cost relative to C0: the paired
+difference is 335.53 with interval [208.98, 462.09] (Table~\ref{tab:day30_results_v2-2}), and the interval excludes zero.
+They do not support a gain in on-time delivery, because the on-time difference is $-0.10$ with interval [$-0.47$, $0.27$],
+which includes zero. Risk-aware routing (C2) shows no difference from C1 that the intervals detect, with a route-cost
+difference of $-8.10$ and interval [$-53.12$, $36.92$]. The reschedule failed on every day for C1 and C2
+(Table~\ref{tab:day30_results_v2-1}), so the scheduling comparison is not a clean test of a working reschedule. The
+dispatcher passed 6 of 10 requests under the original expectations (Table~\ref{tab:requests-1}); three of its failures were
+correct answers that skipped a simulate step, one request asked for a stop that does not exist, and one answer invented
+a corridor concept. The dispatcher result does not show that it chooses tools reliably beyond this small request set.
+
+\section{Threats to Validity}
+The placeholder-rival comparison matters for interpretation. Earlier runs used a random-walk placeholder rival, and
+its results are kept as a separate file. Those runs differ in interception and blocked-wait counts, so they are not
+comparable with the blocker results, and this report uses only the blocker. The reschedule failures on every day for C1
+and C2 mean that the scheduling comparison is partly a comparison with a scheduler that drops parcels, so a working
+reschedule could change the on-time and route-cost differences. The daily parcel set is fixed, so the thirty days vary
+only in the rival and slip seeds; the intervals therefore measure simulation variation, not variation in the parcel
+set. All results come from a single instance (38bfda97) and one synthetic city, so they may not transfer. The
+dispatcher was tested on ten requests, and six passed under the original expectations; that small set gives no reliable
+pass rate for other requests. The parcel generator is our own code, and its choice of windows, classes and pairs sets the
+scheduling difficulty, so the infeasibility and timing results depend on it. Finally, the Task 1 weight tuning and the
+evaluation features were cut, so the rival uses the OEL evaluation unchanged; its strength is tested only through the
+race-rule outcomes.
+
+\section{Results}
+Table~\ref{tab:day30_results_v2-1} summarises the multi-day run for the three configurations, and
+Table~\ref{tab:day30_results_v2-2} gives the paired differences with their intervals. On-time delivery does not change
+with scheduling: the interval for the difference between C1 and C0 includes zero. Scheduling raises plain route cost
+by about 336 units a day, and that interval excludes zero. Risk-aware costs (C2) show no difference that the intervals
+detect, in on-time delivery or in route cost. Reschedules failed on every day for C1 and C2, as
+Table~\ref{tab:day30_results_v2-2} shows.
+
+The rival won 30 of 30 games under the race rule (Table~\ref{tab:rival_games_v2-1}), so the rule rather than the
+search decides most games. The fleet timing in Table~\ref{tab:csp_timing-1} shows that neither backtracking nor
+min-conflicts finds a schedule for the full daily instance within the budget, and the travel bound in
+Table~\ref{tab:horizon_bound-1} explains why the day cannot fit the horizon.
+
+The dispatcher passes 6 of 10 requests under the original expectations (Table~\ref{tab:requests-1}). Three of the
+failures are correct answers that skipped a simulate step, one request asked for a stop that does not exist, and one
+invented a corridor concept. The revised request R9b passes.
+
+\section{Limitations}
+These are the limitations of the frozen model and the frozen rival, and of the work as a whole.
+\begin{itemize}
+\item The CSP route bound counts driving and each parcel's own trip, but not waits for slot starts. A vehicle that arrives early waits, and the simulator counts that time; the bound does not.
+\item Slips add overhead that the bound does not count.
+\item The reported route cost uses the plain terrain map, while each configuration plans on its own costs and the simulated clock includes hills.
+\item The planner uses fuel reserve zero, and the simulator does not track vehicle fuel.
+\item The rival type and depth are assumed from the OEL instance, since the semester instance file names neither.
+\item The rival window is seven by seven around the vehicle, and interception follows the race rule. Under that rule the rival wins easily when it starts near the route, so the rival results reflect geometry as well as search.
+\item The Task 1 evaluation features and weight tuning were not done.
+\item The parcel generator is our own code, seeded from the group identifiers. Its parcels are not from a real city.
+\item The 130-parcel stress instance is infeasible by the counting bound: two vehicles per slot, four parcels per vehicle and eight slots give at most 64 parcels.
+\item The reschedule drops parcels on every day for C1 and C2, because the CSP finds no feasible placement for some pools.
+\item The dispatcher invented the "east corridor" concept in R2. R9 asked for a stop that does not exist; the revised request R9b passed.
+\item The dispatcher's expectations were written before the run, and some were too strict: three requests expected a simulate step that was not needed.
+\end{itemize}
+
+\section{Ethics}
+The group used AI coding assistants (Claude Code) to help write and debug code, draft text and generate tests. All
+design decisions, experiments and analysis were reviewed and checked by the authors, who take responsibility for the
+submitted work.
+The data are generated from seeded rules, not from real people: the city is the OEL grid, the parcels come from a
+seeded generator, and the risk tables come from a stated generative model. No personal data are used. The seeds are
+derived from the group's identifiers only so that the instance is reproducible. The dispatcher sends only the request
+text and tool results to the language model.
+
+\section{Conclusion}
+The fleet tower meets time windows, special-parcel rules and capacity only partly in the daily instance. Under the race
+rule the rival wins every game, so the adversarial part shows fragility rather than a useful contest. Scheduling does
+not change on-time delivery in the simulated day, and it raises route cost; risk-aware costs show no difference the
+intervals can detect.
+
+The dispatcher answers most plain-language requests with the right tool, and its failures are informative: it invented a
+corridor concept, and some of its expectations were too strict. The errors were recorded rather than hidden.
+
+The open items are the evaluation features and weight tuning for the rival, a sounder interception rule, and a route
+bound that counts waits for slot starts. Each would change the results above, so they appear as limitations rather
+than findings.
+
+
+\section*{References}
+\begin{thebibliography}{9}
+\bibitem{brief}
+CS-370 Artificial Intelligence, ``Semester Project: Smart City Delivery Control Tower,'' course brief.
+\bibitem{pgmpy}
+pgmpy developers, ``pgmpy,'' version 1.1.2, Python package. [Online]. Available: https://www.pgmpy.org
+\bibitem{networkx}
+NetworkX developers, ``NetworkX,'' version 3.7, Python package. [Online]. Available: https://networkx.org/ (used for drawing only).
+\bibitem{groq}
+Groq, ``Groq Python client (groq 1.7.0),'' [Online]. Available: https://github.com/groq/groq-python. Accessed: 23 Dec.\ 2026.
+\bibitem{oelreport}
+Laiba Rehman, M. Arsal Saeed, Ali Salman Mustafa and M. Rayyan, ``Ridgeline Courier: a stochastic, adversarial delivery agent on a fuel-limited grid city with tunnels and hills,'' OEL report, SE 30B.
+\end{thebibliography}
+
+\end{document}

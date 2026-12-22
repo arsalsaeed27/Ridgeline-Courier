@@ -16,7 +16,7 @@ Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | 
 1. **C0 vehicles.** "Fixed order" is read as parcels in id order, assigned round-robin to the vehicles capable of each one. This ignores time windows, capacity and bays.
 2. **Breakdown in C0.** The broken vehicle's queued parcels become unserved, because C0 has no CSP to reassign them. In C1 and C2 they go back into the CSP reschedule.
 3. **Reschedule.** C1 and C2 reschedule every parcel not yet picked up, with windows clipped to start no earlier than the current slot. Carried parcels stay with their vehicle.
-4. **Rival.** A seeded random walk, one cell per vehicle move, that never enters a vehicle's cell. This is a placeholder: the OEL blocker is not yet connected to the day.
+4. **Rival.** A blocker at search depth 6 (ASSUMED from the OEL instance; the semester instance file names neither the type nor the depth). Its window is 7x7, centred on the vehicle (the brief's "7 x 7 window around your vehicle"), and it searches with the OEL Alpha-Beta. Interception follows the race rule in semester/rival/race.py: the rival intercepts a parcel only if it can reach a cell on the vehicle's remaining route no later than the vehicle does, with ties going to the vehicle. If the rival is outside its window it walks one step towards our planned route.
 5. **Slip.** With the instance's slip probability (0.25) a move goes to a random perpendicular neighbour. The vehicle then replans its current leg.
 6. **Route cost.** The sum of the plain OEL terrain costs of the cells entered (no hills, no fuel), so all three configurations are priced the same way.
 7. **Pickup timing.** A parcel is not picked up before its window opens (C0) or its scheduled slot (C1, C2).

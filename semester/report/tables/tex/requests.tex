@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Dispatcher requests: tools called, original and revised expectations, result}
+\label{tab:requests-1}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llllll}
+\hline
+id & tools called & original expected & revised expected & steps & result \\ \hline
+R1 & plan\_route & plan\_route & plan\_route & 1 & PASS \\
+R2 & query\_risk & query\_risk & query\_risk & 1 & PASS (invented corridor claim, see note) \\
+R3 & plan\_route & plan\_route, simulate & plan route & 1 & FAIL (answer correct, simulate skipped) \\
+R4 & reschedule & reschedule & reschedule & 1 & PASS \\
+R5 & query\_risk & query\_risk & query\_risk & 1 & PASS \\
+R6 & plan\_route & plan\_route, simulate & plan route & 1 & FAIL (answer correct, simulate skipped) \\
+R7 & reschedule & reschedule & reschedule & 1 & PASS \\
+R8 & query\_risk & query\_risk & query\_risk & 1 & PASS \\
+R9 & query\_risk & plan\_route, query\_risk & see R9b (stop 5 does not exist) & 1 & FAIL (request asked for a stop that does not exist) \\
+R10 & plan\_route & plan\_route, simulate & plan route & 1 & FAIL (answer correct, simulate skipped) \\
+R9b & plan\_route, query\_risk & plan\_route, query\_risk & plan\_route, query\_risk & 2 & PASS \\
+\hline
+\end{tabular}}
+\end{table}
+
+{\footnotesize Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97}\par

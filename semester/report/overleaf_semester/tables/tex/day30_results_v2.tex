@@ -1,0 +1,56 @@
+{\footnotesize Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97}\par
+
+{\footnotesize 30 simulated days, paired by day (same seed for C0, C1 and C2). Frozen model (see definitions.md, Frozen model section). Interval: mean +/- t x s / sqrt(n), n = 30, t = 2.045 (29 df), s = sample standard deviation (n - 1).}\par
+
+\begin{table}[t]
+\centering
+\caption{\texttt{day30\_results\_v2}}
+\label{tab:day30_results_v2-1}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lllll}
+\hline
+config & metric & mean & sample sd & 95\% CI \\ \hline
+C0 & on\_time & 3.93 & 0.58 & [3.72, 4.15] \\
+C0 & plain\_route\_cost & 1530.23 & 175.73 & [1464.62, 1595.84] \\
+C0 & interceptions & 6.10 & 1.56 & [5.52, 6.68] \\
+C1 & on\_time & 3.83 & 0.83 & [3.52, 4.14] \\
+C1 & plain\_route\_cost & 1865.77 & 285.14 & [1759.30, 1972.23] \\
+C1 & interceptions & 6.63 & 1.59 & [6.04, 7.23] \\
+C2 & on\_time & 3.93 & 0.94 & [3.58, 4.29] \\
+C2 & plain\_route\_cost & 1857.67 & 262.60 & [1759.62, 1955.71] \\
+C2 & interceptions & 6.90 & 1.58 & [6.31, 7.49] \\
+\hline
+\end{tabular}}
+\end{table}
+
+{\footnotesize Paired differences (same day):}\par
+
+\begin{table}[t]
+\centering
+\caption{\texttt{day30\_results\_v2}}
+\label{tab:day30_results_v2-2}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lllll}
+\hline
+difference & metric & mean & 95\% CI & excludes zero \\ \hline
+C1 - C0 & on\_time & -0.10 & [-0.47, 0.27] & no \\
+C1 - C0 & plain\_route\_cost & 335.53 & [208.98, 462.09] & yes \\
+C1 - C0 & interceptions & 0.53 & [-0.35, 1.42] & no \\
+C2 - C1 & on\_time & 0.10 & [-0.22, 0.42] & no \\
+C2 - C1 & plain\_route\_cost & -8.10 & [-53.12, 36.92] & no \\
+C2 - C1 & interceptions & 0.27 & [-0.10, 0.63] & no \\
+\hline
+\end{tabular}}
+\end{table}
+
+{\footnotesize Days with any reschedule failure:}\par
+
+{\footnotesize - C0: 0 of 30 days}\par
+
+{\footnotesize - C1: 30 of 30 days}\par
+
+{\footnotesize - C2: 30 of 30 days}\par
+
+{\footnotesize Total run time: 50.0 min with 4 workers.}\par
+
+{\footnotesize Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97}\par
