@@ -26,3 +26,10 @@ Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | 
 ## Known limitation found in the first day (open decision)
 
 The Task 2 CSP drive-time check (constraint d) counts only the legs from one parcel's destination to the next parcel's origin. It does not count each parcel's own origin-to-destination trip. As a result the C1 schedule assigns vehicles more work than the 800-unit horizon can hold: in day 1 the full routes of the two busiest vehicles cost 2,295 and 2,143 units (see `semester/sim/day.py` output). Most parcels in C1 and C2 are therefore unserved. Fixing this means adding the origin-to-destination trip to constraint (d), which changes Task 2's model. It is not changed here.
+
+## Frozen model: limitations the report must state (Task 4, part 2)
+
+1. **Route bound.** The CSP's route bound (constraint g, 800 per vehicle) counts driving and each parcel's origin-to-destination trip, but **not waits for slot starts**. A vehicle that arrives before its scheduled slot waits, and the simulator counts that time; the bound does not.
+2. **Slips.** Slip overhead (extra cost on slipped moves) is counted by the simulator but not by the bound.
+3. **Cost metric.** The reported plain route cost uses the plain OEL terrain map (no hills). Each configuration still plans on its own costs (C2 with the risk factor; C0 and C1 without). The simulated clock uses the planner's step costs, which include hills.
+4. **Fuel.** The planner uses fuel reserve 0. The simulator does not track vehicle fuel.

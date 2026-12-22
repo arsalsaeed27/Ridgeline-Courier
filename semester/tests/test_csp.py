@@ -9,8 +9,9 @@ from oel.stamp import stamp
 from semester import api
 from semester.csp.backtrack import solve
 from semester.csp.checker import all_passed, check_schedule
+from semester.csp.model import SLOT_LENGTH
 from semester.csp.model import (Problem, capable_ok, capacity_ok, consistent_with, depot_ok,
-                                drive_ok, load_daily, twist_ok, window_ok)
+                                drive_ok, load_daily, route_ok, twist_ok, window_ok)
 
 
 def manhattan(a, b):
@@ -53,16 +54,25 @@ def test_c_capacity_is_per_vehicle_per_slot():
     assert capacity_ok(prob, {**four, 4: (1, 0)}, 1, 0) is True      # different vehicle is fine
 
 
-def test_d_drive_time_budget_grows_with_slots():
-    # parcel 0 ends at (0, 10); parcel 1 starts at (0, 0): the leg costs 10 by Manhattan distance
+def test_d_drive_time_includes_the_parcels_own_trip():
+    # parcel 0: trip (0,0)->(0,10) costs 10; leg (0,10)->(0,0) to parcel 1's origin costs 10.
+    # The check is trip + leg = 20 against the budget slot_length * max(1, slots apart).
     parcels = [parcel(0, (0, 0), (0, 10)), parcel(1, (0, 0), (0, 1))]
     prob = make(parcels, slot_length=5)
-    # same slot: budget is one slot = 5 < 10 -> fails
-    assert drive_ok(prob, {0: (0, 0), 1: (0, 0)}, 0) is False
-    # next slot: budget is 5 * 1 = 5 < 10 -> still fails
-    assert drive_ok(prob, {0: (0, 0), 1: (0, 1)}, 0) is False
-    # two slots later: budget 5 * 2 = 10 >= 10 -> passes
-    assert drive_ok(prob, {0: (0, 0), 1: (0, 2)}, 0) is True
+    assert drive_ok(prob, {0: (0, 0), 1: (0, 0)}, 0) is False     # same slot: budget 5
+    assert drive_ok(prob, {0: (0, 0), 1: (0, 1)}, 0) is False     # one slot apart: budget 5
+    assert drive_ok(prob, {0: (0, 0), 1: (0, 2)}, 0) is False     # two apart: budget 10 < 20
+    assert drive_ok(prob, {0: (0, 0), 1: (0, 4)}, 0) is True      # four apart: budget 20 >= 20
+
+
+def test_g_route_time_is_bounded_by_the_horizon():
+    # horizon 2 x slot length 10 = 20. Each trip costs 10, so one vehicle with two parcels needs more than 20.
+    parcels = [parcel(0, (0, 0), (0, 10)), parcel(1, (0, 0), (0, 10))]
+    prob = make(parcels, horizon=2, slot_length=10)
+    assert prob.route_limit == 20
+    assert route_ok(prob, {0: (0, 0)}, 0) is True                 # one trip: 10
+    assert route_ok(prob, {0: (0, 0), 1: (0, 1)}, 0) is False     # two trips: over 20
+    assert route_ok(prob, {0: (0, 0), 1: (1, 0)}, 0) is True      # each vehicle has one trip
 
 
 def test_e_depot_limit_counts_vehicles_not_parcels():
@@ -124,24 +134,25 @@ def test_checker_flags_a_capacity_violation():
 
 
 @pytest.mark.slow
-def test_daily_schedule_passes_the_checker():
-    """The 43-parcel daily instance, solved and checked with the OEL cost through semester/api.py."""
+def test_daily_largest_subset_passes_the_checker():
+    """The 43-parcel day: the largest subset the CSP finds is scheduled, and the checker passes it.
+
+    (Not all 43 fit under the 800-unit route bound; the unscheduled parcels are listed with a reason.)
+    """
+    from oel.config import load_config
+    from semester.csp.daily import build_cost_table, largest_subset, standalone_costs
     daily = load_daily()
-    memo = {}
-
-    def cost(a, b):
-        """OEL cost from a to b, memoised for this test."""
-        if (a, b) not in memo:
-            memo[(a, b)] = api.cost(a, b)
-        return memo[(a, b)]
-
-    from semester.csp.model import SLOT_LENGTH
-    prob = Problem(daily["parcels"], daily["capabilities"], daily["capacity"], daily["bays"],
-                   daily["horizon"], cost, SLOT_LENGTH)
-    schedule, _ = solve(prob)
-    assert schedule is not None
-    results = check_schedule(schedule, daily["parcels"], daily["capabilities"], daily["capacity"],
-                             daily["bays"], cost, SLOT_LENGTH)
+    parcels = daily["parcels"]
+    depot = tuple(load_config().start)
+    cost, _, _ = build_cost_table(parcels, api.cost, depot)
+    standalone = standalone_costs(parcels, cost, depot)
+    schedule, reasons, _ = largest_subset(parcels, daily, cost, depot, standalone)
+    assert len(schedule) + len(reasons) == len(parcels)
+    assert len(schedule) > 0
+    pids = sorted(schedule)
+    results = check_schedule({pos: schedule[pid] for pos, pid in enumerate(pids)},
+                             [parcels[pid] for pid in pids], daily["capabilities"], daily["capacity"],
+                             daily["bays"], cost, SLOT_LENGTH, depot=depot, horizon=daily["horizon"])
     print("\n" + stamp())
     for name, passed, detail in results:
         print(f"  {name:<16} {'PASS' if passed else 'FAIL'}  {detail}")
