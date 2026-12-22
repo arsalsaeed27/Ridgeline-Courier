@@ -1,0 +1,1043 @@
+{
+  "header": "our scale-up experiment, not part of the instructor's instance",
+  "key_suffix": "|scaleup64",
+  "stamp": "Laiba Rehman (505099) | M. Arsal Saeed (506676) | Ali Salman Mustafa (534732) | M. Rayyan (534733) | instance 38bfda97",
+  "seed_cms_ids": [
+    "505099",
+    "506676",
+    "534732",
+    "534733"
+  ],
+  "seed_key_sha256_slice": "h[0:16] of sha256(sorted CMS IDs joined by '|' + '|scaleup64')",
+  "seed": 12960702982160426447,
+  "reachable_cells": 1080,
+  "horizon_slots": 8,
+  "time_window_width_slots": 4,
+  "parcels": 64,
+  "parcel_list": [
+    {
+      "id": 0,
+      "origin": [
+        31,
+        32
+      ],
+      "destination": [
+        33,
+        7
+      ],
+      "class": "standard",
+      "window": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 1,
+      "origin": [
+        11,
+        28
+      ],
+      "destination": [
+        8,
+        22
+      ],
+      "class": "standard",
+      "window": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 2,
+      "origin": [
+        27,
+        28
+      ],
+      "destination": [
+        23,
+        24
+      ],
+      "class": "standard",
+      "window": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 3,
+      "origin": [
+        39,
+        4
+      ],
+      "destination": [
+        34,
+        39
+      ],
+      "class": "standard",
+      "window": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 4,
+      "origin": [
+        13,
+        20
+      ],
+      "destination": [
+        17,
+        1
+      ],
+      "class": "standard",
+      "window": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": 5,
+      "origin": [
+        38,
+        21
+      ],
+      "destination": [
+        9,
+        37
+      ],
+      "class": "standard",
+      "window": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 6,
+      "origin": [
+        36,
+        24
+      ],
+      "destination": [
+        17,
+        25
+      ],
+      "class": "fragile",
+      "window": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 7,
+      "origin": [
+        21,
+        22
+      ],
+      "destination": [
+        1,
+        38
+      ],
+      "class": "standard",
+      "window": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 8,
+      "origin": [
+        27,
+        19
+      ],
+      "destination": [
+        26,
+        5
+      ],
+      "class": "fragile",
+      "window": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 9,
+      "origin": [
+        37,
+        19
+      ],
+      "destination": [
+        26,
+        19
+      ],
+      "class": "cold_chain",
+      "window": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 10,
+      "origin": [
+        0,
+        16
+      ],
+      "destination": [
+        17,
+        33
+      ],
+      "class": "fragile",
+      "window": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 11,
+      "origin": [
+        20,
+        34
+      ],
+      "destination": [
+        25,
+        19
+      ],
+      "class": "standard",
+      "window": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 12,
+      "origin": [
+        2,
+        13
+      ],
+      "destination": [
+        33,
+        4
+      ],
+      "class": "standard",
+      "window": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 13,
+      "origin": [
+        28,
+        33
+      ],
+      "destination": [
+        31,
+        32
+      ],
+      "class": "standard",
+      "window": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 14,
+      "origin": [
+        17,
+        6
+      ],
+      "destination": [
+        14,
+        15
+      ],
+      "class": "cold_chain",
+      "window": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 15,
+      "origin": [
+        22,
+        16
+      ],
+      "destination": [
+        32,
+        28
+      ],
+      "class": "standard",
+      "window": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 16,
+      "origin": [
+        22,
+        10
+      ],
+      "destination": [
+        15,
+        39
+      ],
+      "class": "standard",
+      "window": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": 17,
+      "origin": [
+        24,
+        5
+      ],
+      "destination": [
+        12,
+        18
+      ],
+      "class": "standard",
+      "window": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 18,
+      "origin": [
+        12,
+        20
+      ],
+      "destination": [
+        37,
+        6
+      ],
+      "class": "standard",
+      "window": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 19,
+      "origin": [
+        22,
+        12
+      ],
+      "destination": [
+        17,
+        12
+      ],
+      "class": "standard",
+      "window": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 20,
+      "origin": [
+        39,
+        20
+      ],
+      "destination": [
+        17,
+        16
+      ],
+      "class": "standard",
+      "window": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 21,
+      "origin": [
+        7,
+        7
+      ],
+      "destination": [
+        12,
+        18
+      ],
+      "class": "standard",
+      "window": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 22,
+      "origin": [
+        6,
+        2
+      ],
+      "destination": [
+        6,
+        20
+      ],
+      "class": "standard",
+      "window": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 23,
+      "origin": [
+        29,
+        27
+      ],
+      "destination": [
+        23,
+        20
+      ],
+      "class": "standard",
+      "window": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 24,
+      "origin": [
+        4,
+        0
+      ],
+      "destination": [
+        34,
+        19
+      ],
+      "class": "standard",
+      "window": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 25,
+      "origin": [
+        15,
+        26
+      ],
+      "destination": [
+        4,
+        18
+      ],
+      "class": "standard",
+      "window": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 26,
+      "origin": [
+        34,
+        6
+      ],
+      "destination": [
+        18,
+        29
+      ],
+      "class": "standard",
+      "window": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 27,
+      "origin": [
+        3,
+        36
+      ],
+      "destination": [
+        21,
+        37
+      ],
+      "class": "fragile",
+      "window": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": 28,
+      "origin": [
+        15,
+        34
+      ],
+      "destination": [
+        25,
+        33
+      ],
+      "class": "standard",
+      "window": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 29,
+      "origin": [
+        23,
+        17
+      ],
+      "destination": [
+        5,
+        5
+      ],
+      "class": "standard",
+      "window": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": 30,
+      "origin": [
+        13,
+        36
+      ],
+      "destination": [
+        16,
+        8
+      ],
+      "class": "standard",
+      "window": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 31,
+      "origin": [
+        26,
+        11
+      ],
+      "destination": [
+        36,
+        23
+      ],
+      "class": "standard",
+      "window": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 32,
+      "origin": [
+        38,
+        33
+      ],
+      "destination": [
+        33,
+        38
+      ],
+      "class": "cold_chain",
+      "window": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 33,
+      "origin": [
+        6,
+        34
+      ],
+      "destination": [
+        29,
+        9
+      ],
+      "class": "standard",
+      "window": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 34,
+      "origin": [
+        4,
+        32
+      ],
+      "destination": [
+        10,
+        27
+      ],
+      "class": "standard",
+      "window": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 35,
+      "origin": [
+        19,
+        33
+      ],
+      "destination": [
+        38,
+        24
+      ],
+      "class": "standard",
+      "window": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 36,
+      "origin": [
+        4,
+        15
+      ],
+      "destination": [
+        32,
+        12
+      ],
+      "class": "standard",
+      "window": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 37,
+      "origin": [
+        8,
+        17
+      ],
+      "destination": [
+        9,
+        24
+      ],
+      "class": "standard",
+      "window": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": 38,
+      "origin": [
+        11,
+        31
+      ],
+      "destination": [
+        36,
+        28
+      ],
+      "class": "standard",
+      "window": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 39,
+      "origin": [
+        37,
+        0
+      ],
+      "destination": [
+        2,
+        19
+      ],
+      "class": "standard",
+      "window": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 40,
+      "origin": [
+        13,
+        24
+      ],
+      "destination": [
+        12,
+        18
+      ],
+      "class": "fragile",
+      "window": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 41,
+      "origin": [
+        27,
+        26
+      ],
+      "destination": [
+        16,
+        21
+      ],
+      "class": "standard",
+      "window": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 42,
+      "origin": [
+        0,
+        24
+      ],
+      "destination": [
+        4,
+        2
+      ],
+      "class": "standard",
+      "window": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 43,
+      "origin": [
+        21,
+        12
+      ],
+      "destination": [
+        16,
+        1
+      ],
+      "class": "standard",
+      "window": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 44,
+      "origin": [
+        8,
+        1
+      ],
+      "destination": [
+        10,
+        37
+      ],
+      "class": "standard",
+      "window": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 45,
+      "origin": [
+        9,
+        10
+      ],
+      "destination": [
+        5,
+        24
+      ],
+      "class": "standard",
+      "window": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": 46,
+      "origin": [
+        36,
+        22
+      ],
+      "destination": [
+        36,
+        23
+      ],
+      "class": "standard",
+      "window": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": 47,
+      "origin": [
+        7,
+        14
+      ],
+      "destination": [
+        38,
+        19
+      ],
+      "class": "standard",
+      "window": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 48,
+      "origin": [
+        31,
+        14
+      ],
+      "destination": [
+        13,
+        20
+      ],
+      "class": "standard",
+      "window": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 49,
+      "origin": [
+        38,
+        27
+      ],
+      "destination": [
+        15,
+        36
+      ],
+      "class": "standard",
+      "window": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 50,
+      "origin": [
+        31,
+        36
+      ],
+      "destination": [
+        1,
+        12
+      ],
+      "class": "standard",
+      "window": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 51,
+      "origin": [
+        8,
+        28
+      ],
+      "destination": [
+        16,
+        30
+      ],
+      "class": "cold_chain",
+      "window": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 52,
+      "origin": [
+        34,
+        31
+      ],
+      "destination": [
+        11,
+        14
+      ],
+      "class": "standard",
+      "window": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 53,
+      "origin": [
+        12,
+        18
+      ],
+      "destination": [
+        23,
+        23
+      ],
+      "class": "standard",
+      "window": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 54,
+      "origin": [
+        38,
+        18
+      ],
+      "destination": [
+        20,
+        10
+      ],
+      "class": "standard",
+      "window": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 55,
+      "origin": [
+        34,
+        1
+      ],
+      "destination": [
+        37,
+        3
+      ],
+      "class": "standard",
+      "window": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 56,
+      "origin": [
+        2,
+        7
+      ],
+      "destination": [
+        29,
+        20
+      ],
+      "class": "standard",
+      "window": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 57,
+      "origin": [
+        24,
+        26
+      ],
+      "destination": [
+        16,
+        19
+      ],
+      "class": "standard",
+      "window": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 58,
+      "origin": [
+        27,
+        5
+      ],
+      "destination": [
+        0,
+        34
+      ],
+      "class": "standard",
+      "window": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 59,
+      "origin": [
+        10,
+        18
+      ],
+      "destination": [
+        18,
+        5
+      ],
+      "class": "standard",
+      "window": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": 60,
+      "origin": [
+        26,
+        24
+      ],
+      "destination": [
+        16,
+        32
+      ],
+      "class": "standard",
+      "window": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 61,
+      "origin": [
+        24,
+        5
+      ],
+      "destination": [
+        4,
+        17
+      ],
+      "class": "cold_chain",
+      "window": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 62,
+      "origin": [
+        29,
+        28
+      ],
+      "destination": [
+        29,
+        21
+      ],
+      "class": "standard",
+      "window": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": 63,
+      "origin": [
+        26,
+        32
+      ],
+      "destination": [
+        15,
+        27
+      ],
+      "class": "standard",
+      "window": [
+        1,
+        4
+      ]
+    }
+  ]
+}
